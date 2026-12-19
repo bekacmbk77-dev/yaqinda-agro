@@ -28,33 +28,18 @@ const PORT = process.env.PORT || 5000;
 
 // --- Middleware ---
 
-// CORS — lokal va ruxsat etilgan domenlardan so'rovlarni qabul qilish
-// Ruxsat etilgan domenlar .env dagi CLIENT_URLS (yoki CLIENT_URL) da vergul bilan yoziladi.
-// Masalan: CLIENT_URLS=https://yaqinda.uz,https://www.yaqinda.uz
-// CORS_ALLOW_ALL=true bo'lsa, barcha domenlarga ruxsat beriladi.
-// Lokal manzillar (localhost, 127.0.0.1) va brauzersiz so'rovlar doim ruxsat etiladi.
-const envOrigins = (process.env.CLIENT_URLS || process.env.CLIENT_URL || '')
-  .split(',')
-  .map((item) => item.trim().replace(/\/+$/, ''))
-  .filter(Boolean);
-
-const localOriginPattern = /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i;
-
+// CORS — barcha tashqi domenlarga ruxsat (yaqinda-agro.vercel.app, boshqa .vercel.app, lokal)
+// Auth Bearer token (Authorization header) orqali ishlaydi, cookie ishlatilmaydi.
 app.use(
   cors({
-    origin: (origin, callback) => {
-      // Brauzersiz so'rovlar (mobil ilova, curl, server-server) uchun Origin bo'lmaydi
-      if (!origin) return callback(null, true);
-      if (localOriginPattern.test(origin)) return callback(null, true);
-      if (process.env.CORS_ALLOW_ALL === 'true') return callback(null, true);
-      if (envOrigins.includes(origin.replace(/\/+$/, ''))) return callback(null, true);
-      return callback(null, false);
-    },
-    credentials: true,
+    origin: '*',
+    credentials: false,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization'],
   })
 );
+
+// Barcha OPTIONS (preflight) so'rovlariga 204 javob
+app.options('*', cors());
 
 // JSON so'rov tanasini o'qish
 app.use(express.json());
