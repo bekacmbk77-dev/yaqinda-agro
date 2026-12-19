@@ -1,6 +1,7 @@
 // ============================================================
 // LAYOUT — Yuqori sarlavha, desktop menyu va mobil pastki menyu
 // ============================================================
+import { useState, useRef, useEffect } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
@@ -19,6 +20,14 @@ import {
   Bug,
   MessagesSquare,
   LayoutGrid,
+  QrCode,
+  Map,
+  Landmark,
+  Gavel,
+  Snowflake,
+  Sprout,
+  GraduationCap,
+  ChevronDown,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { getRoleLabel } from '../constants/options';
@@ -45,11 +54,40 @@ const NAV_ITEMS = [
 
 const MOBILE_COLS = ['grid-cols-1', 'grid-cols-1', 'grid-cols-2', 'grid-cols-3', 'grid-cols-4', 'grid-cols-5', 'grid-cols-6'];
 
+// "Ekotizim" mega-menyu bandlari
+const ECOSYSTEM_ITEMS = [
+  { to: '/passport', title: "Ko'chat Pasporti", desc: 'QR-kodli raqamli sertifikat', icon: QrCode, tone: 'bg-green-100 text-green-700' },
+  { to: '/field-mapper', title: 'Dala Maydoni O\'lchagich', desc: 'Yer maydoni va ko\'chat soni', icon: Map, tone: 'bg-emerald-100 text-emerald-700' },
+  { to: '/subsidies', title: 'Kredit va Subsidiyalar', desc: 'Imtiyozli dasturlar va kalkulyator', icon: Landmark, tone: 'bg-sky-100 text-sky-700' },
+  { to: '/auctions', title: 'Onlayn Auksion', desc: 'Jonli savdo va taymer', icon: Gavel, tone: 'bg-amber-100 text-amber-700' },
+  { to: '/cold-storage', title: 'Muzlatkichli Omborlar', desc: 'Sovutkich ijarasi katalogi', icon: Snowflake, tone: 'bg-cyan-100 text-cyan-700' },
+  { to: '/soil-guide', title: 'Tuproq Tahlilchisi', desc: 'Hudud va 95%+ mos daraxtlar', icon: Sprout, tone: 'bg-lime-100 text-lime-700' },
+  { to: '/academy', title: 'Agro-Akademiya', desc: 'Qo\'llanmalar, video va sertifikat', icon: GraduationCap, tone: 'bg-purple-100 text-purple-700' },
+  { to: '/escrow', title: 'Xavfsiz Savdo', desc: 'Escrow kafolat tizimi', icon: ShieldCheck, tone: 'bg-rose-100 text-rose-700' },
+];
+
 export default function Layout() {
   const { user, logout } = useAuth();
   const { settings } = useSite();
   const navigate = useNavigate();
   const location = useLocation();
+  const [ecoOpen, setEcoOpen] = useState(false);
+  const ecoRef = useRef(null);
+
+  useEffect(() => {
+    setEcoOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (!ecoOpen) return undefined;
+    const handler = (event) => {
+      if (ecoRef.current && !ecoRef.current.contains(event.target)) {
+        setEcoOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handler);
+    return () => document.removeEventListener('mousedown', handler);
+  }, [ecoOpen]);
 
   // Foydalanuvchi roliga mos menyu bandlari
   const navItems = user
@@ -120,6 +158,62 @@ export default function Layout() {
 
           {/* Qidiruv, mavzu, o'rnatish va foydalanuvchi */}
           <div className="flex shrink-0 items-center gap-1.5">
+            {/* Ekotizim mega-menyu */}
+            <div ref={ecoRef} className="relative">
+              <button
+                type="button"
+                onClick={() => setEcoOpen((v) => !v)}
+                aria-expanded={ecoOpen}
+                aria-haspopup="true"
+                className="hidden h-11 items-center gap-1.5 rounded-2xl bg-green-50 px-3 text-sm font-bold text-green-700 transition hover:bg-green-100 active:scale-95 md:inline-flex"
+              >
+                <LayoutGrid size={18} />
+                <span>Ekotizim</span>
+                <ChevronDown
+                  size={16}
+                  className={`transition-transform ${ecoOpen ? 'rotate-180' : ''}`}
+                />
+              </button>
+              <Link
+                to="/more"
+                className="grid h-11 w-11 place-items-center rounded-2xl bg-green-50 text-green-700 transition hover:bg-green-100 active:scale-95 md:hidden"
+                aria-label="Barcha xizmatlar"
+              >
+                <LayoutGrid size={20} />
+              </Link>
+
+              {ecoOpen && (
+                <div className="absolute right-0 top-full z-40 mt-2 w-[460px] max-w-[calc(100vw-2rem)] rounded-3xl border border-green-100 bg-white p-3 shadow-2xl animate-fade-up dark:border-green-900 dark:bg-slate-950">
+                  <p className="px-2 pb-2 text-xs font-extrabold uppercase tracking-wide text-green-700">
+                    Ekotizim modullari
+                  </p>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    {ECOSYSTEM_ITEMS.map((item) => (
+                      <Link
+                        key={item.to}
+                        to={item.to}
+                        onClick={() => setEcoOpen(false)}
+                        className="flex items-start gap-2.5 rounded-2xl p-2.5 transition hover:bg-green-50 dark:hover:bg-green-900/40"
+                      >
+                        <span
+                          className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${item.tone}`}
+                        >
+                          <item.icon size={20} />
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block text-sm font-extrabold text-slate-900">
+                            {item.title}
+                          </span>
+                          <span className="block text-[11px] font-medium leading-snug text-slate-500">
+                            {item.desc}
+                          </span>
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
             <GlobalSearch />
             <ThemeToggle />
             <InstallAppButton />

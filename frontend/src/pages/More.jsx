@@ -9,10 +9,74 @@ import {
   Bug,
   MessagesSquare,
   Scale,
+  QrCode,
+  Map,
+  Landmark,
+  Gavel,
+  Snowflake,
+  Sprout,
+  GraduationCap,
+  ShieldCheck,
   ArrowRight,
 } from 'lucide-react';
 
 const LINKS = [
+  {
+    to: '/passport',
+    title: "Ko'chat Pasporti",
+    desc: 'QR-kodli raqamli sertifikat yaratish va yuklab olish',
+    icon: QrCode,
+    tone: 'bg-green-100 text-green-700',
+  },
+  {
+    to: '/field-mapper',
+    title: 'Dala Maydoni O\'lchagich',
+    desc: "Yer maydonini sotix/gektarda hisoblash va ko'chat soni",
+    icon: Map,
+    tone: 'bg-emerald-100 text-emerald-700',
+  },
+  {
+    to: '/subsidies',
+    title: 'Kredit va Subsidiyalar',
+    desc: 'Imtiyozli dasturlar va oylik to\'lov kalkulyatori',
+    icon: Landmark,
+    tone: 'bg-sky-100 text-sky-700',
+  },
+  {
+    to: '/auctions',
+    title: 'Onlayn Auksion',
+    desc: 'Jonli savdo va countdown taymeri',
+    icon: Gavel,
+    tone: 'bg-amber-100 text-amber-700',
+  },
+  {
+    to: '/cold-storage',
+    title: 'Muzlatkichli Omborlar',
+    desc: 'Sovutkich ombor katalogi va ijarasi',
+    icon: Snowflake,
+    tone: 'bg-cyan-100 text-cyan-700',
+  },
+  {
+    to: '/soil-guide',
+    title: 'Tuproq Tahlilchisi',
+    desc: 'Hudud tuprog\'i va 95%+ mos daraxt turlari',
+    icon: Sprout,
+    tone: 'bg-lime-100 text-lime-700',
+  },
+  {
+    to: '/academy',
+    title: 'Agro-Akademiya',
+    desc: 'Qo\'llanmalar, video-darslar va sertifikat',
+    icon: GraduationCap,
+    tone: 'bg-purple-100 text-purple-700',
+  },
+  {
+    to: '/escrow',
+    title: 'Xavfsiz Savdo',
+    desc: 'Escrow kafolat tizimi va bitim kuzatuvi',
+    icon: ShieldCheck,
+    tone: 'bg-rose-100 text-rose-700',
+  },
   {
     to: '/prices',
     title: 'Bozor Narxlari Indeksi',
@@ -62,7 +126,9 @@ export default function More() {
     <div className="page-enter space-y-5">
       <div>
         <h1 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">Barcha xizmatlar</h1>
-        <p className="mt-1 text-base text-slate-600">Fermerlar uchun yangi super-funksiyalar</p>
+        <p className="mt-1 text-base text-slate-600">
+          Fermerlar uchun yangi super-funksiyalar va ekotizim modullari
+        </p>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

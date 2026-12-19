@@ -403,3 +403,31 @@ textarea:-webkit-autofill {
   caret-color: #0f172a;
   transition: background-color 9999s ease-in-out 0s;
 }
+
+/* ============================================================
+   LEAFLET XARITA (Dala o'lchagich)
+   ============================================================ */
+.leaflet-container {
+  z-index: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.dark .leaflet-bar a {
+  background-color: #0b1f16;
+  color: #e2e8f0;
+  border-color: #14532d;
+}
+
+.dark .leaflet-bar a:hover {
+  background-color: #14532d;
+  color: #f1f5f9;
+}
+
+.dark .leaflet-control-attribution {
+  background-color: rgba(11, 31, 22, 0.85);
+  color: #94a3b8;
+}
+
+.dark .leaflet-control-attribution a {
+  color: #86efac;
+}

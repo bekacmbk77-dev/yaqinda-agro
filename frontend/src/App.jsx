@@ -22,6 +22,14 @@ import AgroServices from './pages/AgroServices';
 import Diseases from './pages/Diseases';
 import Community from './pages/Community';
 import More from './pages/More';
+import PassportGenerator from './pages/PassportGenerator';
+import FieldMapper from './pages/FieldMapper';
+import Subsidies from './pages/Subsidies';
+import Auctions from './pages/Auctions';
+import ColdStorage from './pages/ColdStorage';
+import SoilGuide from './pages/SoilGuide';
+import Academy from './pages/Academy';
+import Escrow from './pages/Escrow';
 import SplashScreen from './components/SplashScreen';
 
 // Bosh sahifa: mehmonni bozorga, adminni admin panelga, qolganini boshqaruvga yuboradi
@@ -140,6 +148,15 @@ export default function App() {
                 <Route path="/diseases" element={<Diseases />} />
                 <Route path="/community" element={<Community />} />
                 <Route path="/more" element={<More />} />
+                <Route path="/passport" element={<PassportGenerator />} />
+                <Route path="/passport/:passportId" element={<PassportGenerator />} />
+                <Route path="/field-mapper" element={<FieldMapper />} />
+                <Route path="/subsidies" element={<Subsidies />} />
+                <Route path="/auctions" element={<Auctions />} />
+                <Route path="/cold-storage" element={<ColdStorage />} />
+                <Route path="/soil-guide" element={<SoilGuide />} />
+                <Route path="/academy" element={<Academy />} />
+                <Route path="/escrow" element={<Escrow />} />
               </Route>
 
               {/* Noto'g'ri manzil — bosh sahifaga */}

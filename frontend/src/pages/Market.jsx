@@ -23,11 +23,13 @@ import {
   ArrowLeft,
   Scale,
   Check,
+  ShieldCheck,
 } from 'lucide-react';
 import api, { getApiError, getImageUrl } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { useSite } from '../context/SiteContext';
 import Modal from '../components/Modal';
+import EscrowModal from '../components/EscrowModal';
 import WeatherWidget from '../components/WeatherWidget';
 import {
   REGIONS,
@@ -87,6 +89,7 @@ export default function Market() {
   const [favoriteIds, setFavoriteIds] = useState([]);
   const [favBusyId, setFavBusyId] = useState(null);
   const [selectedListing, setSelectedListing] = useState(null);
+  const [escrowListing, setEscrowListing] = useState(null);
 
   // Filtrlar
   const [region, setRegion] = useState('');
@@ -1042,10 +1045,31 @@ export default function Market() {
                   Sotuvchining telefon raqami ko'rsatilmagan
                 </p>
               )}
+
+              {user &&
+                (selectedListing.seller?._id || selectedListing.seller) !== user._id && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEscrowListing(selectedListing);
+                      setSelectedListing(null);
+                    }}
+                    className="btn-secondary w-full"
+                  >
+                    <ShieldCheck size={19} /> Xavfsiz bitim orqali sotib olish
+                  </button>
+                )}
             </div>
           );
         })()}
       </Modal>
+
+      {/* Xavfsiz bitim oynasi */}
+      <EscrowModal
+        listing={escrowListing}
+        open={Boolean(escrowListing)}
+        onClose={() => setEscrowListing(null)}
+      />
 
       {/* Yangi e'lon qo'shish oynasi */}
       <Modal open={modalOpen} onClose={closeModal} title="Yangi e'lon qo'shish">
