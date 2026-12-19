@@ -2,7 +2,7 @@
 // LAYOUT — Yuqori sarlavha, desktop menyu va mobil pastki menyu
 // ============================================================
 import { useState, useRef, useEffect } from 'react';
-import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
   Package,

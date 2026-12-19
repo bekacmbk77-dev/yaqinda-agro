@@ -30,7 +30,7 @@ import ColdStorage from './pages/ColdStorage';
 import SoilGuide from './pages/SoilGuide';
 import Academy from './pages/Academy';
 import Escrow from './pages/Escrow';
-import SplashScreen from './components/SplashScreen';
+import ErrorBoundary from './components/ErrorBoundary';
 
 // Bosh sahifa: mehmonni bozorga, adminni admin panelga, qolganini boshqaruvga yuboradi
 function HomeRoute() {
@@ -89,7 +89,7 @@ export default function App() {
     <BrowserRouter>
       <AuthProvider>
         <SiteProvider>
-          <SplashScreen />
+          <ErrorBoundary>
           <MaintenanceGate>
             <Routes>
               {/* Kirish va ro'yxatdan o'tish */}
@@ -163,6 +163,7 @@ export default function App() {
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </MaintenanceGate>
+          </ErrorBoundary>
         </SiteProvider>
       </AuthProvider>
     </BrowserRouter>
