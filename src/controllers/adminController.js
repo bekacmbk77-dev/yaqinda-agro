@@ -10,6 +10,7 @@ const ActivityLog = require('../models/ActivityLog');
 const handleError = require('../utils/handleError');
 const deleteUploadedFile = require('../utils/deleteUploadedFile');
 const logActivity = require('../utils/logActivity');
+const seedUzbekistan = require('../seed/seedUzbekistan');
 
 const ROLES = ['fermer', 'pitomnik', 'xaridor', 'admin'];
 
@@ -449,7 +450,29 @@ const getLogs = async (req, res) => {
   }
 };
 
+// POST /api/admin/seed-demo — 14 ta viloyat bo'yicha demo bazani to'ldirish
+const seedDemo = async (req, res) => {
+  try {
+    const result = await seedUzbekistan({ verbose: false });
+
+    await logActivity(
+      'seed_demo',
+      `Demo baza to'ldirildi: +${result.usersCreated} akkaunt, +${result.listingsCreated} e'lon`,
+      req.user
+    );
+
+    return res.json({
+      ok: true,
+      message: `Demo baza to'ldirildi: ${result.usersCreated} ta akkaunt va ${result.listingsCreated} ta e'lon qo'shildi`,
+      result,
+    });
+  } catch (error) {
+    return handleError(res, error);
+  }
+};
+
 module.exports = {
+  seedDemo,
   getStats,
   getAnalytics,
   getListings,

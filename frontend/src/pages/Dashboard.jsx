@@ -19,6 +19,7 @@ import { useAuth } from '../context/AuthContext';
 import { formatNumber, formatSum } from '../utils/format';
 import { getRoleLabel } from '../constants/options';
 import WeatherWidget from '../components/WeatherWidget';
+import AnimatedNumber from '../components/AnimatedNumber';
 
 // Katta ko'rsatkich kartochkasi
 function StatCard({ title, value, sub, icon: Icon, tone = 'green' }) {
@@ -138,19 +139,19 @@ export default function Dashboard() {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <StatCard
               title="Umumiy kirim"
-              value={formatSum(stats?.totalIncome)}
+              value={<AnimatedNumber value={stats?.totalIncome || 0} format={formatSum} />}
               icon={TrendingUp}
               tone="green"
             />
             <StatCard
               title="Umumiy chiqim"
-              value={formatSum(stats?.totalExpense)}
+              value={<AnimatedNumber value={stats?.totalExpense || 0} format={formatSum} />}
               icon={TrendingDown}
               tone="red"
             />
             <StatCard
               title="Sof foyda"
-              value={formatSum(netProfit)}
+              value={<AnimatedNumber value={netProfit} format={formatSum} />}
               sub={netProfit < 0 ? 'Xarajat daromaddan ko\'p' : "Kirim minus chiqim"}
               icon={Wallet}
               tone={netProfit < 0 ? 'amber' : 'light'}
@@ -158,7 +159,7 @@ export default function Dashboard() {
             {canUseInventory ? (
               <StatCard
                 title="Ombordagi ko'chatlar"
-                value={`${formatNumber(kochatCount)} dona`}
+                value={<><AnimatedNumber value={kochatCount} format={(v) => formatNumber(Math.round(v))} /> dona</>}
                 sub={`Qiymati: ${formatSum(totalKochatValue)}`}
                 icon={Sprout}
                 tone="light"

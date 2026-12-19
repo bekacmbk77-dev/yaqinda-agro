@@ -1,0 +1,203 @@
+// ============================================================
+// AGRO MA'LUMOTLAR — Bozor narxlari, xizmatlar va kasalliklar
+// ============================================================
+
+// Bozor narxlari indeksi (o'rtacha narx va kunlik o'zgarish foizi)
+const MARKET_PRICES = [
+  { id: 'olma-kochati', name: "Olma ko'chati", unit: 'dona', avgPrice: 24000, change: 3.5, region: 'Samarqand' },
+  { id: 'gilos', name: 'Gilos', unit: 'kg', avgPrice: 28000, change: 8.2, region: "Farg'ona" },
+  { id: 'archa', name: 'Archa', unit: 'dona', avgPrice: 42000, change: -1.8, region: 'Toshkent' },
+  { id: 'karbamid', name: 'Karbamid', unit: 'qop', avgPrice: 245000, change: 2.1, region: 'Qashqadaryo' },
+  { id: 'selitra', name: 'Selitra', unit: 'qop', avgPrice: 215000, change: -0.9, region: 'Qashqadaryo' },
+  { id: 'bugdoy', name: "Bug'doy", unit: 'qop', avgPrice: 310000, change: 1.4, region: 'Jizzax' },
+  { id: 'uzum-kochati', name: "Uzum ko'chati", unit: 'dona', avgPrice: 17500, change: 4.0, region: 'Samarqand' },
+  { id: 'anor-kochati', name: "Anor ko'chati", unit: 'dona', avgPrice: 26000, change: -2.4, region: 'Buxoro' },
+];
+
+// Texnika va ishchi kuchi ijarasi (Agro-xizmatlar)
+const AGRO_SERVICES = [
+  {
+    id: 'traktor-mtz80',
+    title: 'Traktor MTZ-80 ijarasi',
+    type: 'Texnika',
+    description: 'Haydovchi bilan. Yer haydash, ekish va tashish ishlari.',
+    price: 250000,
+    unit: 'kun',
+    region: 'Toshkent',
+    provider: 'Behzod Qosimov',
+    phone: '+998901110030',
+  },
+  {
+    id: 'kombayn',
+    title: 'Don kombayni xizmati',
+    type: 'Texnika',
+    description: "Bug'doy va arpa o'rim-yig'imi. 1 gektar uchun.",
+    price: 450000,
+    unit: 'gektar',
+    region: 'Jizzax',
+    provider: "Bahodir Eshmatov",
+    phone: '+998901110008',
+  },
+  {
+    id: 'kochatchi-brigada',
+    title: "Ko'chat ekish brigadasi",
+    type: 'Ishchi kuchi',
+    description: "Chuqur qazish, ko'chat ekish va bog'lash ishlari. 5 kishilik brigada.",
+    price: 800000,
+    unit: 'kun',
+    region: "Farg'ona",
+    provider: "Jasur Tursunov",
+    phone: '+998901110005',
+  },
+  {
+    id: 'agronom',
+    title: 'Agronom maslahati',
+    type: 'Xizmat',
+    description: "Bog' tashkil qilish, kasalliklarni aniqlash va o'g'it rejasi bo'yicha maslahat.",
+    price: 150000,
+    unit: 'tashrif',
+    region: 'Samarqand',
+    provider: "Sanjar Mahmudov",
+    phone: '+998901110023',
+  },
+  {
+    id: 'uzum-brigada',
+    title: 'Uzum tokini shakllantirish',
+    type: 'Ishchi kuchi',
+    description: "Uzum tokini kesish, bog'lash va shakllantirish ishlari.",
+    price: 90000,
+    unit: 'dona tok',
+    region: 'Buxoro',
+    provider: "Rustam Yusupov",
+    phone: '+998901110003',
+  },
+  {
+    id: 'sugorish-traktor',
+    title: 'Sug\'orish va purkagich xizmati',
+    type: 'Texnika',
+    description: "Dori sepish va sug'orish uskunalari. Haydovchi bilan.",
+    price: 180000,
+    unit: 'gektar',
+    region: 'Qashqadaryo',
+    provider: 'Eldor Ruzmetov',
+    phone: '+998901110016',
+  },
+];
+
+// Kasallik va zararkunandalar ensiklopediyasi
+const DISEASES = [
+  {
+    id: 'olma-passa',
+    name: "Olma parshasi (Venturiya)",
+    crop: 'Olma, nok',
+    symptoms: "Barg va mevalarda qora-qo'ng'ir dog'lar, yaproqlarning to'kilishi.",
+    treatment: 'Bordo aralashmasi, Topsin-M, Skor fungitsidlari. Kasal shoxlarni kesish.',
+  },
+  {
+    id: 'un-shudring',
+    name: "Un-shudring (Oidium)",
+    crop: 'Olma, uzum, poliz',
+    symptoms: "Barg va yosh novdalarda oq kulrang qatlam, barglarning burishishi.",
+    treatment: 'Topaz, Bayleton, oltingugurtli preparatlar. Havoni yaxshilash.',
+  },
+  {
+    id: 'monilioz',
+    name: 'Monilioz (meva chirishi)',
+    crop: 'Olma, gilos, o\'rik',
+    symptoms: "Mevalarda qo'ng'ir chirish dog'lari, halqasimon yoyilish.",
+    treatment: "Kasal mevalarni olib tashlash, Xoruz, Skor bilan ishlash.",
+  },
+  {
+    id: 'shira',
+    name: 'Barg shirasi (Aphid)',
+    crop: 'Ko\'p ekinlar',
+    symptoms: "Barglarning yopishqoq shira bilan qoplanishi, barglarning o'ralishi.",
+    treatment: 'Aktara, Confidor, sovun eritmasi. Foydali hasharotlarni jalb qilish.',
+  },
+  {
+    id: 'o\'rgimchak-kanasi',
+    name: "O'rgimchak kanasi",
+    crop: 'Meva daraxtlari, poliz',
+    symptoms: "Barglarda mayda sariq nuqtalar, o'rgimchak inlari, barglarning qurishi.",
+    treatment: 'Neoron, Omite, Akrex. Barglarni namlash.',
+  },
+  {
+    id: 'tut-pashshasi',
+    name: "Tut pashshasi",
+    crop: 'Meva daraxtlari',
+    symptoms: "Mevalarda mayda teshiklar va chirish, lichinkalar.",
+    treatment: 'Tuzoq o\'rnatish, Aktara bilan purkash. Tushgan mevalarni yig\'ish.',
+  },
+  {
+    id: 'olma-kaltakesak',
+    name: "Olma kalta burun (bit)",
+    crop: 'Olma, nok',
+    symptoms: "Barglarning jingalaklanishi, novdalarning qisqarishi.",
+    treatment: 'Novdalarni kesish, Aktara yoki Confidor bilan bahorda purkash.',
+  },
+  {
+    id: 'fitoftora',
+    name: 'Fitoftora (kartoshka/tomat)',
+    crop: 'Kartoshka, pomidor',
+    symptoms: "Barglarda qo'ng'ir dog'lar, bargning tez qurishi, meva chirishi.",
+    treatment: 'Ridomil, Ditan, bordo aralashmasi. Ekishni almashtirish.',
+  },
+  {
+    id: 'pomidor-mozaikasi',
+    name: 'Pomidor mozaika virusi',
+    crop: 'Pomidor',
+    symptoms: "Barglarda sariq-yashil naqsh, o'sishning sekinlashishi.",
+    treatment: 'Kasal o\'simliklarni yo\'q qilish, shiraga qarshi kurash.',
+  },
+  {
+    id: 'uzum-mildyosi',
+    name: 'Uzum mildyosi',
+    crop: 'Uzum',
+    symptoms: "Barglarda yog'li sariq dog'lar, bargning orqa tomonida oq qatlam.",
+    treatment: 'Ridomil, Quadris, bordo aralashmasi bilan profilaktika.',
+  },
+  {
+    id: 'uzum-oidiumi',
+    name: 'Uzum oidiumi',
+    crop: 'Uzum',
+    symptoms: "Tok va barglarda kulrang qatlam, mevalarning yorilishi.",
+    treatment: 'Topaz, Bayleton, oltingugurt bilan ishlash.',
+  },
+  {
+    id: 'gilos-shira',
+    name: "Gilos novda biti",
+    crop: 'Gilos, olcha',
+    symptoms: "Novdalarda qora bitlar, barglarning so'lishi.",
+    treatment: 'Aktara, karate bilan bahorda purkash.',
+  },
+  {
+    id: 'anor-pashshasi',
+    name: "Anor meva pashshasi",
+    crop: 'Anor',
+    symptoms: "Mevalarda teshiklar, ichki qismning qorayishi va chirishi.",
+    treatment: "Tuzoqlar, tushgan mevalarni yo'q qilish, insektitsid.",
+  },
+  {
+    id: 'bugdoy-zang',
+    name: "Bug'doy zanglari",
+    crop: "Bug'doy, arpa",
+    symptoms: "Barg va poyada sariq-qo'ng'ir chang qatlami.",
+    treatment: "Fungitsidlar (Tilt, Alto), kasallikka chidamli navlar.",
+  },
+  {
+    id: 'paxta-shira',
+    name: 'Paxta shirasi va trips',
+    crop: 'Paxta',
+    symptoms: "Barglarning sariqlishi, shira ajralishi, o'sishning to'xtashi.",
+    treatment: 'Oqartiruvchi va insektitsidlar, biologik kurash.',
+  },
+  {
+    id: 'ildiz-chirishi',
+    name: 'Ildiz chirishi',
+    crop: "Ko'chat, pomidor",
+    symptoms: "Ildizlarning qorayishi va chirishi, o'simlikning so'lishi.",
+    treatment: 'Sug\'orishni kamaytirish, fungitsid bilan ishlov berish, drenaj.',
+  },
+];
+
+module.exports = { MARKET_PRICES, AGRO_SERVICES, DISEASES };

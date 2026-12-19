@@ -21,6 +21,8 @@ import {
   Heart,
   Send,
   ArrowLeft,
+  Scale,
+  Check,
 } from 'lucide-react';
 import api, { getApiError, getImageUrl } from '../api/client';
 import { useAuth } from '../context/AuthContext';
@@ -105,6 +107,22 @@ export default function Market() {
   const [formError, setFormError] = useState('');
   const [saving, setSaving] = useState(false);
   const [deletingId, setDeletingId] = useState(null);
+
+  // Taqqoslash (compare) uchun tanlangan e'lonlar (2-3 ta)
+  const [compareIds, setCompareIds] = useState([]);
+  const [compareOpen, setCompareOpen] = useState(false);
+
+  const toggleCompare = (id) => {
+    setCompareIds((prev) => {
+      if (prev.includes(id)) return prev.filter((x) => x !== id);
+      if (prev.length >= 3) return prev;
+      return [...prev, id];
+    });
+  };
+
+  const compareListings = compareIds
+    .map((id) => listings.find((l) => l._id === id) || favorites.find((l) => l._id === id))
+    .filter(Boolean);
 
   // E'lonlarni yuklash (filtrlar o'zgarganda qayta yuklanadi)
   useEffect(() => {
@@ -707,6 +725,17 @@ export default function Market() {
                   </div>
                 </div>
 
+                {/* Taqqoslash uchun tanlash */}
+                <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-slate-600">
+                  <input
+                    type="checkbox"
+                    checked={compareIds.includes(listing._id)}
+                    onChange={() => toggleCompare(listing._id)}
+                    className="h-5 w-5 accent-green-600"
+                  />
+                  Taqqoslash uchun tanlash
+                </label>
+
                 {listing.description && (
                   <p className="text-base text-slate-600 break-words">{listing.description}</p>
                 )}
@@ -736,9 +765,12 @@ export default function Market() {
                       <UserIcon size={20} />
                     </span>
                     <div className="min-w-0">
-                      <p className="truncate text-base font-bold text-slate-900">
+                      <Link
+                        to={`/seller/${sellerId}`}
+                        className="block truncate text-base font-bold text-slate-900 hover:text-green-700 hover:underline"
+                      >
                         {seller.fullName || 'Sotuvchi'}
-                      </p>
+                      </Link>
                       <p className="flex items-center gap-1 text-sm text-slate-600">
                         <MapPin size={14} className="shrink-0" />
                         <span className="truncate">
@@ -787,6 +819,106 @@ export default function Market() {
           })}
         </div>
       )}
+
+      {/* Taqqoslash paneli */}
+      {compareIds.length > 0 && (
+        <div className="no-print fixed inset-x-0 bottom-20 z-20 mx-auto flex max-w-lg items-center justify-between gap-3 rounded-2xl border border-green-200 bg-white px-4 py-3 shadow-xl md:bottom-6">
+          <span className="text-sm font-bold text-slate-700">
+            Tanlandi: {compareIds.length} / 3
+          </span>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={() => setCompareIds([])}
+              className="rounded-xl bg-slate-100 px-3 py-2 text-sm font-bold text-slate-600"
+            >
+              Tozalash
+            </button>
+            <button
+              type="button"
+              onClick={() => setCompareOpen(true)}
+              disabled={compareIds.length < 2}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-green-600 px-3 py-2 text-sm font-bold text-white disabled:opacity-50"
+            >
+              <Scale size={16} /> Taqqoslash
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Taqqoslash oynasi */}
+      <Modal open={compareOpen} onClose={() => setCompareOpen(false)} title="E'lonlarni taqqoslash">
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[520px] text-left text-sm">
+            <thead>
+              <tr className="border-b border-green-100">
+                <th className="p-2 text-slate-500">Xususiyat</th>
+                {compareListings.map((l) => (
+                  <th key={l._id} className="p-2 align-top text-slate-900">
+                    <div className="mb-1.5 h-16 w-full overflow-hidden rounded-xl bg-green-50">
+                      <img
+                        src={l.image ? getImageUrl(l.image) : DEFAULT_IMAGE}
+                        alt={l.title}
+                        className="h-full w-full object-cover"
+                        onError={(e) => {
+                          if (!e.currentTarget.src.endsWith(DEFAULT_IMAGE)) e.currentTarget.src = DEFAULT_IMAGE;
+                        }}
+                      />
+                    </div>
+                    <span className="line-clamp-2 text-xs font-extrabold">{l.title}</span>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-green-100/70">
+                <td className="p-2 font-semibold text-slate-500">Narx</td>
+                {compareListings.map((l) => (
+                  <td key={l._id} className="p-2 font-extrabold text-green-700">
+                    {formatSum(l.price)} / {l.unit}
+                  </td>
+                ))}
+              </tr>
+              <tr className="border-b border-green-100/70">
+                <td className="p-2 font-semibold text-slate-500">Miqdor</td>
+                {compareListings.map((l) => (
+                  <td key={l._id} className="p-2 text-slate-700">
+                    {formatNumber(l.quantity)} {l.unit}
+                  </td>
+                ))}
+              </tr>
+              <tr className="border-b border-green-100/70">
+                <td className="p-2 font-semibold text-slate-500">Hudud</td>
+                {compareListings.map((l) => (
+                  <td key={l._id} className="p-2 text-slate-700">
+                    {l.region}, {l.district}
+                  </td>
+                ))}
+              </tr>
+              <tr className="border-b border-green-100/70">
+                <td className="p-2 font-semibold text-slate-500">Sotuvchi</td>
+                {compareListings.map((l) => (
+                  <td key={l._id} className="p-2 text-slate-700">
+                    {l.seller?.fullName || 'Sotuvchi'}
+                  </td>
+                ))}
+              </tr>
+              <tr>
+                <td className="p-2 font-semibold text-slate-500">Holat</td>
+                {compareListings.map((l) => (
+                  <td key={l._id} className="p-2">
+                    {l.isVip ? (
+                      <span className="badge bg-amber-100 text-amber-800">TOP</span>
+                    ) : (
+                      <span className="badge bg-green-100 text-green-700">Oddiy</span>
+                    )}
+                  </td>
+                ))}
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </Modal>
 
       {/* E'lon batafsil oynasi */}
       <Modal
@@ -863,7 +995,13 @@ export default function Market() {
                 </p>
                 <p>Sana: {formatDate(selectedListing.createdAt)}</p>
                 <p>
-                  Sotuvchi: <span className="font-bold text-slate-900">{seller.fullName || 'Sotuvchi'}</span>
+                  Sotuvchi:{' '}
+                  <Link
+                    to={`/seller/${selectedListing.seller?._id || selectedListing.seller}`}
+                    className="font-bold text-green-700 hover:underline"
+                  >
+                    {seller.fullName || 'Sotuvchi'}
+                  </Link>
                 </p>
               </div>
 

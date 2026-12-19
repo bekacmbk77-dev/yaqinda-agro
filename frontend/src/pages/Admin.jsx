@@ -147,6 +147,7 @@ export default function Admin() {
   const [success, setSuccess] = useState('');
   const [busyId, setBusyId] = useState(null);
   const [savingSettings, setSavingSettings] = useState(false);
+  const [seedingDemo, setSeedingDemo] = useState(false);
 
   // E'lonni tahrirlash oynasi
   const [editListing, setEditListing] = useState(null);
@@ -225,6 +226,22 @@ export default function Admin() {
       setError(getApiError(err));
     } finally {
       setSavingSettings(false);
+    }
+  };
+
+  // ---------- Demo bazani to'ldirish ----------
+  const seedDemo = async () => {
+    if (seedingDemo) return;
+    setError('');
+    setSeedingDemo(true);
+    try {
+      const { data } = await api.post('/admin/seed-demo');
+      showSuccess(data.message || 'Demo baza to\'ldirildi');
+      await loadAll();
+    } catch (err) {
+      setError(getApiError(err));
+    } finally {
+      setSeedingDemo(false);
     }
   };
 
@@ -826,6 +843,25 @@ export default function Admin() {
                         onChange={(v) => setSettingField('autoApproveListings', v)}
                       />
                     </div>
+                  </div>
+
+                  <div className="card space-y-3">
+                    <h2 className="text-lg font-extrabold text-slate-900">Demo ma'lumotlar</h2>
+                    <p className="text-sm text-slate-600">
+                      14 ta viloyat bo'yicha real ko'rinishdagi fermer va pitomniklar, shuningdek
+                      40+ ta e'lon bilan bazani to'ldiradi. Mavjud yozuvlar takrorlanmaydi.
+                    </p>
+                    <button
+                      type="button"
+                      className="btn-secondary w-full"
+                      onClick={seedDemo}
+                      disabled={seedingDemo}
+                    >
+                      <Sprout size={20} />
+                      {seedingDemo
+                        ? 'To\'ldirilmoqda...'
+                        : '14 ta viloyat bo\'yicha Demo Bazani To\'ldirish'}
+                    </button>
                   </div>
 
                   <button type="submit" className="btn-primary w-full" disabled={savingSettings}>

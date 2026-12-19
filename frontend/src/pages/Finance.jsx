@@ -13,6 +13,8 @@ import {
   Download,
   Mic,
   MicOff,
+  Printer,
+  AlertTriangle,
 } from 'lucide-react';
 import api, { getApiError } from '../api/client';
 import Modal from '../components/Modal';
@@ -260,7 +262,7 @@ export default function Finance() {
             Daromad, xarajat va nasiya yozuvlari
           </p>
         </div>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="no-print grid grid-cols-1 gap-3 sm:grid-cols-3">
           <button
             type="button"
             className="btn-secondary w-full"
@@ -269,6 +271,15 @@ export default function Finance() {
           >
             <Download size={22} />
             Hisobotni yuklab olish
+          </button>
+          <button
+            type="button"
+            className="btn-secondary w-full"
+            onClick={() => window.print()}
+            disabled={loading || records.length === 0}
+          >
+            <Printer size={22} />
+            Chop etish / PDF
           </button>
           <button
             type="button"
@@ -386,6 +397,20 @@ export default function Finance() {
         <div className="space-y-3">
           {records.map((record) => {
             const isIncome = record.type === 'daromad';
+            // Nasiya muddati yaqinlashganda yoki o'tib ketganda ogohlantirish
+            let dueWarning = null;
+            if (record.paymentType === 'nasiya' && !record.isSettled && record.dueDate) {
+              const today = new Date();
+              today.setHours(0, 0, 0, 0);
+              const due = new Date(record.dueDate);
+              due.setHours(0, 0, 0, 0);
+              const daysLeft = Math.ceil((due - today) / (1000 * 60 * 60 * 24));
+              if (daysLeft < 0) {
+                dueWarning = `Muddati ${Math.abs(daysLeft)} kun o'tib ketgan!`;
+              } else if (daysLeft <= 7) {
+                dueWarning = `Muddatga ${daysLeft} kun qoldi!`;
+              }
+            }
             return (
               <div key={record._id} className="card p-4">
                 <div className="flex items-start justify-between gap-3">
@@ -426,6 +451,14 @@ export default function Finance() {
                         <span>· {getLabel(PAYMENT_TYPES, record.paymentType)}</span>
                       )}
                     </p>
+
+                    {/* Nasiya muddati ogohlantirishi */}
+                    {dueWarning && (
+                      <div className="mt-2 flex items-center gap-1.5 rounded-2xl border border-red-200 bg-red-50 px-3 py-2 text-sm font-bold text-red-600">
+                        <AlertTriangle size={16} />
+                        {dueWarning}
+                      </div>
+                    )}
 
                     {/* Nasiya tafsilotlari */}
                     {record.paymentType === 'nasiya' && (

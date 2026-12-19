@@ -8,6 +8,7 @@ const router = express.Router();
 const { protect } = require('../middleware/authMiddleware');
 const { adminOnly } = require('../middleware/adminMiddleware');
 const {
+  seedDemo,
   getStats,
   getAnalytics,
   getListings,
@@ -33,6 +34,9 @@ router.use(protect, adminOnly);
 // Statistika va tahlil
 router.get('/stats', getStats);
 router.get('/analytics', getAnalytics);
+
+// Demo bazani to'ldirish (14 ta viloyat)
+router.post('/seed-demo', seedDemo);
 
 // Sayt sozlamalari
 router.get('/settings', getSettings);

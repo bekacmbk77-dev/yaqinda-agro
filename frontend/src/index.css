@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Dark mode — html elementga .dark klassi qo'shilganda ishlaydi */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* ============================================================
    YAQINDA — Umumiy stillar (tabiatga mos yashil va oq ranglar)
    ============================================================ */
@@ -18,12 +21,23 @@
 @layer components {
   /* Oq kartochka */
   .card {
-    @apply rounded-3xl border border-green-100 bg-white p-5 shadow-sm;
+    @apply rounded-3xl border border-green-100 bg-white p-5 shadow-sm transition duration-300;
+    animation: fadeUp 0.45s ease both;
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px -12px rgba(22, 163, 74, 0.35);
   }
 
   /* VIP / TOP e'lon kartochkasi — oltin ramka */
   .vip-card {
-    @apply rounded-3xl border-2 border-amber-400 bg-gradient-to-b from-amber-50 via-white to-white p-5 shadow-lg shadow-amber-200/70;
+    @apply rounded-3xl border-2 border-amber-400 bg-gradient-to-b from-amber-50 via-white to-white p-5 shadow-lg shadow-amber-200/70 transition duration-300;
+    animation: fadeUp 0.45s ease both;
+  }
+
+  .vip-card:hover {
+    transform: translateY(-3px);
   }
 
   /* Katta, qulay kiritish maydoni */
@@ -52,6 +66,327 @@
   /* Kichik yorliq (badge) */
   .badge {
     @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-bold;
+  }
+}
+
+/* ============================================================
+   ANIMATSIYALAR
+   ============================================================ */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  70% {
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes leafGrow {
+  0% {
+    opacity: 0;
+    transform: scale(0.1) rotate(-35deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.08) rotate(6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes stemGrow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes splashOut {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes progressBar {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.45s ease both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease both;
+}
+
+.animate-pop {
+  animation: popIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.page-enter {
+  animation: fadeUp 0.35s ease both;
+}
+
+/* ============================================================
+   SPLASH SCREEN
+   ============================================================ */
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: radial-gradient(circle at 50% 35%, #dcfce7 0%, #f0fdf4 45%, #ffffff 100%);
+}
+
+.splash-screen.splash-hide {
+  animation: splashOut 0.35s ease forwards;
+}
+
+.dark .splash-screen {
+  background: radial-gradient(circle at 50% 35%, #14532d 0%, #052e16 55%, #020617 100%);
+}
+
+.splash-tree {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.splash-stem {
+  width: 8px;
+  height: 66px;
+  border-radius: 999px;
+  background: linear-gradient(to top, #15803d, #22c55e);
+  transform-origin: bottom center;
+  animation: stemGrow 0.65s ease-out both;
+}
+
+.splash-leaf {
+  position: absolute;
+  bottom: 46px;
+  width: 52px;
+  height: 34px;
+  border-radius: 100% 0 100% 0;
+  background: linear-gradient(135deg, #4ade80, #16a34a);
+  box-shadow: 0 4px 14px rgba(22, 163, 74, 0.35);
+  transform-origin: bottom right;
+  animation: leafGrow 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.splash-leaf.left {
+  right: 50%;
+  border-radius: 0 100% 0 100%;
+  transform-origin: bottom left;
+  animation-delay: 0.12s;
+}
+
+.splash-leaf.right {
+  left: 50%;
+  animation-delay: 0.28s;
+}
+
+.splash-leaf.top {
+  bottom: 72px;
+  left: 50%;
+  width: 42px;
+  height: 28px;
+  margin-left: -2px;
+  border-radius: 100% 0 100% 0;
+  animation-delay: 0.42s;
+}
+
+.splash-bar {
+  width: 140px;
+  height: 6px;
+  border-radius: 999px;
+  background: #dcfce7;
+  overflow: hidden;
+}
+
+.dark .splash-bar {
+  background: #14532d;
+}
+
+.splash-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #22c55e, #16a34a);
+  animation: progressBar 1.15s ease-out both;
+}
+
+/* ============================================================
+   DARK MODE — asosiy yuzalar
+   ============================================================ */
+.dark body {
+  background-color: #052e16;
+  color: #e2e8f0;
+}
+
+.dark .card {
+  background-color: #0b1f16;
+  border-color: #14532d;
+  color: #e2e8f0;
+  box-shadow: none;
+}
+
+.dark .vip-card {
+  background: linear-gradient(to bottom, #3b2f0b, #0b1f16 60%);
+  border-color: #b45309;
+  color: #fef3c7;
+}
+
+.dark .input {
+  background-color: #0f291e;
+  border-color: #14532d;
+  color: #e2e8f0;
+}
+
+.dark .input::placeholder {
+  color: #64748b;
+}
+
+.dark .label {
+  color: #cbd5e1;
+}
+
+.dark .btn-secondary {
+  background-color: #0f291e;
+  border-color: #166534;
+  color: #86efac;
+}
+
+.dark .btn-secondary:hover {
+  background-color: #14532d;
+}
+
+.dark .bg-white {
+  background-color: #0b1f16 !important;
+}
+
+.dark .bg-white\/90 {
+  background-color: rgba(11, 31, 22, 0.92) !important;
+}
+
+.dark .bg-white\/70,
+.dark .bg-white\/60,
+.dark .bg-white\/80 {
+  background-color: rgba(15, 41, 30, 0.8) !important;
+}
+
+.dark .bg-green-50,
+.dark .bg-green-50\/60,
+.dark .bg-green-50\/70 {
+  background-color: #0f291e !important;
+}
+
+.dark .bg-green-100 {
+  background-color: #14532d !important;
+}
+
+.dark .bg-slate-100 {
+  background-color: #1e293b !important;
+}
+
+.dark .bg-amber-50 {
+  background-color: #3b2f0b !important;
+}
+
+.dark .bg-red-50 {
+  background-color: #2b1214 !important;
+}
+
+.dark .text-slate-900,
+.dark .text-slate-800 {
+  color: #f1f5f9 !important;
+}
+
+.dark .text-slate-700,
+.dark .text-slate-600 {
+  color: #cbd5e1 !important;
+}
+
+.dark .text-slate-500 {
+  color: #94a3b8 !important;
+}
+
+.dark .border-green-100,
+.dark .border-green-200 {
+  border-color: #14532d !important;
+}
+
+.dark header,
+.dark nav.fixed {
+  background-color: rgba(11, 31, 22, 0.95) !important;
+  border-color: #14532d !important;
+}
+
+/* ============================================================
+   CHOP ETISH (Print / PDF)
+   ============================================================ */
+@media print {
+  header,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  main {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .card {
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    animation: none !important;
+    break-inside: avoid;
   }
 }
 

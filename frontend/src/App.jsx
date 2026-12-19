@@ -15,6 +15,14 @@ import Market from './pages/Market';
 import AIAdvisor from './pages/AIAdvisor';
 import AgroTools from './pages/AgroTools';
 import Admin from './pages/Admin';
+import SellerProfile from './pages/SellerProfile';
+import MarketPrices from './pages/MarketPrices';
+import GreenWall from './pages/GreenWall';
+import AgroServices from './pages/AgroServices';
+import Diseases from './pages/Diseases';
+import Community from './pages/Community';
+import More from './pages/More';
+import SplashScreen from './components/SplashScreen';
 
 // Bosh sahifa: mehmonni bozorga, adminni admin panelga, qolganini boshqaruvga yuboradi
 function HomeRoute() {
@@ -73,6 +81,7 @@ export default function App() {
     <BrowserRouter>
       <AuthProvider>
         <SiteProvider>
+          <SplashScreen />
           <MaintenanceGate>
             <Routes>
               {/* Kirish va ro'yxatdan o'tish */}
@@ -124,6 +133,13 @@ export default function App() {
                 />
                 {/* Bozor hamma uchun ochiq */}
                 <Route path="/market" element={<Market />} />
+                <Route path="/seller/:id" element={<SellerProfile />} />
+                <Route path="/prices" element={<MarketPrices />} />
+                <Route path="/green" element={<GreenWall />} />
+                <Route path="/services" element={<AgroServices />} />
+                <Route path="/diseases" element={<Diseases />} />
+                <Route path="/community" element={<Community />} />
+                <Route path="/more" element={<More />} />
               </Route>
 
               {/* Noto'g'ri manzil — bosh sahifaga */}

@@ -61,6 +61,13 @@ const userSchema = new mongoose.Schema(
       default: true,
     },
 
+    // "Yashil Makon" — foydalanuvchi ekkan daraxtlar soni
+    treesPlanted: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+
     // Saqlangan (sevimli) e'lonlar
     favorites: [
       {

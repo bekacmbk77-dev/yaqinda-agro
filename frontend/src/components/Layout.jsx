@@ -1,7 +1,7 @@
 // ============================================================
 // LAYOUT — Yuqori sarlavha, desktop menyu va mobil pastki menyu
 // ============================================================
-import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
   Package,
@@ -13,35 +13,60 @@ import {
   Sparkles,
   ShieldCheck,
   Calculator,
+  BarChart3,
+  TreePine,
+  Tractor,
+  Bug,
+  MessagesSquare,
+  LayoutGrid,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { getRoleLabel } from '../constants/options';
 import InstallAppButton from './InstallAppButton';
+import GlobalSearch from './GlobalSearch';
+import ThemeToggle from './ThemeToggle';
 import { useSite } from '../context/SiteContext';
 
-// Menyu bandlari
+// Menyu bandlari (mobile: mobil pastki menyuda ko'rinadigan asosiy bandlar)
 const NAV_ITEMS = [
-  { to: '/', label: 'Boshqaruv', icon: LayoutDashboard, end: true, roles: ['fermer', 'pitomnik', 'xaridor'] },
-  { to: '/inventory', label: 'Ombor', icon: Package, roles: ['fermer', 'pitomnik'] },
-  { to: '/finance', label: 'Daftar', icon: Wallet, roles: ['fermer', 'pitomnik', 'xaridor'] },
-  { to: '/market', label: 'Bozor', icon: Store, roles: ['fermer', 'pitomnik', 'xaridor'] },
+  { to: '/', label: 'Boshqaruv', icon: LayoutDashboard, end: true, roles: ['fermer', 'pitomnik', 'xaridor'], mobile: true },
+  { to: '/inventory', label: 'Ombor', icon: Package, roles: ['fermer', 'pitomnik'], mobile: true },
+  { to: '/finance', label: 'Daftar', icon: Wallet, roles: ['fermer', 'pitomnik', 'xaridor'], mobile: true },
+  { to: '/market', label: 'Bozor', icon: Store, roles: ['fermer', 'pitomnik', 'xaridor'], mobile: true },
   { to: '/agro-tools', label: 'Agro-Yordamchi', icon: Calculator, roles: ['fermer', 'pitomnik', 'xaridor'] },
   { to: '/ai', label: 'AI Maslahatchi', icon: Sparkles, roles: ['fermer', 'pitomnik', 'xaridor'] },
-  { to: '/admin', label: 'Admin Panel', icon: ShieldCheck, roles: ['admin'] },
+  { to: '/prices', label: 'Narxlar', icon: BarChart3, roles: ['fermer', 'pitomnik', 'xaridor'] },
+  { to: '/green', label: 'Yashil Makon', icon: TreePine, roles: ['fermer', 'pitomnik', 'xaridor'] },
+  { to: '/services', label: 'Xizmatlar', icon: Tractor, roles: ['fermer', 'pitomnik', 'xaridor'] },
+  { to: '/diseases', label: 'Kasalliklar', icon: Bug, roles: ['fermer', 'pitomnik', 'xaridor'] },
+  { to: '/community', label: 'Maslahatxona', icon: MessagesSquare, roles: ['fermer', 'pitomnik', 'xaridor'] },
+  { to: '/admin', label: 'Admin Panel', icon: ShieldCheck, roles: ['admin'], mobile: true },
 ];
 
-// Mobil pastki menyu ustunlari soni
 const MOBILE_COLS = ['grid-cols-1', 'grid-cols-1', 'grid-cols-2', 'grid-cols-3', 'grid-cols-4', 'grid-cols-5', 'grid-cols-6'];
 
 export default function Layout() {
   const { user, logout } = useAuth();
   const { settings } = useSite();
   const navigate = useNavigate();
+  const location = useLocation();
 
   // Foydalanuvchi roliga mos menyu bandlari
   const navItems = user
     ? NAV_ITEMS.filter((item) => item.roles.includes(user.role))
     : [];
+
+  // Mobil pastki menyu: 5 ta asosiy band + "Ko'proq"
+  const mobileBase = user
+    ? navItems.filter((item) => item.mobile).slice(0, 5)
+    : [
+        { to: '/market', label: 'Bozor', icon: Store, end: false },
+        { to: '/prices', label: 'Narxlar', icon: BarChart3, end: false },
+      ];
+  const mobileItems = [
+    ...mobileBase,
+    { to: '/more', label: "Ko'proq", icon: LayoutGrid, end: false },
+  ];
 
   const handleLogout = () => {
     logout();
@@ -59,75 +84,82 @@ export default function Layout() {
 
       {/* Yuqori sarlavha */}
       <header className="sticky top-0 z-30 border-b border-green-100 bg-white/90 backdrop-blur">
-        <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-3 px-4 py-3">
+        <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-2 px-4 py-3">
           {/* Logotip */}
-          <NavLink to="/" className="flex items-center gap-2">
+          <NavLink to="/" className="flex shrink-0 items-center gap-2">
             <span className="grid h-10 w-10 place-items-center rounded-2xl bg-green-600 text-white shadow-md shadow-green-600/25">
               <Leaf size={22} />
             </span>
-            <span className="text-xl font-extrabold tracking-tight text-green-700">
+            <span className="hidden text-xl font-extrabold tracking-tight text-green-700 sm:inline">
               {settings.siteName || 'Yaqinda'}
             </span>
           </NavLink>
 
           {/* Desktop menyu */}
           {user && (
-            <nav className="hidden items-center gap-1 md:flex">
+            <nav className="hidden min-w-0 flex-1 items-center gap-1 overflow-x-auto md:flex">
               {navItems.map((item) => (
                 <NavLink
                   key={item.to}
                   to={item.to}
                   end={item.end}
                   className={({ isActive }) =>
-                    `flex items-center gap-2 rounded-xl px-4 py-2.5 text-base font-semibold transition ${
+                    `flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold transition ${
                       isActive
                         ? 'bg-green-100 text-green-700'
                         : 'text-slate-600 hover:bg-green-50 hover:text-green-700'
                     }`
                   }
                 >
-                  <item.icon size={20} />
+                  <item.icon size={18} />
                   {item.label}
                 </NavLink>
               ))}
             </nav>
           )}
 
-          {/* O'rnatish tugmasi, foydalanuvchi ma'lumoti va chiqish */}
-          <InstallAppButton />
-          {user ? (
-            <div className="flex items-center gap-2">
-              <div className="hidden text-right sm:block">
-                <p className="text-sm font-bold leading-tight text-slate-900">
-                  {user.fullName || user.phone}
-                </p>
-                <p className="text-xs text-slate-500">
-                  {getRoleLabel(user.role)} · {user.district}
-                </p>
+          {/* Qidiruv, mavzu, o'rnatish va foydalanuvchi */}
+          <div className="flex shrink-0 items-center gap-1.5">
+            <GlobalSearch />
+            <ThemeToggle />
+            <InstallAppButton />
+            {user ? (
+              <div className="flex items-center gap-2">
+                <div className="hidden text-right lg:block">
+                  <p className="text-sm font-bold leading-tight text-slate-900">
+                    {user.fullName || user.phone}
+                  </p>
+                  <p className="text-xs text-slate-500">
+                    {getRoleLabel(user.role)} · {user.district}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="inline-flex h-11 items-center gap-1.5 rounded-2xl bg-green-50 px-3 text-sm font-bold text-green-700 transition hover:bg-green-100"
+                >
+                  <LogOut size={18} />
+                  <span className="hidden sm:inline">Chiqish</span>
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={handleLogout}
-                className="inline-flex h-11 items-center gap-1.5 rounded-2xl bg-green-50 px-3 text-sm font-bold text-green-700 transition hover:bg-green-100"
+            ) : (
+              <NavLink
+                to="/auth"
+                className="btn-primary min-h-11 shrink-0 px-3 py-2 text-xs leading-tight sm:px-4 sm:text-sm"
               >
-                <LogOut size={18} />
-                <span className="hidden sm:inline">Chiqish</span>
-              </button>
-            </div>
-          ) : (
-            <NavLink
-              to="/auth"
-              className="btn-primary min-h-11 shrink-0 px-3 py-2 text-xs leading-tight sm:px-4 sm:text-sm"
-            >
-              <LogIn size={18} className="shrink-0" />
-              <span className="whitespace-nowrap">Tizimga kirish / Ro'yxatdan o'tish</span>
-            </NavLink>
-          )}
+                <LogIn size={18} className="shrink-0" />
+                <span className="whitespace-nowrap">Kirish</span>
+              </NavLink>
+            )}
+          </div>
         </div>
       </header>
 
-      {/* Sahifa mazmuni */}
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 pb-28 pt-5 md:pb-10">
+      {/* Sahifa mazmuni — har bir marshrut almashganda fade-in bo'ladi */}
+      <main
+        key={location.pathname}
+        className="page-enter mx-auto w-full max-w-5xl flex-1 px-4 pb-28 pt-5 md:pb-10"
+      >
         <Outlet />
       </main>
 
@@ -135,16 +167,10 @@ export default function Layout() {
       <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-green-100 bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_20px_rgba(22,163,74,0.08)] md:hidden">
         <div
           className={`mx-auto grid max-w-lg gap-0.5 px-1.5 py-1.5 ${
-            user ? MOBILE_COLS[Math.min(navItems.length, 6)] : 'grid-cols-2'
+            MOBILE_COLS[Math.min(mobileItems.length, 6)]
           }`}
         >
-          {(user
-            ? navItems
-            : [
-                { to: '/market', label: 'Bozor', icon: Store },
-                { to: '/auth', label: 'Kirish', icon: LogIn },
-              ]
-          ).map((item) => (
+          {mobileItems.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}

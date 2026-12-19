@@ -20,8 +20,11 @@ const aiRoutes = require('./routes/aiRoutes');
 const adminRoutes = require('./routes/adminRoutes');
 const settingsRoutes = require('./routes/settingsRoutes');
 const weatherRoutes = require('./routes/weatherRoutes');
+const extraRoutes = require('./routes/extraRoutes');
 const { getSiteSettings } = require('./models/SiteSetting');
 const seedAdmin = require('./utils/seedAdmin');
+const seedUzbekistan = require('./seed/seedUzbekistan');
+const Listing = require('./models/Listing');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -69,6 +72,7 @@ app.use('/api/ai', aiRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/settings', settingsRoutes);
 app.use('/api/weather', weatherRoutes);
+app.use('/api', extraRoutes);
 
 // --- Xatolarni ushlash ---
 
@@ -103,6 +107,16 @@ connectDB().then(async () => {
   await seedAdmin();
   // Sayt sozlamalari hujjati mavjudligini ta'minlaymiz
   await getSiteSettings();
+
+  // Baza bo'sh bo'lsa (5 tadan kam e'lon), demo bazani bir marta to'ldiramiz
+  try {
+    const listingCount = await Listing.countDocuments();
+    if (listingCount < 5) {
+      await seedUzbekistan();
+    }
+  } catch (error) {
+    console.error('Demo seed xatosi:', error.message);
+  }
 
   app.listen(PORT, () => {
     console.log(`Server ${PORT}-portda ishlayapti`);
