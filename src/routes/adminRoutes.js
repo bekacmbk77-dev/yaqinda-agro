@@ -25,6 +25,12 @@ const {
   getLogs,
 } = require('../controllers/adminController');
 const {
+  adminGetNews,
+  adminCreateNews,
+  adminUpdateNews,
+  adminDeleteNews,
+} = require('../controllers/newModulesController');
+const {
   getSettings,
   updateSettings,
 } = require('../controllers/settingsController');
@@ -59,5 +65,11 @@ router.delete('/users/:id', deleteUser);
 
 // Tizim jurnali
 router.get('/logs', getLogs);
+
+// Yangiliklar boshqaruvi
+router.get('/news', adminGetNews);
+router.post('/news', adminCreateNews);
+router.put('/news/:id', adminUpdateNews);
+router.delete('/news/:id', adminDeleteNews);
 
 module.exports = router;

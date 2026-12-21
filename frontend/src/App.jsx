@@ -25,6 +25,10 @@ import More from './pages/More';
 import PassportGenerator from './pages/PassportGenerator';
 import FieldMapper from './pages/FieldMapper';
 import Subsidies from './pages/Subsidies';
+import News from './pages/News';
+import Exporters from './pages/Exporters';
+import Specialists from './pages/Specialists';
+import VerifiedNurseries from './pages/VerifiedNurseries';
 import Auctions from './pages/Auctions';
 import ColdStorage from './pages/ColdStorage';
 import SoilGuide from './pages/SoilGuide';
@@ -153,6 +157,10 @@ export default function App() {
                 <Route path="/passport/:passportId" element={<PassportGenerator />} />
                 <Route path="/field-mapper" element={<FieldMapper />} />
                 <Route path="/subsidies" element={<Subsidies />} />
+                <Route path="/news" element={<News />} />
+                <Route path="/exporters" element={<Exporters />} />
+                <Route path="/specialists" element={<Specialists />} />
+                <Route path="/verified-nurseries" element={<VerifiedNurseries />} />
                 <Route path="/auctions" element={<Auctions />} />
                 <Route path="/cold-storage" element={<ColdStorage />} />
                 <Route path="/soil-guide" element={<SoilGuide />} />

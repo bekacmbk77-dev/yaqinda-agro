@@ -37,6 +37,7 @@ import {
   Megaphone,
   Wrench,
   Eye,
+  Newspaper,
 } from 'lucide-react';
 import api, { getApiError, getImageUrl } from '../api/client';
 import { useAuth } from '../context/AuthContext';
@@ -55,6 +56,7 @@ const SECTIONS = [
   { id: 'users', label: 'Foydalanuvchilar', icon: Users },
   { id: 'categories', label: 'Kategoriyalar', icon: Tags },
   { id: 'logs', label: 'Tizim Jurnali', icon: ScrollText },
+  { id: 'news', label: 'Yangiliklar Boshqaruvi', icon: Newspaper },
 ];
 
 const ROLES = [
@@ -135,6 +137,9 @@ export default function Admin() {
   const [listings, setListings] = useState([]);
   const [users, setUsers] = useState([]);
   const [logs, setLogs] = useState([]);
+  const [news, setNews] = useState([]);
+  const [newsForm, setNewsForm] = useState({ title: '', summary: '', content: '', category: 'Yangilik', image: '' });
+  const [editingNews, setEditingNews] = useState(null);
 
   const [settingsForm, setSettingsForm] = useState(null);
   const [categories, setCategories] = useState(LISTING_CATEGORIES);
@@ -168,7 +173,7 @@ export default function Admin() {
     setError('');
     setLoading(true);
     try {
-      const [statsRes, analyticsRes, settingsRes, listingsRes, usersRes, logsRes] =
+      const [statsRes, analyticsRes, settingsRes, listingsRes, usersRes, logsRes, newsRes] =
         await Promise.all([
           api.get('/admin/stats'),
           api.get('/admin/analytics'),
@@ -176,6 +181,7 @@ export default function Admin() {
           api.get('/admin/listings'),
           api.get('/admin/users'),
           api.get('/admin/logs'),
+          api.get('/admin/news'),
         ]);
 
       setStats(statsRes.data.stats);
@@ -189,6 +195,7 @@ export default function Admin() {
       setListings(listingsRes.data.listings || []);
       setUsers(usersRes.data.users || []);
       setLogs(logsRes.data.logs || []);
+      setNews(newsRes.data.news || []);
     } catch (err) {
       setError(getApiError(err));
     } finally {
@@ -474,6 +481,64 @@ export default function Admin() {
         prev.filter((l) => (l.seller?._id || l.seller) !== target._id)
       );
       showSuccess("Foydalanuvchi o'chirildi");
+    } catch (err) {
+      setError(getApiError(err));
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  // ---------- Yangiliklar ----------
+  const resetNewsForm = () => {
+    setNewsForm({ title: '', summary: '', content: '', category: 'Yangilik', image: '' });
+    setEditingNews(null);
+  };
+
+  const saveNews = async (e) => {
+    e.preventDefault();
+    setError('');
+    if (!newsForm.title.trim()) {
+      setError('Sarlavha kiritilishi shart');
+      return;
+    }
+    setBusyId('news');
+    try {
+      if (editingNews) {
+        const { data } = await api.put(`/admin/news/${editingNews._id}`, newsForm);
+        setNews((prev) => prev.map((n) => (n._id === editingNews._id ? data.news : n)));
+        showSuccess('Yangilik yangilandi');
+      } else {
+        const { data } = await api.post('/admin/news', newsForm);
+        setNews((prev) => [data.news, ...prev]);
+        showSuccess("Yangilik qo'shildi");
+      }
+      resetNewsForm();
+    } catch (err) {
+      setError(getApiError(err));
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const editNewsItem = (item) => {
+    setEditingNews(item);
+    setNewsForm({
+      title: item.title || '',
+      summary: item.summary || '',
+      content: item.content || '',
+      category: item.category || 'Yangilik',
+      image: item.image || '',
+    });
+  };
+
+  const deleteNewsItem = async (item) => {
+    if (!window.confirm(`"${item.title}" o'chirilsinmi?`)) return;
+    setError('');
+    setBusyId(item._id);
+    try {
+      await api.delete(`/admin/news/${item._id}`);
+      setNews((prev) => prev.filter((n) => n._id !== item._id));
+      showSuccess("Yangilik o'chirildi");
     } catch (err) {
       setError(getApiError(err));
     } finally {
@@ -1226,6 +1291,119 @@ export default function Admin() {
                         </button>
                       </div>
                     ))}
+                  </div>
+                </div>
+              )}
+
+              {/* 6b. Yangiliklar boshqaruvi */}
+              {section === 'news' && (
+                <div className="space-y-4">
+                  <form onSubmit={saveNews} className="card space-y-3">
+                    <h2 className="text-lg font-extrabold text-slate-900">
+                      {editingNews ? 'Yangilikni tahrirlash' : "Yangi yangilik qo'shish"}
+                    </h2>
+                    <div>
+                      <label className="label">Sarlavha *</label>
+                      <input
+                        type="text"
+                        className="input"
+                        value={newsForm.title}
+                        onChange={(e) => setNewsForm((p) => ({ ...p, title: e.target.value }))}
+                        required
+                      />
+                    </div>
+                    <div>
+                      <label className="label">Kategoriya</label>
+                      <select
+                        className="input"
+                        value={newsForm.category}
+                        onChange={(e) => setNewsForm((p) => ({ ...p, category: e.target.value }))}
+                      >
+                        {['Yangilik', 'Subsidiya', 'Yashil Makon', 'Eksport'].map((c) => (
+                          <option key={c} value={c}>{c}</option>
+                        ))}
+                      </select>
+                    </div>
+                    <div>
+                      <label className="label">Qisqa mazmun</label>
+                      <textarea
+                        rows={2}
+                        className="input"
+                        value={newsForm.summary}
+                        onChange={(e) => setNewsForm((p) => ({ ...p, summary: e.target.value }))}
+                      />
+                    </div>
+                    <div>
+                      <label className="label">To'liq matn</label>
+                      <textarea
+                        rows={5}
+                        className="input"
+                        value={newsForm.content}
+                        onChange={(e) => setNewsForm((p) => ({ ...p, content: e.target.value }))}
+                      />
+                    </div>
+                    <div>
+                      <label className="label">Rasm URL (ixtiyoriy)</label>
+                      <input
+                        type="text"
+                        className="input"
+                        value={newsForm.image}
+                        onChange={(e) => setNewsForm((p) => ({ ...p, image: e.target.value }))}
+                      />
+                    </div>
+                    <div className="flex gap-2">
+                      {editingNews && (
+                        <button type="button" onClick={resetNewsForm} className="btn-secondary flex-1">
+                          Bekor qilish
+                        </button>
+                      )}
+                      <button type="submit" className="btn-primary flex-1" disabled={busyId === 'news'}>
+                        <Save size={18} />
+                        {busyId === 'news'
+                          ? 'Saqlanmoqda...'
+                          : editingNews
+                          ? 'Saqlash'
+                          : "Qo'shish"}
+                      </button>
+                    </div>
+                  </form>
+
+                  <div className="space-y-3">
+                    {news.length === 0 ? (
+                      <div className="card text-center text-slate-500">Yangiliklar yo'q</div>
+                    ) : (
+                      news.map((item) => (
+                        <div key={item._id} className="card space-y-2 p-4">
+                          <div className="flex items-start justify-between gap-3">
+                            <div className="min-w-0 flex-1">
+                              <span className="badge bg-green-100 text-green-700">{item.category}</span>
+                              <h3 className="mt-1 text-base font-extrabold text-slate-900 break-words">
+                                {item.title}
+                              </h3>
+                              {item.summary && (
+                                <p className="text-sm text-slate-600 break-words">{item.summary}</p>
+                              )}
+                            </div>
+                            <div className="flex shrink-0 gap-2">
+                              <button
+                                type="button"
+                                onClick={() => editNewsItem(item)}
+                                className="grid h-10 w-10 place-items-center rounded-xl bg-sky-50 text-sky-700 transition hover:bg-sky-100"
+                              >
+                                <Pencil size={17} />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => deleteNewsItem(item)}
+                                className="grid h-10 w-10 place-items-center rounded-xl bg-red-50 text-red-600 transition hover:bg-red-100"
+                              >
+                                <Trash2 size={17} />
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      ))
+                    )}
                   </div>
                 </div>
               )}

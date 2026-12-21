@@ -29,6 +29,9 @@ import {
   GraduationCap,
   ChevronDown,
   User,
+  Newspaper,
+  Globe,
+  Wrench,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { getRoleLabel } from '../constants/options';
@@ -67,6 +70,10 @@ const ECOSYSTEM_ITEMS = [
   { to: '/soil-guide', title: 'Tuproq Tahlilchisi', desc: 'Hudud va 95%+ mos daraxtlar', icon: Sprout, tone: 'bg-lime-100 text-lime-700' },
   { to: '/academy', title: 'Agro-Akademiya', desc: 'Qo\'llanmalar, video va sertifikat', icon: GraduationCap, tone: 'bg-purple-100 text-purple-700' },
   { to: '/escrow', title: 'Xavfsiz Savdo', desc: 'Escrow kafolat tizimi', icon: ShieldCheck, tone: 'bg-rose-100 text-rose-700' },
+  { to: '/news', title: 'Agro-Yangiliklar', desc: 'Yangiliklar va subsidiyalar', icon: Newspaper, tone: 'bg-sky-100 text-sky-700' },
+  { to: '/exporters', title: 'Eksportchilar Tarmog\'i', desc: 'Ulgurji xaridorlar va eksport', icon: Globe, tone: 'bg-indigo-100 text-indigo-700' },
+  { to: '/specialists', title: 'Ustalar Katalogi', desc: 'Payvandchi va agronom ustalar', icon: Wrench, tone: 'bg-amber-100 text-amber-700' },
+  { to: '/verified-nurseries', title: 'Sertifikatlangan Pitomniklar', desc: 'Top reyting va kafolat', icon: ShieldCheck, tone: 'bg-green-100 text-green-700' },
 ];
 
 export default function Layout() {

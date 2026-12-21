@@ -20,6 +20,9 @@ import {
   ShieldCheck,
   ArrowRight,
   User,
+  Newspaper,
+  Globe,
+  Wrench,
 } from 'lucide-react';
 
 const LINKS = [
@@ -85,6 +88,34 @@ const LINKS = [
     desc: 'Escrow kafolat tizimi va bitim kuzatuvi',
     icon: ShieldCheck,
     tone: 'bg-rose-100 text-rose-700',
+  },
+  {
+    to: '/news',
+    title: 'Agro-Yangiliklar',
+    desc: 'Yangiliklar va subsidiyalar blogi',
+    icon: Newspaper,
+    tone: 'bg-sky-100 text-sky-700',
+  },
+  {
+    to: '/exporters',
+    title: 'Eksportchilar Tarmog\'i',
+    desc: 'Ulgurji xaridorlar va eksport',
+    icon: Globe,
+    tone: 'bg-indigo-100 text-indigo-700',
+  },
+  {
+    to: '/specialists',
+    title: 'Ustalar Katalogi',
+    desc: 'Payvandchi va agronom ustalar',
+    icon: Wrench,
+    tone: 'bg-amber-100 text-amber-700',
+  },
+  {
+    to: '/verified-nurseries',
+    title: 'Sertifikatlangan Pitomniklar',
+    desc: 'Top reyting va kafolat',
+    icon: ShieldCheck,
+    tone: 'bg-green-100 text-green-700',
   },
   {
     to: '/prices',
