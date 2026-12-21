@@ -8,8 +8,8 @@ const { sendTelegramMessage } = require('../utils/telegram');
 // PUT /api/users/me/telegram — Telegram ID ni saqlash
 const updateTelegram = async (req, res) => {
   try {
-    const telegramId = typeof req.body?.telegramId === 'string' ? req.body.telegramId.trim() : '';
-    if (telegramId && !/^-?\\d+$/.test(telegramId)) {
+    const telegramId = String(req.body?.telegramId || '').trim();
+    if (telegramId && !/^-?\d+$/.test(telegramId)) {
       return res.status(400).json({
         ok: false,
         message: "Telegram ID faqat raqamlardan iborat bo'lishi kerak",
@@ -34,6 +34,18 @@ const updateTelegram = async (req, res) => {
 // POST /api/users/me/telegram/test — Test xabar yuborish
 const testTelegram = async (req, res) => {
   try {
+    const telegramId = String(req.body?.telegramId || '').trim();
+    if (telegramId) {
+      if (!/^-?\d+$/.test(telegramId)) {
+        return res.status(400).json({
+          ok: false,
+          message: "Telegram ID faqat raqamlardan iborat bo'lishi kerak",
+        });
+      }
+      req.user.telegramId = telegramId;
+      await req.user.save();
+    }
+
     const chatId = req.user.telegramId;
     if (!chatId) {
       return res.status(400).json({

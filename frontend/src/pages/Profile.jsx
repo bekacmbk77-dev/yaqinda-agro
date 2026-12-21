@@ -18,12 +18,17 @@ export default function Profile() {
 
   const handleSave = async (e) => {
     e.preventDefault();
+    const id = String(telegramId || '').trim();
+    if (id && !/^-?\d+$/.test(id)) {
+      setError("Telegram ID faqat raqamlardan iborat bo'lishi kerak");
+      return;
+    }
     setSaving(true);
     setMessage('');
     setError('');
     try {
-      const { data } = await api.put('/users/me/telegram', { telegramId: telegramId.trim() });
-      updateUser({ telegramId: data?.user?.telegramId ?? telegramId.trim() });
+      const { data } = await api.put('/users/me/telegram', { telegramId: id });
+      updateUser({ telegramId: data?.user?.telegramId ?? id });
       setMessage(data?.message || 'Saqlandi');
     } catch (err) {
       setError(getApiError(err));
@@ -33,11 +38,20 @@ export default function Profile() {
   };
 
   const handleTest = async () => {
+    const id = String(telegramId || '').trim();
+    if (id && !/^-?\d+$/.test(id)) {
+      setError("Telegram ID faqat raqamlardan iborat bo'lishi kerak");
+      return;
+    }
     setTesting(true);
     setMessage('');
     setError('');
     try {
-      const { data } = await api.post('/users/me/telegram/test');
+      // Avval maydondagi raqamni saqlaymiz
+      const { data: saveData } = await api.put('/users/me/telegram', { telegramId: id });
+      updateUser({ telegramId: saveData?.user?.telegramId ?? id });
+      // Keyin darhol test xabar yuboramiz
+      const { data } = await api.post('/users/me/telegram/test', { telegramId: id });
       setMessage(data?.message || 'Test xabar yuborildi');
     } catch (err) {
       setError(getApiError(err));
@@ -139,7 +153,7 @@ export default function Profile() {
         <p className="text-sm text-slate-600">
           Texnik yordam, VIP/TOP e'lon yoki boshqa savollar uchun Super Admin bilan bog'laning.
         </p>
-        <AdminContactButton />
+        {user?.role !== 'admin' && <AdminContactButton />}
       </div>
     </div>
   );
