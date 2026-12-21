@@ -76,7 +76,7 @@ const LISTING_FILTERS = [
 
 const STATUS_BADGES = {
   pending: { label: 'Tekshiruvda', className: 'bg-amber-100 text-amber-700' },
-  approved: { label: 'Tasdiqlangan', className: 'bg-green-100 text-green-700' },
+  approved: { label: 'Tasdiqlangan', className: 'bg-emerald-100 text-emerald-700' },
   rejected: { label: 'Rad etilgan', className: 'bg-red-100 text-red-600' },
 };
 
@@ -114,7 +114,7 @@ function Switch({ checked, onChange, disabled }) {
       disabled={disabled}
       onClick={() => onChange(!checked)}
       className={`relative inline-flex h-8 w-14 shrink-0 items-center rounded-full transition disabled:opacity-50 ${
-        checked ? 'bg-green-600' : 'bg-slate-300'
+        checked ? 'bg-emerald-600' : 'bg-slate-300'
       }`}
     >
       <span
@@ -563,10 +563,10 @@ export default function Admin() {
   const pendingCount = listings.filter((l) => l.status === 'pending').length;
 
   const statCards = [
-    { title: 'Jami foydalanuvchilar', value: stats?.users?.total ?? 0, icon: Users, tone: 'bg-green-600 text-white' },
-    { title: "Jami e'lonlar", value: stats?.listings?.total ?? 0, icon: Store, tone: 'bg-white text-slate-900 border border-green-100' },
+    { title: 'Jami foydalanuvchilar', value: stats?.users?.total ?? 0, icon: Users, tone: 'bg-emerald-600 text-white' },
+    { title: "Jami e'lonlar", value: stats?.listings?.total ?? 0, icon: Store, tone: 'bg-white text-slate-900 border border-emerald-100' },
     { title: "Tekshiruvdagi e'lonlar", value: stats?.listings?.pending ?? 0, icon: Clock, tone: 'bg-amber-500 text-white' },
-    { title: 'VIP / TOP e\'lonlar', value: stats?.listings?.vip ?? 0, icon: Star, tone: 'bg-white text-slate-900 border border-green-100' },
+    { title: 'VIP / TOP e\'lonlar', value: stats?.listings?.vip ?? 0, icon: Star, tone: 'bg-white text-slate-900 border border-emerald-100' },
   ];
 
   const roleCards = [
@@ -584,7 +584,7 @@ export default function Admin() {
   return (
     <div className="space-y-4">
       {/* Yuqori boshqaruv paneli */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-gradient-to-r from-green-700 to-emerald-600 p-4 text-white shadow-lg shadow-green-700/20 sm:p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-gradient-to-r from-emerald-700 to-emerald-600 p-4 text-white shadow-lg shadow-emerald-700/20 sm:p-5">
         <div className="flex items-center gap-3">
           <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white/20">
             <ShieldCheck size={24} />
@@ -593,7 +593,7 @@ export default function Admin() {
             <h1 className="text-lg font-extrabold leading-tight sm:text-2xl">
               Master Admin Panel
             </h1>
-            <p className="text-xs text-green-50 sm:text-sm">
+            <p className="text-xs text-emerald-50 sm:text-sm">
               {settings.siteName || 'Yaqinda'} · Razrabotchik boshqaruv markazi
             </p>
           </div>
@@ -601,7 +601,7 @@ export default function Admin() {
         <div className="flex items-center gap-2">
           <Link
             to="/market"
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-2xl bg-white px-3 text-sm font-bold text-green-700 transition hover:bg-green-50 active:scale-95"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-2xl bg-white px-3 text-sm font-bold text-emerald-700 transition hover:bg-emerald-50 active:scale-95"
           >
             <ExternalLink size={17} />
             Saytni ko'rish / Bozor
@@ -625,7 +625,7 @@ export default function Admin() {
         </div>
       )}
       {success && (
-        <div className="rounded-2xl border border-green-200 bg-green-50 px-4 py-3 text-base font-medium text-green-800">
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-base font-medium text-emerald-800">
           {success}
         </div>
       )}
@@ -647,8 +647,8 @@ export default function Admin() {
                 onClick={() => setSection(s.id)}
                 className={`inline-flex min-h-12 shrink-0 items-center gap-2 rounded-2xl px-3.5 text-sm font-bold transition md:w-full ${
                   section === s.id
-                    ? 'bg-green-600 text-white shadow-md shadow-green-600/20'
-                    : 'border border-green-100 bg-white text-slate-600 hover:bg-green-50 hover:text-green-700'
+                    ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20'
+                    : 'border border-emerald-100 bg-white text-slate-600 hover:bg-emerald-50 hover:text-emerald-700'
                 }`}
               >
                 <s.icon size={19} className="shrink-0" />
@@ -700,7 +700,7 @@ export default function Admin() {
                     {roleCards.map((card) => (
                       <div
                         key={card.title}
-                        className="rounded-3xl border border-green-100 bg-white p-4 shadow-sm"
+                        className="rounded-3xl border border-emerald-100 bg-white p-4 shadow-sm"
                       >
                         <div className="flex items-center gap-2 text-slate-500">
                           <card.icon size={18} />
@@ -716,7 +716,7 @@ export default function Admin() {
                   {/* Ombor ko'chatlari */}
                   <div className="card flex flex-wrap items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
-                      <span className="grid h-12 w-12 place-items-center rounded-2xl bg-green-50 text-green-700">
+                      <span className="grid h-12 w-12 place-items-center rounded-2xl bg-emerald-50 text-emerald-700">
                         <Package size={24} />
                       </span>
                       <div>
@@ -732,7 +732,7 @@ export default function Admin() {
                       <p className="text-sm text-slate-500">
                         Turlar: {formatNumber(analytics?.inventory?.kochatCount ?? 0)} ta
                       </p>
-                      <p className="text-sm font-bold text-green-700">
+                      <p className="text-sm font-bold text-emerald-700">
                         Qiymati: {formatSum(analytics?.inventory?.kochatValue ?? 0)}
                       </p>
                     </div>
@@ -755,9 +755,9 @@ export default function Admin() {
                                 <span className="font-semibold text-slate-700">{r.region}</span>
                                 <span className="font-bold text-slate-900">{r.count}</span>
                               </div>
-                              <div className="h-2 overflow-hidden rounded-full bg-green-50">
+                              <div className="h-2 overflow-hidden rounded-full bg-emerald-50">
                                 <div
-                                  className="h-full rounded-full bg-green-500"
+                                  className="h-full rounded-full bg-emerald-500"
                                   style={{
                                     width: `${Math.max(6, Math.round((r.count / maxRegionUsers) * 100))}%`,
                                   }}
@@ -784,7 +784,7 @@ export default function Admin() {
                                 <span className="font-semibold text-slate-700">{r.region}</span>
                                 <span className="font-bold text-slate-900">{r.count}</span>
                               </div>
-                              <div className="h-2 overflow-hidden rounded-full bg-green-50">
+                              <div className="h-2 overflow-hidden rounded-full bg-emerald-50">
                                 <div
                                   className="h-full rounded-full bg-emerald-500"
                                   style={{
@@ -893,7 +893,7 @@ export default function Admin() {
                         onChange={(v) => setSettingField('maintenanceMode', v)}
                       />
                     </div>
-                    <div className="flex items-center justify-between gap-4 rounded-2xl bg-green-50 p-4">
+                    <div className="flex items-center justify-between gap-4 rounded-2xl bg-emerald-50 p-4">
                       <div>
                         <p className="flex items-center gap-1.5 text-base font-bold text-slate-900">
                           <CheckCircle2 size={17} />
@@ -947,8 +947,8 @@ export default function Admin() {
                         onClick={() => setListingFilter(f.value)}
                         className={`min-h-11 rounded-full px-3.5 text-sm font-bold transition ${
                           listingFilter === f.value
-                            ? 'bg-green-600 text-white shadow-md shadow-green-600/20'
-                            : 'border border-green-100 bg-white text-slate-600 hover:bg-green-50'
+                            ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20'
+                            : 'border border-emerald-100 bg-white text-slate-600 hover:bg-emerald-50'
                         }`}
                       >
                         {f.label}
@@ -971,7 +971,7 @@ export default function Admin() {
                         return (
                           <div key={listing._id} className="card space-y-3 p-4">
                             <div className="flex gap-3">
-                              <div className="h-24 w-24 shrink-0 overflow-hidden rounded-2xl bg-green-50">
+                              <div className="h-24 w-24 shrink-0 overflow-hidden rounded-2xl bg-emerald-50">
                                 <img
                                   src={rawImage ? getImageUrl(rawImage) : DEFAULT_IMAGE}
                                   alt={listing.title}
@@ -999,7 +999,7 @@ export default function Admin() {
                                 <h2 className="text-base font-extrabold text-slate-900 break-words">
                                   {listing.title}
                                 </h2>
-                                <p className="text-base font-extrabold text-green-700">
+                                <p className="text-base font-extrabold text-emerald-700">
                                   {formatSum(listing.price)}
                                   <span className="text-sm font-semibold text-slate-500">
                                     {' '}
@@ -1032,7 +1032,7 @@ export default function Admin() {
                               </span>
                             </div>
 
-                            <div className="rounded-2xl bg-green-50 px-3 py-2 text-sm text-slate-700">
+                            <div className="rounded-2xl bg-emerald-50 px-3 py-2 text-sm text-slate-700">
                               <p className="font-bold text-slate-900">
                                 Sotuvchi: {seller.fullName || "Noma'lum"}
                               </p>
@@ -1048,7 +1048,7 @@ export default function Admin() {
                                   type="button"
                                   onClick={() => approveListing(listing)}
                                   disabled={isBusy}
-                                  className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-2xl bg-green-600 px-3 text-sm font-bold text-white transition hover:bg-green-700 active:scale-[0.98] disabled:opacity-50"
+                                  className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-2xl bg-emerald-600 px-3 text-sm font-bold text-white transition hover:bg-emerald-700 active:scale-[0.98] disabled:opacity-50"
                                 >
                                   <CheckCircle2 size={17} />
                                   Tasdiqlash
@@ -1143,7 +1143,7 @@ export default function Admin() {
                                   className={`badge ${
                                     isAdmin
                                       ? 'bg-purple-100 text-purple-700'
-                                      : 'bg-green-100 text-green-700'
+                                      : 'bg-emerald-100 text-emerald-700'
                                   }`}
                                 >
                                   {getRoleLabel(item.role)}
@@ -1203,7 +1203,7 @@ export default function Admin() {
                                 className={`inline-flex min-h-12 items-center justify-center gap-1.5 rounded-2xl px-3 text-sm font-bold transition active:scale-[0.98] disabled:opacity-50 ${
                                   item.isActive
                                     ? 'bg-amber-100 text-amber-800 hover:bg-amber-200'
-                                    : 'bg-green-100 text-green-700 hover:bg-green-200'
+                                    : 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200'
                                 }`}
                               >
                                 {item.isActive ? <Ban size={17} /> : <RotateCcw size={17} />}
@@ -1275,7 +1275,7 @@ export default function Admin() {
                     {categories.map((cat) => (
                       <div
                         key={cat.value}
-                        className="flex items-center justify-between gap-3 rounded-2xl bg-green-50 px-3 py-2.5"
+                        className="flex items-center justify-between gap-3 rounded-2xl bg-emerald-50 px-3 py-2.5"
                       >
                         <div className="min-w-0">
                           <p className="text-base font-bold text-slate-900">{cat.label}</p>
@@ -1376,7 +1376,7 @@ export default function Admin() {
                         <div key={item._id} className="card space-y-2 p-4">
                           <div className="flex items-start justify-between gap-3">
                             <div className="min-w-0 flex-1">
-                              <span className="badge bg-green-100 text-green-700">{item.category}</span>
+                              <span className="badge bg-emerald-100 text-emerald-700">{item.category}</span>
                               <h3 className="mt-1 text-base font-extrabold text-slate-900 break-words">
                                 {item.title}
                               </h3>
@@ -1421,12 +1421,12 @@ export default function Admin() {
                   ) : (
                     logs.map((log) => (
                       <div key={log._id} className="card flex items-start gap-3 p-3.5">
-                        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-green-50 text-green-700">
+                        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-emerald-50 text-emerald-700">
                           <ScrollText size={19} />
                         </span>
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="badge bg-green-100 text-green-700">
+                            <span className="badge bg-emerald-100 text-emerald-700">
                               {ACTION_LABELS[log.action] || log.action}
                             </span>
                             <span className="text-xs text-slate-500">

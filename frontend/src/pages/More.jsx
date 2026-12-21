@@ -38,7 +38,7 @@ const LINKS = [
     title: "Ko'chat Pasporti",
     desc: 'QR-kodli raqamli sertifikat yaratish va yuklab olish',
     icon: QrCode,
-    tone: 'bg-green-100 text-green-700',
+    tone: 'bg-emerald-100 text-emerald-700',
   },
   {
     to: '/field-mapper',
@@ -115,7 +115,7 @@ const LINKS = [
     title: 'Sertifikatlangan Pitomniklar',
     desc: 'Top reyting va kafolat',
     icon: ShieldCheck,
-    tone: 'bg-green-100 text-green-700',
+    tone: 'bg-emerald-100 text-emerald-700',
   },
   {
     to: '/prices',
@@ -129,7 +129,7 @@ const LINKS = [
     title: 'Yashil Makon',
     desc: "Ekilgan daraxtlar hisoblagichi va Top-10 bog'bonlar",
     icon: TreePine,
-    tone: 'bg-green-100 text-green-700',
+    tone: 'bg-emerald-100 text-emerald-700',
   },
   {
     to: '/services',

@@ -189,7 +189,7 @@ export default function Auctions() {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="flex items-center gap-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
-            <Gavel size={27} className="text-green-600" />
+            <Gavel size={27} className="text-emerald-600" />
             Onlayn Auksion
           </h1>
           <p className="mt-1 text-base text-slate-600">
@@ -229,7 +229,7 @@ export default function Auctions() {
         </p>
       )}
       {notice && (
-        <p className="flex items-start gap-2 rounded-2xl bg-green-50 px-4 py-3 text-sm font-semibold text-green-700">
+        <p className="flex items-start gap-2 rounded-2xl bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-700">
           <CheckCircle2 size={18} className="mt-0.5 shrink-0" /> {notice}
         </p>
       )}
@@ -241,8 +241,8 @@ export default function Auctions() {
           onClick={() => setTab('active')}
           className={`min-h-11 rounded-full px-4 text-sm font-bold transition ${
             tab === 'active'
-              ? 'bg-green-600 text-white shadow-md shadow-green-600/20'
-              : 'border border-green-100 bg-white text-slate-600 hover:bg-green-50'
+              ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20'
+              : 'border border-emerald-100 bg-white text-slate-600 hover:bg-emerald-50'
           }`}
         >
           Faol lotlar ({activeCount})
@@ -252,8 +252,8 @@ export default function Auctions() {
           onClick={() => setTab('ended')}
           className={`min-h-11 rounded-full px-4 text-sm font-bold transition ${
             tab === 'ended'
-              ? 'bg-green-600 text-white shadow-md shadow-green-600/20'
-              : 'border border-green-100 bg-white text-slate-600 hover:bg-green-50'
+              ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20'
+              : 'border border-emerald-100 bg-white text-slate-600 hover:bg-emerald-50'
           }`}
         >
           Yakunlangan ({endedCount})
@@ -280,10 +280,10 @@ export default function Auctions() {
             const minNext = Number(lot.currentPrice) + Number(lot.minIncrement);
             const recentBids = [...(lot.bids || [])].reverse().slice(0, 4);
             const tones = [
-              'from-green-600 via-emerald-500 to-teal-500',
-              'from-emerald-600 via-green-500 to-lime-500',
-              'from-teal-600 via-emerald-500 to-green-500',
-              'from-lime-600 via-green-500 to-emerald-500',
+              'from-emerald-600 via-emerald-500 to-teal-500',
+              'from-emerald-600 via-emerald-500 to-lime-500',
+              'from-teal-600 via-emerald-500 to-emerald-500',
+              'from-lime-600 via-emerald-500 to-emerald-500',
             ];
             return (
               <div key={lot._id} className="card flex flex-col gap-3 overflow-hidden">
@@ -332,13 +332,13 @@ export default function Auctions() {
                 )}
 
                 {/* Narx bloki */}
-                <div className="rounded-2xl bg-green-50 p-4 dark:bg-green-950/40">
+                <div className="rounded-2xl bg-emerald-50 p-4 dark:bg-emerald-950/40">
                   <div className="flex flex-wrap items-end justify-between gap-2">
                     <div>
-                      <p className="text-[11px] font-extrabold uppercase tracking-wide text-green-700 dark:text-green-300">
+                      <p className="text-[11px] font-extrabold uppercase tracking-wide text-emerald-700 dark:text-emerald-300">
                         {isActive ? 'Joriy eng yuqori narx' : 'Yakuniy narx'}
                       </p>
-                      <p className="text-2xl font-extrabold text-green-800 dark:text-green-300">
+                      <p className="text-2xl font-extrabold text-emerald-800 dark:text-emerald-300">
                         {formatSum(lot.currentPrice)}
                       </p>
                     </div>
@@ -352,9 +352,9 @@ export default function Auctions() {
                     </div>
                   </div>
                   {isActive && (
-                    <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-green-100 pt-2.5 text-xs font-semibold text-slate-600 dark:border-green-900">
+                    <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-emerald-100 pt-2.5 text-xs font-semibold text-slate-600 dark:border-emerald-900">
                       <span>Keyingi minimal taklif:</span>
-                      <span className="text-sm font-extrabold text-green-700 dark:text-green-300">
+                      <span className="text-sm font-extrabold text-emerald-700 dark:text-emerald-300">
                         {formatSum(minNext)}
                       </span>
                     </div>
@@ -400,7 +400,7 @@ export default function Auctions() {
                             <span className="truncate">{bid.bidderName || 'Ishtirokchi'}</span>
                           </span>
                           <span className="shrink-0 text-right">
-                            <span className="block font-extrabold text-green-700 dark:text-green-300">
+                            <span className="block font-extrabold text-emerald-700 dark:text-emerald-300">
                               {formatSum(bid.amount)}
                             </span>
                             <span className="block text-[10px] font-medium text-slate-400">

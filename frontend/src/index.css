@@ -4,7 +4,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ============================================================
-   YAQINDA — Umumiy stillar (tabiatga mos yashil va oq ranglar)
+   YAQINDA — Zamonaviy SaaS/FinTech dizayn tizimi (slate + emerald)
    ============================================================ */
 
 @layer base {
@@ -13,27 +13,32 @@
   }
 
   body {
-    @apply bg-green-50 text-slate-900 antialiased;
+    @apply bg-slate-50 text-slate-900 antialiased;
     font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+
+  .dark body {
+    background-color: #090d16;
+    color: #e2e8f0;
   }
 }
 
 @layer components {
   /* Oq kartochka */
   .card {
-    @apply rounded-3xl border border-green-100 bg-white p-5 shadow-sm transition duration-300;
-    animation: fadeUp 0.45s ease both;
+    @apply rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition duration-200;
+    animation: fadeUp 0.4s ease both;
   }
 
   .card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 24px -12px rgba(22, 163, 74, 0.35);
+    box-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.12);
   }
 
   /* VIP / TOP e'lon kartochkasi — oltin ramka */
   .vip-card {
-    @apply rounded-3xl border-2 border-amber-400 bg-gradient-to-b from-amber-50 via-white to-white p-5 shadow-lg shadow-amber-200/70 transition duration-300;
-    animation: fadeUp 0.45s ease both;
+    @apply rounded-2xl border-2 border-amber-400 bg-gradient-to-b from-amber-50 via-white to-white p-5 shadow-lg shadow-amber-200/60 transition duration-200;
+    animation: fadeUp 0.4s ease both;
   }
 
   .vip-card:hover {
@@ -42,30 +47,30 @@
 
   /* Katta, qulay kiritish maydoni */
   .input {
-    @apply w-full rounded-2xl border-2 border-green-100 bg-white px-4 py-3.5 text-base text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-green-500 focus:ring-4 focus:ring-green-100;
+    @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-base text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100;
   }
 
   /* Maydon yorlig'i */
   .label {
-    @apply mb-1.5 block text-base font-semibold text-slate-700;
+    @apply mb-1.5 block text-sm font-semibold text-slate-700;
   }
 
-  /* Katta tugmalar (barmoq bilan bosish qulay) */
+  /* Katta tugmalar */
   .btn-primary {
-    @apply inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl bg-green-600 px-5 text-base font-bold text-white shadow-md shadow-green-600/20 transition hover:bg-green-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 text-base font-bold text-white shadow-md shadow-emerald-600/20 transition hover:bg-emerald-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .btn-secondary {
-    @apply inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl border-2 border-green-200 bg-white px-5 text-base font-bold text-green-700 transition hover:bg-green-50 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 text-base font-bold text-slate-700 transition hover:bg-slate-50 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .btn-danger {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-red-50 px-4 text-base font-bold text-red-600 transition hover:bg-red-100 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-red-50 px-4 text-base font-bold text-red-600 transition hover:bg-red-100 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   /* Kichik yorliq (badge) */
   .badge {
-    @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-bold;
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold;
   }
 }
 
@@ -73,337 +78,140 @@
    ANIMATSIYALAR
    ============================================================ */
 @keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
 }
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes popIn {
-  0% {
-    opacity: 0;
-    transform: scale(0.85);
-  }
-  70% {
-    transform: scale(1.04);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
+  0% { opacity: 0; transform: scale(0.85); }
+  70% { transform: scale(1.04); }
+  100% { opacity: 1; transform: scale(1); }
 }
-
-@keyframes leafGrow {
-  0% {
-    opacity: 0;
-    transform: scale(0.1) rotate(-35deg);
-  }
-  60% {
-    opacity: 1;
-    transform: scale(1.08) rotate(6deg);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) rotate(0deg);
-  }
-}
-
-@keyframes stemGrow {
-  from {
-    transform: scaleY(0);
-  }
-  to {
-    transform: scaleY(1);
-  }
-}
-
-@keyframes splashOut {
-  to {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-
-@keyframes progressBar {
-  from {
-    width: 0%;
-  }
-  to {
-    width: 100%;
-  }
-}
-
 @keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes splashOut { to { opacity: 0; visibility: hidden; } }
+@keyframes progressBar { from { width: 0%; } to { width: 100%; } }
+@keyframes stemGrow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes leafGrow {
+  0% { opacity: 0; transform: scale(0.1) rotate(-35deg); }
+  60% { opacity: 1; transform: scale(1.08) rotate(6deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
 }
 
-.animate-marquee {
-  animation: marquee 28s linear infinite;
-}
-
-.animate-fade-up {
-  animation: fadeUp 0.45s ease both;
-}
-
-.animate-fade-in {
-  animation: fadeIn 0.4s ease both;
-}
-
-.animate-pop {
-  animation: popIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.page-enter {
-  animation: fadeUp 0.35s ease both;
-}
+.animate-marquee { animation: marquee 28s linear infinite; }
+.animate-fade-up { animation: fadeUp 0.45s ease both; }
+.animate-fade-in { animation: fadeIn 0.4s ease both; }
+.animate-pop { animation: popIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.page-enter { animation: fadeUp 0.35s ease both; }
 
 /* ============================================================
    SPLASH SCREEN
    ============================================================ */
 .splash-screen {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  background: radial-gradient(circle at 50% 35%, #dcfce7 0%, #f0fdf4 45%, #ffffff 100%);
+  position: fixed; inset: 0; z-index: 9999;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  background: radial-gradient(circle at 50% 35%, #ecfdf5 0%, #f0fdf4 45%, #ffffff 100%);
 }
-
-.splash-screen.splash-hide {
-  animation: splashOut 0.35s ease forwards;
-}
-
-.dark .splash-screen {
-  background: radial-gradient(circle at 50% 35%, #14532d 0%, #052e16 55%, #020617 100%);
-}
-
-.splash-tree {
-  position: relative;
-  width: 120px;
-  height: 120px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-}
-
-.splash-stem {
-  width: 8px;
-  height: 66px;
-  border-radius: 999px;
-  background: linear-gradient(to top, #15803d, #22c55e);
-  transform-origin: bottom center;
-  animation: stemGrow 0.65s ease-out both;
-}
-
-.splash-leaf {
-  position: absolute;
-  bottom: 46px;
-  width: 52px;
-  height: 34px;
-  border-radius: 100% 0 100% 0;
-  background: linear-gradient(135deg, #4ade80, #16a34a);
-  box-shadow: 0 4px 14px rgba(22, 163, 74, 0.35);
-  transform-origin: bottom right;
-  animation: leafGrow 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.splash-leaf.left {
-  right: 50%;
-  border-radius: 0 100% 0 100%;
-  transform-origin: bottom left;
-  animation-delay: 0.12s;
-}
-
-.splash-leaf.right {
-  left: 50%;
-  animation-delay: 0.28s;
-}
-
-.splash-leaf.top {
-  bottom: 72px;
-  left: 50%;
-  width: 42px;
-  height: 28px;
-  margin-left: -2px;
-  border-radius: 100% 0 100% 0;
-  animation-delay: 0.42s;
-}
-
-.splash-bar {
-  width: 140px;
-  height: 6px;
-  border-radius: 999px;
-  background: #dcfce7;
-  overflow: hidden;
-}
-
-.dark .splash-bar {
-  background: #14532d;
-}
-
-.splash-bar-fill {
-  height: 100%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #22c55e, #16a34a);
-  animation: progressBar 1.15s ease-out both;
-}
+.splash-screen.splash-hide { animation: splashOut 0.35s ease forwards; }
+.dark .splash-screen { background: radial-gradient(circle at 50% 35%, #064e3b 0%, #022c22 55%, #090d16 100%); }
+.splash-stem { width: 8px; height: 66px; border-radius: 999px; background: linear-gradient(to top, #059669, #10b981); transform-origin: bottom center; animation: stemGrow 0.65s ease-out both; }
+.splash-leaf { position: absolute; bottom: 46px; width: 52px; height: 34px; border-radius: 100% 0 100% 0; background: linear-gradient(135deg, #34d399, #059669); box-shadow: 0 4px 14px rgba(5, 150, 105, 0.35); transform-origin: bottom right; animation: leafGrow 0.75s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.splash-leaf.left { right: 50%; border-radius: 0 100% 0 100%; transform-origin: bottom left; animation-delay: 0.12s; }
+.splash-leaf.right { left: 50%; animation-delay: 0.28s; }
+.splash-leaf.top { bottom: 72px; left: 50%; width: 42px; height: 28px; margin-left: -2px; border-radius: 100% 0 100% 0; animation-delay: 0.42s; }
+.splash-bar { width: 140px; height: 6px; border-radius: 999px; background: #d1fae5; overflow: hidden; }
+.dark .splash-bar { background: #064e3b; }
+.splash-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #10b981, #059669); animation: progressBar 1.15s ease-out both; }
 
 /* ============================================================
-   DARK MODE — asosiy yuzalar
+   DARK MODE — asosiy yuzalar (slate tizimi)
    ============================================================ */
-.dark body {
-  background-color: #052e16;
-  color: #e2e8f0;
-}
-
 .dark .card {
-  background-color: #0b1f16;
-  border-color: #14532d;
+  background-color: #0f172a;
+  border-color: #1e293b;
   color: #e2e8f0;
   box-shadow: none;
 }
-
 .dark .vip-card {
-  background: linear-gradient(to bottom, #3b2f0b, #0b1f16 60%);
+  background: linear-gradient(to bottom, #3b2f0b, #0f172a 60%);
   border-color: #b45309;
   color: #fef3c7;
 }
-
 .dark .input {
-  background-color: #0f291e;
-  border-color: #14532d;
+  background-color: #0f172a;
+  border-color: #1e293b;
   color: #e2e8f0;
 }
-
-.dark .input::placeholder {
-  color: #64748b;
-}
-
-.dark .label {
-  color: #cbd5e1;
-}
-
+.dark .input::placeholder { color: #64748b; }
+.dark .label { color: #cbd5e1; }
 .dark .btn-secondary {
-  background-color: #0f291e;
-  border-color: #166534;
-  color: #86efac;
+  background-color: #0f172a;
+  border-color: #1e293b;
+  color: #e2e8f0;
 }
+.dark .btn-secondary:hover { background-color: #1e293b; }
 
-.dark .btn-secondary:hover {
-  background-color: #14532d;
-}
-
-.dark .bg-white {
-  background-color: #0b1f16 !important;
-}
-
-.dark .bg-white\/90 {
-  background-color: rgba(11, 31, 22, 0.92) !important;
-}
-
+/* Generic surface remapping (white -> slate-900) */
+.dark .bg-white { background-color: #0f172a !important; }
+.dark .bg-white\/90 { background-color: rgba(15, 23, 42, 0.92) !important; }
+.dark .bg-white\/80,
 .dark .bg-white\/70,
-.dark .bg-white\/60,
-.dark .bg-white\/80 {
-  background-color: rgba(15, 41, 30, 0.8) !important;
-}
+.dark .bg-white\/60 { background-color: rgba(15, 23, 42, 0.8) !important; }
 
-.dark .bg-green-50,
-.dark .bg-green-50\/60,
-.dark .bg-green-50\/70 {
-  background-color: #0f291e !important;
-}
+/* emerald tints -> slate surfaces in dark mode */
+.dark .bg-emerald-50,
+.dark .bg-emerald-50\/60,
+.dark .bg-emerald-50\/70 { background-color: #1e293b !important; }
+.dark .bg-emerald-100 { background-color: #1e293b !important; }
+.dark .bg-slate-100 { background-color: #1e293b !important; }
+.dark .bg-amber-50 { background-color: #2b1f0b !important; }
+.dark .bg-red-50 { background-color: #2b1214 !important; }
+.dark .bg-sky-50 { background-color: #0c1e33 !important; }
 
-.dark .bg-green-100 {
-  background-color: #14532d !important;
-}
+/* emerald dark surfaces -> slate */
+.dark .bg-emerald-900,
+.dark .bg-emerald-900\/30,
+.dark .bg-emerald-900\/40 { background-color: #1e293b !important; }
+.dark .bg-emerald-950,
+.dark .bg-emerald-950\/20,
+.dark .bg-emerald-950\/30,
+.dark .bg-emerald-950\/40,
+.dark .bg-emerald-950\/50,
+.dark .bg-emerald-950\/70 { background-color: #0f172a !important; }
 
-.dark .bg-slate-100 {
-  background-color: #1e293b !important;
-}
-
-.dark .bg-amber-50 {
-  background-color: #3b2f0b !important;
-}
-
-.dark .bg-red-50 {
-  background-color: #2b1214 !important;
-}
-
+/* text colors in dark mode */
 .dark .text-slate-900,
-.dark .text-slate-800 {
-  color: #f1f5f9 !important;
-}
-
+.dark .text-slate-800 { color: #f1f5f9 !important; }
 .dark .text-slate-700,
-.dark .text-slate-600 {
-  color: #cbd5e1 !important;
-}
+.dark .text-slate-600 { color: #cbd5e1 !important; }
+.dark .text-slate-500 { color: #94a3b8 !important; }
 
-.dark .text-slate-500 {
-  color: #94a3b8 !important;
-}
-
-.dark .border-green-100,
-.dark .border-green-200 {
-  border-color: #14532d !important;
-}
+/* borders in dark mode */
+.dark .border-emerald-100,
+.dark .border-emerald-200,
+.dark .border-emerald-900,
+.dark .border-slate-100,
+.dark .border-slate-200 { border-color: #1e293b !important; }
 
 .dark header,
 .dark nav.fixed {
-  background-color: rgba(11, 31, 22, 0.95) !important;
-  border-color: #14532d !important;
+  background-color: rgba(15, 23, 42, 0.95) !important;
+  border-color: #1e293b !important;
 }
 
 /* ============================================================
    CHOP ETISH (Print / PDF)
    ============================================================ */
 @media print {
-  header,
-  nav,
-  .no-print {
-    display: none !important;
-  }
-
-  body {
-    background: #ffffff !important;
-    color: #000000 !important;
-  }
-
-  main {
-    padding: 0 !important;
-    max-width: 100% !important;
-  }
-
-  .card {
-    box-shadow: none !important;
-    border: 1px solid #cbd5e1 !important;
-    animation: none !important;
-    break-inside: avoid;
-  }
+  header, nav, .no-print { display: none !important; }
+  body { background: #ffffff !important; color: #000000 !important; }
+  main { padding: 0 !important; max-width: 100% !important; }
+  .card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; animation: none !important; break-inside: avoid; }
 }
 
-/* Brauzer autofill qilganda maydonning ko'k fonini o'chiramiz */
+/* autofill */
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus,
@@ -417,30 +225,9 @@ textarea:-webkit-autofill {
   transition: background-color 9999s ease-in-out 0s;
 }
 
-/* ============================================================
-   LEAFLET XARITA (Dala o'lchagich)
-   ============================================================ */
-.leaflet-container {
-  z-index: 0;
-  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-}
-
-.dark .leaflet-bar a {
-  background-color: #0b1f16;
-  color: #e2e8f0;
-  border-color: #14532d;
-}
-
-.dark .leaflet-bar a:hover {
-  background-color: #14532d;
-  color: #f1f5f9;
-}
-
-.dark .leaflet-control-attribution {
-  background-color: rgba(11, 31, 22, 0.85);
-  color: #94a3b8;
-}
-
-.dark .leaflet-control-attribution a {
-  color: #86efac;
-}
+/* leaflet */
+.leaflet-container { z-index: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+.dark .leaflet-bar a { background-color: #0f172a; color: #e2e8f0; border-color: #1e293b; }
+.dark .leaflet-bar a:hover { background-color: #1e293b; color: #f1f5f9; }
+.dark .leaflet-control-attribution { background-color: rgba(15, 23, 42, 0.85); color: #94a3b8; }
+.dark .leaflet-control-attribution a { color: #34d399; }

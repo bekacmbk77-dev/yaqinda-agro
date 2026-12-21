@@ -39,7 +39,7 @@ export default function VerifiedNurseries() {
     <div className="page-enter space-y-5">
       <div>
         <h1 className="flex items-center gap-2 text-2xl font-extrabold text-slate-900 sm:text-3xl dark:text-slate-100">
-          <ShieldCheck size={27} className="text-green-600" />
+          <ShieldCheck size={27} className="text-emerald-600" />
           Sertifikatlangan Pitomniklar Reytingi
         </h1>
         <p className="mt-1 text-base text-slate-600 dark:text-slate-400">
@@ -87,7 +87,7 @@ export default function VerifiedNurseries() {
                         ? 'bg-gradient-to-br from-slate-400 to-slate-500 shadow-slate-400/30'
                         : rank === 3
                         ? 'bg-gradient-to-br from-orange-400 to-amber-600 shadow-orange-400/30'
-                        : 'bg-gradient-to-br from-green-500 to-emerald-600 shadow-green-500/20'
+                        : 'bg-gradient-to-br from-emerald-500 to-emerald-600 shadow-emerald-500/20'
                     }`}
                   >
                     {rank}
@@ -102,7 +102,7 @@ export default function VerifiedNurseries() {
                     </p>
                   </div>
                   {n.isVerified && (
-                    <span className="badge shrink-0 bg-green-100 text-green-700 dark:bg-green-950/40 dark:text-green-300">
+                    <span className="badge shrink-0 bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
                       <ShieldCheck size={12} className="mr-1" /> Sertifikatlangan
                     </span>
                   )}
@@ -113,9 +113,9 @@ export default function VerifiedNurseries() {
                 )}
 
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                  <div className="rounded-xl bg-green-50 px-3 py-2 dark:bg-green-950/30">
-                    <p className="text-[11px] font-bold text-green-700 dark:text-green-300">Ko'karish foizi</p>
-                    <p className="text-lg font-extrabold text-green-800 dark:text-green-200">{n.survivalRate}%</p>
+                  <div className="rounded-xl bg-emerald-50 px-3 py-2 dark:bg-emerald-950/30">
+                    <p className="text-[11px] font-bold text-emerald-700 dark:text-emerald-300">Ko'karish foizi</p>
+                    <p className="text-lg font-extrabold text-emerald-800 dark:text-emerald-200">{n.survivalRate}%</p>
                   </div>
                   <div className="rounded-xl bg-amber-50 px-3 py-2 dark:bg-amber-950/30">
                     <p className="text-[11px] font-bold text-amber-800 dark:text-amber-200">Nav kafolati</p>
@@ -139,14 +139,14 @@ export default function VerifiedNurseries() {
                 <div className="flex flex-wrap gap-2">
                   <Link
                     to="/market"
-                    className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-green-600 px-3 text-sm font-bold text-white transition hover:bg-green-700"
+                    className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 text-sm font-bold text-white transition hover:bg-emerald-700"
                   >
                     <Leaf size={16} /> Barcha ko'chatlarni ko'rish
                   </Link>
                   {callNumber && (
                     <a
                       href={`tel:${callNumber}`}
-                      className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-green-50 px-3 text-sm font-bold text-green-700 transition hover:bg-green-100 dark:bg-green-950/40 dark:text-green-300"
+                      className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-emerald-50 px-3 text-sm font-bold text-emerald-700 transition hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300"
                     >
                       <Phone size={16} /> Bog'lanish
                     </a>

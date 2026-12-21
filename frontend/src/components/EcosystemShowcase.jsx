@@ -21,7 +21,7 @@ import {
 } from 'lucide-react';
 
 const ECOSYSTEM_MODULES = [
-  { to: '/passport', title: "Ko'chat Pasporti", desc: 'QR-kodli raqamli sertifikat', icon: QrCode, tone: 'bg-green-100 text-green-700' },
+  { to: '/passport', title: "Ko'chat Pasporti", desc: 'QR-kodli raqamli sertifikat', icon: QrCode, tone: 'bg-emerald-100 text-emerald-700' },
   { to: '/field-mapper', title: "Dala Maydoni O'lchagich", desc: "Yer maydoni va ko'chat soni", icon: Map, tone: 'bg-emerald-100 text-emerald-700' },
   { to: '/subsidies', title: 'Kredit va Subsidiyalar', desc: 'Imtiyozli dasturlar va kalkulyator', icon: Landmark, tone: 'bg-sky-100 text-sky-700' },
   { to: '/auctions', title: 'Onlayn Auksion', desc: 'Jonli savdo va taymer', icon: Gavel, tone: 'bg-amber-100 text-amber-700' },
@@ -32,7 +32,7 @@ const ECOSYSTEM_MODULES = [
   { to: '/news', title: 'Agro-Yangiliklar', desc: 'Yangiliklar va subsidiyalar', icon: Newspaper, tone: 'bg-sky-100 text-sky-700' },
   { to: '/exporters', title: "Eksportchilar Tarmog'i", desc: 'Ulgurji xaridorlar va eksport', icon: Globe, tone: 'bg-indigo-100 text-indigo-700' },
   { to: '/specialists', title: 'Ustalar Katalogi', desc: 'Payvandchi va agronom ustalar', icon: Wrench, tone: 'bg-amber-100 text-amber-700' },
-  { to: '/verified-nurseries', title: 'Sertifikatlangan Pitomniklar', desc: 'Top reyting va kafolat', icon: ShieldCheck, tone: 'bg-green-100 text-green-700' },
+  { to: '/verified-nurseries', title: 'Sertifikatlangan Pitomniklar', desc: 'Top reyting va kafolat', icon: ShieldCheck, tone: 'bg-emerald-100 text-emerald-700' },
   { to: '/ai', title: 'AI Barg Doktori', desc: 'Barg kasalliklarini AI tahlili', icon: Sparkles, tone: 'bg-violet-100 text-violet-700' },
   { to: '/finance', title: 'Biznes-Reja', desc: 'Moliya va biznes hisob-kitobi', icon: Wallet, tone: 'bg-blue-100 text-blue-700' },
   { to: '/market', title: 'Tenderlar', desc: 'Davlat va xususiy tenderlar', icon: Gavel, tone: 'bg-amber-100 text-amber-700' },

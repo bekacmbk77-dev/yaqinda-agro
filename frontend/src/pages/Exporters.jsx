@@ -109,7 +109,7 @@ export default function Exporters() {
         </p>
       )}
       {notice && (
-        <p className="flex items-start gap-2 rounded-2xl bg-green-50 px-4 py-3 text-sm font-semibold text-green-700 dark:bg-green-950/40 dark:text-green-300">
+        <p className="flex items-start gap-2 rounded-2xl bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
           <CheckCircle2 size={18} className="mt-0.5 shrink-0" /> {notice}
         </p>
       )}
@@ -140,7 +140,7 @@ export default function Exporters() {
                     </p>
                   </div>
                   {e.isVerified && (
-                    <span className="badge shrink-0 bg-green-100 text-green-700 dark:bg-green-950/40 dark:text-green-300">
+                    <span className="badge shrink-0 bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
                       Tasdiqlangan
                     </span>
                   )}
@@ -174,7 +174,7 @@ export default function Exporters() {
                   {callNumber && (
                     <a
                       href={`tel:${callNumber}`}
-                      className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-green-50 px-3 text-sm font-bold text-green-700 transition hover:bg-green-100 dark:bg-green-950/40 dark:text-green-300"
+                      className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-emerald-50 px-3 text-sm font-bold text-emerald-700 transition hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300"
                     >
                       <Phone size={16} /> Bog'lanish
                     </a>

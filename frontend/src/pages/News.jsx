@@ -11,7 +11,7 @@ const CATEGORIES = ['Barchasi', 'Yangilik', 'Subsidiya', 'Yashil Makon', 'Ekspor
 
 const CATEGORY_STYLES = {
   Yangilik: 'bg-sky-100 text-sky-700 dark:bg-sky-950/40 dark:text-sky-300',
-  Subsidiya: 'bg-green-100 text-green-700 dark:bg-green-950/40 dark:text-green-300',
+  Subsidiya: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300',
   'Yashil Makon': 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300',
   Eksport: 'bg-amber-100 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300',
 };
@@ -54,7 +54,7 @@ export default function News() {
     <div className="page-enter space-y-5">
       <div>
         <h1 className="flex items-center gap-2 text-2xl font-extrabold text-slate-900 sm:text-3xl dark:text-slate-100">
-          <Newspaper size={27} className="text-green-600" />
+          <Newspaper size={27} className="text-emerald-600" />
           Agro-Yangiliklar va Subsidiyalar
         </h1>
         <p className="mt-1 text-base text-slate-600 dark:text-slate-400">
@@ -76,8 +76,8 @@ export default function News() {
             onClick={() => setCategory(c)}
             className={`min-h-11 rounded-full px-4 text-sm font-bold transition ${
               category === c
-                ? 'bg-green-600 text-white shadow-md shadow-green-600/20'
-                : 'border border-green-100 bg-white text-slate-600 hover:bg-green-50 dark:border-green-900 dark:bg-slate-900 dark:text-slate-300'
+                ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20'
+                : 'border border-emerald-100 bg-white text-slate-600 hover:bg-emerald-50 dark:border-emerald-900 dark:bg-slate-900 dark:text-slate-300'
             }`}
           >
             {c}
@@ -101,7 +101,7 @@ export default function News() {
               className="card flex flex-col gap-3 text-left transition hover:shadow-md"
             >
               {item.image && (
-                <div className="h-40 w-full overflow-hidden rounded-2xl bg-green-50">
+                <div className="h-40 w-full overflow-hidden rounded-2xl bg-emerald-50">
                   <img
                     src={item.image}
                     alt={item.title}
@@ -138,7 +138,7 @@ export default function News() {
         {selected && (
           <div className="space-y-4">
             {selected.image && (
-              <div className="h-48 w-full overflow-hidden rounded-2xl bg-green-50">
+              <div className="h-48 w-full overflow-hidden rounded-2xl bg-emerald-50">
                 <img src={selected.image} alt={selected.title} className="h-full w-full object-cover" />
               </div>
             )}

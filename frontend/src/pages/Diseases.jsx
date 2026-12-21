@@ -36,7 +36,7 @@ export default function Diseases() {
     <div className="page-enter space-y-5">
       <div>
         <h1 className="flex items-center gap-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
-          <Bug size={26} className="text-green-600" />
+          <Bug size={26} className="text-emerald-600" />
           Kasalliklar Ensiklopediyasi
         </h1>
         <p className="mt-1 text-base text-slate-600">
@@ -63,14 +63,14 @@ export default function Diseases() {
           <div key={d.id} className="card space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-lg font-extrabold text-slate-900">{d.name}</h2>
-              <span className="badge bg-green-100 text-green-700">{d.crop}</span>
+              <span className="badge bg-emerald-100 text-emerald-700">{d.crop}</span>
             </div>
             <p className="text-sm text-slate-600">
               <span className="font-bold text-slate-800">Belgilari: </span>
               {d.symptoms}
             </p>
-            <p className="rounded-2xl bg-green-50 p-3 text-sm text-slate-700">
-              <span className="font-bold text-green-700">Davolash: </span>
+            <p className="rounded-2xl bg-emerald-50 p-3 text-sm text-slate-700">
+              <span className="font-bold text-emerald-700">Davolash: </span>
               {d.treatment}
             </p>
           </div>

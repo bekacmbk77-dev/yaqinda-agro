@@ -313,7 +313,7 @@ export default function FieldMapper() {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="flex items-center gap-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
-            <MapIcon size={27} className="text-green-600" />
+            <MapIcon size={27} className="text-emerald-600" />
             Dala Maydoni O'lchagich
           </h1>
           <p className="mt-1 text-base text-slate-600">
@@ -347,7 +347,7 @@ export default function FieldMapper() {
         </p>
       )}
       {notice && (
-        <p className="flex items-start gap-2 rounded-2xl bg-green-50 px-4 py-3 text-sm font-semibold text-green-700">
+        <p className="flex items-start gap-2 rounded-2xl bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-700">
           <CheckCircle2 size={18} className="mt-0.5 shrink-0" /> {notice}
         </p>
       )}
@@ -357,19 +357,19 @@ export default function FieldMapper() {
         <div className="card space-y-3 p-3 sm:p-4">
           <div className="flex flex-wrap items-center justify-between gap-2 px-1">
             <p className="flex items-center gap-1.5 text-sm font-bold text-slate-700">
-              <MapPin size={17} className="text-green-600" />
+              <MapPin size={17} className="text-emerald-600" />
               {points.length === 0
                 ? "Xaritada yer chegaralarini belgilash uchun nuqtalarni bosing"
                 : `${points.length} ta nuqta belgilandi`}
             </p>
-            <span className="badge bg-green-100 text-green-700">
+            <span className="badge bg-emerald-100 text-emerald-700">
               <Layers size={13} className="mr-1" /> {satellite ? "Sun'iy yo'ldosh" : 'Xarita'}
             </span>
           </div>
 
           <div
             ref={mapContainerRef}
-            className="relative z-0 h-[430px] w-full overflow-hidden rounded-2xl border border-green-100 dark:border-green-900"
+            className="relative z-0 h-[430px] w-full overflow-hidden rounded-2xl border border-emerald-100 dark:border-emerald-900"
           />
 
           <div className="flex flex-wrap gap-2 px-1">
@@ -396,12 +396,12 @@ export default function FieldMapper() {
         <div className="space-y-4">
           <div className="card space-y-3">
             <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
-              <Ruler size={20} className="text-green-600" /> Maydon natijasi
+              <Ruler size={20} className="text-emerald-600" /> Maydon natijasi
             </h2>
 
             <div className="grid grid-cols-2 gap-2.5">
-              <div className="rounded-2xl bg-green-50 p-3.5 dark:bg-green-950/40">
-                <p className="text-xs font-bold text-green-700 dark:text-green-300">Sotix</p>
+              <div className="rounded-2xl bg-emerald-50 p-3.5 dark:bg-emerald-950/40">
+                <p className="text-xs font-bold text-emerald-700 dark:text-emerald-300">Sotix</p>
                 <p className="mt-1 text-2xl font-extrabold text-slate-900">
                   {fmtArea(areaSotix)}
                 </p>
@@ -456,13 +456,13 @@ export default function FieldMapper() {
               </div>
             </div>
 
-            <div className="flex items-center gap-3 rounded-2xl border-2 border-green-200 bg-green-50 px-4 py-3.5">
-              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-green-600 text-white shadow-md shadow-green-600/20">
+            <div className="flex items-center gap-3 rounded-2xl border-2 border-emerald-200 bg-emerald-50 px-4 py-3.5">
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-emerald-600 text-white shadow-md shadow-emerald-600/20">
                 <Sprout size={24} />
               </span>
               <div>
-                <p className="text-xs font-bold text-green-700">Sig'adigan ko'chat soni</p>
-                <p className="text-2xl font-extrabold text-green-800 dark:text-green-300">
+                <p className="text-xs font-bold text-emerald-700">Sig'adigan ko'chat soni</p>
+                <p className="text-2xl font-extrabold text-emerald-800 dark:text-emerald-300">
                   {formatNumber(treeCount)} dona
                 </p>
               </div>
@@ -476,7 +476,7 @@ export default function FieldMapper() {
           {user ? (
             <form onSubmit={saveField} className="card space-y-3">
               <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
-                <Save size={19} className="text-green-600" /> Maydonni saqlash
+                <Save size={19} className="text-emerald-600" /> Maydonni saqlash
               </h2>
               <div>
                 <label className="label text-sm" htmlFor="field-name">
@@ -556,14 +556,14 @@ export default function FieldMapper() {
       {user && (
         <div className="card">
           <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
-            <MapPin size={20} className="text-green-600" /> Saqlangan maydonlarim
+            <MapPin size={20} className="text-emerald-600" /> Saqlangan maydonlarim
           </h2>
           {loadingFields ? (
             <p className="mt-3 flex items-center gap-2 text-sm text-slate-500">
               <Loader size={17} className="animate-spin" /> Yuklanmoqda...
             </p>
           ) : fields.length === 0 ? (
-            <p className="mt-3 rounded-2xl bg-green-50 px-4 py-3 text-sm text-slate-600">
+            <p className="mt-3 rounded-2xl bg-emerald-50 px-4 py-3 text-sm text-slate-600">
               Hozircha saqlangan maydonlar yo'q. Xaritada nuqtalarni belgilab, birinchi
               maydonni saqlang!
             </p>
@@ -572,7 +572,7 @@ export default function FieldMapper() {
               {fields.map((field) => (
                 <div
                   key={field._id}
-                  className="rounded-2xl border border-green-100 bg-green-50/60 p-4 transition hover:border-green-300"
+                  className="rounded-2xl border border-emerald-100 bg-emerald-50/60 p-4 transition hover:border-emerald-300"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
@@ -595,20 +595,20 @@ export default function FieldMapper() {
                     </button>
                   </div>
                   <div className="mt-3 flex flex-wrap gap-2">
-                    <span className="badge bg-white text-green-700">
+                    <span className="badge bg-white text-emerald-700">
                       {fmtArea(field.areaSotix)} sotix
                     </span>
                     <span className="badge bg-white text-emerald-700">
                       {fmtArea(field.areaHectare, 3)} ga
                     </span>
-                    <span className="badge bg-green-600 text-white">
+                    <span className="badge bg-emerald-600 text-white">
                       {formatNumber(field.treeCount)} ko'chat
                     </span>
                   </div>
                   <button
                     type="button"
                     onClick={() => openField(field)}
-                    className="mt-3 inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-xl bg-white px-3 text-sm font-bold text-green-700 shadow-sm transition hover:bg-green-100"
+                    className="mt-3 inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-xl bg-white px-3 text-sm font-bold text-emerald-700 shadow-sm transition hover:bg-emerald-100"
                   >
                     <MapIcon size={16} /> Xaritada ochish
                   </button>

@@ -25,7 +25,7 @@ import { formatNumber, formatSum } from '../utils/format';
 
 // Tur bo'yicha yorliqning rangi
 const TYPE_COLORS = {
-  kochat: 'bg-green-100 text-green-700',
+  kochat: 'bg-emerald-100 text-emerald-700',
   urug: 'bg-lime-100 text-lime-700',
   ogit: 'bg-amber-100 text-amber-700',
   dori: 'bg-sky-100 text-sky-700',
@@ -86,7 +86,7 @@ export default function Inventory() {
   if (!canUseInventory) {
     return (
       <div className="card text-center">
-        <span className="mx-auto mb-3 grid h-14 w-14 place-items-center rounded-2xl bg-green-50 text-green-700">
+        <span className="mx-auto mb-3 grid h-14 w-14 place-items-center rounded-2xl bg-emerald-50 text-emerald-700">
           <Store size={28} />
         </span>
         <h1 className="text-xl font-extrabold text-slate-900">Ombor bo'limi siz uchun emas</h1>
@@ -227,8 +227,8 @@ export default function Inventory() {
           onClick={() => setTypeFilter('')}
           className={`min-h-11 rounded-full px-4 text-sm font-bold transition ${
             typeFilter === ''
-              ? 'bg-green-600 text-white shadow-md shadow-green-600/20'
-              : 'bg-white text-slate-600 border border-green-100 hover:bg-green-50'
+              ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20'
+              : 'bg-white text-slate-600 border border-emerald-100 hover:bg-emerald-50'
           }`}
         >
           Barchasi ({items.length})
@@ -242,8 +242,8 @@ export default function Inventory() {
               onClick={() => setTypeFilter(type.value)}
               className={`min-h-11 rounded-full px-4 text-sm font-bold transition ${
                 typeFilter === type.value
-                  ? 'bg-green-600 text-white shadow-md shadow-green-600/20'
-                  : 'bg-white text-slate-600 border border-green-100 hover:bg-green-50'
+                  ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20'
+                  : 'bg-white text-slate-600 border border-emerald-100 hover:bg-emerald-50'
               }`}
             >
               {type.label} ({count})
@@ -257,7 +257,7 @@ export default function Inventory() {
         <div className="card text-center text-base text-slate-500">Yuklanmoqda...</div>
       ) : visibleItems.length === 0 ? (
         <div className="card text-center">
-          <span className="mx-auto mb-3 grid h-14 w-14 place-items-center rounded-2xl bg-green-50 text-green-700">
+          <span className="mx-auto mb-3 grid h-14 w-14 place-items-center rounded-2xl bg-emerald-50 text-emerald-700">
             <Sprout size={28} />
           </span>
           <p className="text-base font-semibold text-slate-700">
@@ -278,7 +278,7 @@ export default function Inventory() {
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <div className="mb-1.5 flex flex-wrap items-center gap-2">
-                      <span className={`badge ${TYPE_COLORS[item.type] || 'bg-green-100 text-green-700'}`}>
+                      <span className={`badge ${TYPE_COLORS[item.type] || 'bg-emerald-100 text-emerald-700'}`}>
                         {getLabel(INVENTORY_TYPES, item.type)}
                       </span>
                       {item.isLowStock && (
@@ -291,7 +291,7 @@ export default function Inventory() {
                     <h2 className="text-lg font-extrabold text-slate-900 break-words">
                       {item.name}
                     </h2>
-                    <p className="mt-1 text-base font-semibold text-green-700">
+                    <p className="mt-1 text-base font-semibold text-emerald-700">
                       {formatSum(item.price)} / {item.unit}
                     </p>
                   </div>
@@ -311,7 +311,7 @@ export default function Inventory() {
                 )}
 
                 {/* Qoldiq va + / - tugmalari */}
-                <div className="flex items-center justify-between gap-3 rounded-2xl bg-green-50 p-2.5">
+                <div className="flex items-center justify-between gap-3 rounded-2xl bg-emerald-50 p-2.5">
                   <div>
                     <p className="text-xs font-semibold text-slate-500">Qoldiq</p>
                     <p className="text-xl font-extrabold text-slate-900">
@@ -334,7 +334,7 @@ export default function Inventory() {
                       onClick={() => changeStock(item, 1)}
                       disabled={busy}
                       aria-label="Qo'shish"
-                      className="grid h-14 w-14 place-items-center rounded-2xl bg-green-600 text-white shadow-md shadow-green-600/25 transition hover:bg-green-700 active:scale-95 disabled:opacity-50"
+                      className="grid h-14 w-14 place-items-center rounded-2xl bg-emerald-600 text-white shadow-md shadow-emerald-600/25 transition hover:bg-emerald-700 active:scale-95 disabled:opacity-50"
                     >
                       <Plus size={26} strokeWidth={3} />
                     </button>
@@ -382,8 +382,8 @@ export default function Inventory() {
                   onClick={() => setField('type', type.value)}
                   className={`min-h-14 rounded-2xl border-2 px-1 text-sm font-bold transition ${
                     form.type === type.value
-                      ? 'border-green-600 bg-green-50 text-green-700'
-                      : 'border-green-100 bg-white text-slate-500 hover:border-green-300'
+                      ? 'border-emerald-600 bg-emerald-50 text-emerald-700'
+                      : 'border-emerald-100 bg-white text-slate-500 hover:border-emerald-300'
                   }`}
                 >
                   {type.label}

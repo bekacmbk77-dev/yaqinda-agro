@@ -82,7 +82,7 @@ const CALENDAR = [
   {
     month: 'Mart',
     season: 'Bahor',
-    tone: 'bg-green-50 border-green-200 text-green-800',
+    tone: 'bg-emerald-50 border-emerald-200 text-emerald-800',
     tasks: [
       "Ko'chat ekish va ko'chirib o'tkazish (olma, gilos, terak)",
       "Birinchi azotli o'g'itlash va sug'orish",
@@ -92,7 +92,7 @@ const CALENDAR = [
   {
     month: 'Aprel',
     season: 'Bahor',
-    tone: 'bg-green-50 border-green-200 text-green-800',
+    tone: 'bg-emerald-50 border-emerald-200 text-emerald-800',
     tasks: [
       "Kasallik va zararkunandalarga qarshi birinchi dori sepish",
       "Uzum tokini ko'tarish va bog'lash",
@@ -102,7 +102,7 @@ const CALENDAR = [
   {
     month: 'May',
     season: 'Bahor',
-    tone: 'bg-green-50 border-green-200 text-green-800',
+    tone: 'bg-emerald-50 border-emerald-200 text-emerald-800',
     tasks: [
       "Gullash davrida o'g'itlash (fosfor va kaliy)",
       "Zararkunandalarni kuzatish, kerak bo'lsa dori sepish",
@@ -203,7 +203,7 @@ export default function AgroTools() {
     <div className="space-y-5">
       <div>
         <h1 className="flex items-center gap-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
-          <Sparkles size={26} className="text-green-600" />
+          <Sparkles size={26} className="text-emerald-600" />
           Agro-Yordamchi
         </h1>
         <p className="mt-1 text-base text-slate-600">
@@ -218,8 +218,8 @@ export default function AgroTools() {
           onClick={() => setTab('calculator')}
           className={`flex min-h-12 items-center justify-center gap-2 rounded-xl px-2 text-sm font-bold transition sm:text-base ${
             tab === 'calculator'
-              ? 'bg-green-600 text-white shadow-md shadow-green-600/20'
-              : 'text-slate-600 hover:bg-green-50'
+              ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20'
+              : 'text-slate-600 hover:bg-emerald-50'
           }`}
         >
           <Calculator size={20} />
@@ -230,8 +230,8 @@ export default function AgroTools() {
           onClick={() => setTab('calendar')}
           className={`flex min-h-12 items-center justify-center gap-2 rounded-xl px-2 text-sm font-bold transition sm:text-base ${
             tab === 'calendar'
-              ? 'bg-green-600 text-white shadow-md shadow-green-600/20'
-              : 'text-slate-600 hover:bg-green-50'
+              ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20'
+              : 'text-slate-600 hover:bg-emerald-50'
           }`}
         >
           <CalendarDays size={20} />
@@ -288,8 +288,8 @@ export default function AgroTools() {
                     onClick={() => setTree(t.value)}
                     className={`flex min-h-14 flex-col items-center justify-center gap-1 rounded-2xl border-2 px-2 py-2 text-sm font-bold transition ${
                       tree === t.value
-                        ? 'border-green-600 bg-green-50 text-green-700'
-                        : 'border-green-100 bg-white text-slate-600 hover:border-green-300'
+                        ? 'border-emerald-600 bg-emerald-50 text-emerald-700'
+                        : 'border-emerald-100 bg-white text-slate-600 hover:border-emerald-300'
                     }`}
                   >
                     <Sprout size={20} />
@@ -304,18 +304,18 @@ export default function AgroTools() {
           {/* Natijalar */}
           {validArea ? (
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <div className="rounded-3xl bg-green-600 p-4 text-white shadow-md shadow-green-600/20">
-                <div className="flex items-center gap-2 text-green-50">
+              <div className="rounded-3xl bg-emerald-600 p-4 text-white shadow-md shadow-emerald-600/20">
+                <div className="flex items-center gap-2 text-emerald-50">
                   <Ruler size={20} />
                   <p className="text-sm font-semibold">Ekish oralig'i</p>
                 </div>
                 <p className="mt-2 text-2xl font-extrabold">
                   {treeInfo.treeSpacing} × {treeInfo.rowSpacing} m
                 </p>
-                <p className="mt-1 text-xs text-green-50">ko'chat orasi × qator orasi</p>
+                <p className="mt-1 text-xs text-emerald-50">ko'chat orasi × qator orasi</p>
               </div>
-              <div className="rounded-3xl border border-green-100 bg-white p-4 shadow-sm">
-                <div className="flex items-center gap-2 text-green-700">
+              <div className="rounded-3xl border border-emerald-100 bg-white p-4 shadow-sm">
+                <div className="flex items-center gap-2 text-emerald-700">
                   <TreePine size={20} />
                   <p className="text-sm font-semibold text-slate-500">Jami ko'chat</p>
                 </div>
@@ -326,7 +326,7 @@ export default function AgroTools() {
                   {formatNumber(areaM2)} m² maydonga
                 </p>
               </div>
-              <div className="rounded-3xl border border-green-100 bg-white p-4 shadow-sm">
+              <div className="rounded-3xl border border-emerald-100 bg-white p-4 shadow-sm">
                 <div className="flex items-center gap-2 text-amber-600">
                   <Package size={20} />
                   <p className="text-sm font-semibold text-slate-500">O'g'it sarfi</p>
@@ -345,7 +345,7 @@ export default function AgroTools() {
             </div>
           )}
 
-          <p className="rounded-2xl bg-green-50 px-4 py-3 text-sm text-slate-600">
+          <p className="rounded-2xl bg-emerald-50 px-4 py-3 text-sm text-slate-600">
             Hisob: maydon (m²) ÷ (ko'chat orasi × qator orasi) = ko'chatlar soni. O'g'it
             miqdori har bir ko'chat uchun me'yorga ko'paytiriladi. Natija taxminiy.
           </p>
@@ -365,14 +365,14 @@ export default function AgroTools() {
                 <div
                   key={item.month}
                   className={`rounded-3xl border-2 p-4 shadow-sm ${
-                    isCurrent ? 'border-green-500 bg-white ring-4 ring-green-100' : item.tone
+                    isCurrent ? 'border-emerald-500 bg-white ring-4 ring-emerald-100' : item.tone
                   }`}
                 >
                   <div className="mb-2 flex items-center justify-between gap-2">
                     <h3 className="text-lg font-extrabold text-slate-900">{item.month}</h3>
                     <span
                       className={`badge ${
-                        isCurrent ? 'bg-green-600 text-white' : 'bg-white/70 text-slate-700'
+                        isCurrent ? 'bg-emerald-600 text-white' : 'bg-white/70 text-slate-700'
                       }`}
                     >
                       {isCurrent ? 'Joriy oy' : item.season}
@@ -381,7 +381,7 @@ export default function AgroTools() {
                   <ul className="space-y-2 text-sm font-medium text-slate-700">
                     {item.tasks.map((task) => (
                       <li key={task} className="flex items-start gap-2">
-                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-green-600" />
+                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600" />
                         <span>{task}</span>
                       </li>
                     ))}

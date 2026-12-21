@@ -77,7 +77,7 @@ export default function AIAdvisor() {
     <div className="flex flex-col gap-3">
       {/* Sarlavha */}
       <div className="flex items-center gap-3">
-        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-green-600 text-white shadow-md shadow-green-600/25">
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-emerald-600 text-white shadow-md shadow-emerald-600/25">
           <Sparkles size={22} />
         </span>
         <div>
@@ -98,7 +98,7 @@ export default function AIAdvisor() {
             type="button"
             onClick={() => sendQuestion(q)}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 rounded-full border border-green-200 bg-white px-3.5 py-2 text-sm font-semibold text-green-700 transition hover:bg-green-50 active:scale-[0.98] disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-white px-3.5 py-2 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-50 active:scale-[0.98] disabled:opacity-50"
           >
             <Sprout size={16} />
             {q}
@@ -118,10 +118,10 @@ export default function AIAdvisor() {
               <div
                 className={`max-w-[85%] whitespace-pre-line rounded-2xl px-4 py-3 text-[15px] leading-relaxed shadow-sm sm:max-w-[75%] ${
                   isUser
-                    ? 'rounded-br-md bg-green-600 text-white'
+                    ? 'rounded-br-md bg-emerald-600 text-white'
                     : msg.isError
                       ? 'rounded-bl-md border border-red-200 bg-red-50 text-red-700'
-                      : 'rounded-bl-md border border-green-100 bg-green-50 text-slate-800'
+                      : 'rounded-bl-md border border-emerald-100 bg-emerald-50 text-slate-800'
                 }`}
               >
                 {msg.content}
@@ -133,10 +133,10 @@ export default function AIAdvisor() {
         {/* Javob kutilmoqda */}
         {loading && (
           <div className="flex justify-start">
-            <div className="flex items-center gap-2 rounded-2xl rounded-bl-md border border-green-100 bg-green-50 px-4 py-3 text-sm font-medium text-slate-500">
-              <span className="h-2 w-2 animate-bounce rounded-full bg-green-500 [animation-delay:-0.2s]" />
-              <span className="h-2 w-2 animate-bounce rounded-full bg-green-500 [animation-delay:-0.1s]" />
-              <span className="h-2 w-2 animate-bounce rounded-full bg-green-500" />
+            <div className="flex items-center gap-2 rounded-2xl rounded-bl-md border border-emerald-100 bg-emerald-50 px-4 py-3 text-sm font-medium text-slate-500">
+              <span className="h-2 w-2 animate-bounce rounded-full bg-emerald-500 [animation-delay:-0.2s]" />
+              <span className="h-2 w-2 animate-bounce rounded-full bg-emerald-500 [animation-delay:-0.1s]" />
+              <span className="h-2 w-2 animate-bounce rounded-full bg-emerald-500" />
               Javob tayyorlanmoqda...
             </div>
           </div>
@@ -148,7 +148,7 @@ export default function AIAdvisor() {
       {/* Xabar yozish maydoni */}
       <form
         onSubmit={handleSubmit}
-        className="sticky bottom-20 z-10 flex items-end gap-2 rounded-3xl border border-green-100 bg-white p-2 shadow-md md:bottom-4"
+        className="sticky bottom-20 z-10 flex items-end gap-2 rounded-3xl border border-emerald-100 bg-white p-2 shadow-md md:bottom-4"
       >
         <textarea
           ref={inputRef}
@@ -163,7 +163,7 @@ export default function AIAdvisor() {
           type="submit"
           disabled={loading || !input.trim()}
           aria-label="Yuborish"
-          className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-green-600 text-white shadow-md shadow-green-600/20 transition hover:bg-green-700 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+          className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-emerald-600 text-white shadow-md shadow-emerald-600/20 transition hover:bg-emerald-700 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
         >
           <Send size={20} />
         </button>

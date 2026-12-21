@@ -70,7 +70,7 @@ export default function InstallAppButton() {
         type="button"
         onClick={handleClick}
         disabled={installing}
-        className="inline-flex min-h-11 items-center gap-1.5 rounded-2xl border-2 border-green-200 bg-white px-3 text-sm font-bold text-green-700 transition hover:bg-green-50 active:scale-95 disabled:opacity-60"
+        className="inline-flex min-h-11 items-center gap-1.5 rounded-2xl border-2 border-emerald-200 bg-white px-3 text-sm font-bold text-emerald-700 transition hover:bg-emerald-50 active:scale-95 disabled:opacity-60"
         title="Ilovani telefonga o'rnatish"
       >
         <Download size={18} />
@@ -94,7 +94,7 @@ export default function InstallAppButton() {
               <button
                 type="button"
                 onClick={() => setShowIOSHelp(false)}
-                className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-green-50 text-green-700"
+                className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-emerald-50 text-emerald-700"
                 aria-label="Yopish"
               >
                 <X size={20} />

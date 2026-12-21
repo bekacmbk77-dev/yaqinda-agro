@@ -45,7 +45,6 @@ import Modal from '../components/Modal';
 import AdminContactButton from '../components/AdminContactButton';
 import EscrowModal from '../components/EscrowModal';
 import WeatherWidget from '../components/WeatherWidget';
-import EcosystemShowcase from '../components/EcosystemShowcase';
 import {
   REGIONS,
   LISTING_CATEGORIES,
@@ -64,7 +63,7 @@ const DEFAULT_IMAGE = '/default-kochat.jpg';
 
 // Kategoriya yorlig'ining rangi
 const CATEGORY_COLORS = {
-  kochat: 'bg-green-100 text-green-700',
+  kochat: 'bg-emerald-100 text-emerald-700',
   urug: 'bg-lime-100 text-lime-700',
   ogit: 'bg-amber-100 text-amber-700',
   dori: 'bg-sky-100 text-sky-700',
@@ -76,7 +75,7 @@ const MAX_IMAGE_MB = 5;
 
 // Bosh sahifadagi "AgroTech Ekotizim" vitrinasi modullari
 const ECOSYSTEM_MODULES = [
-  { to: '/passport', title: "Ko'chat Pasporti", desc: 'QR-kodli raqamli sertifikat', icon: QrCode, tone: 'bg-green-100 text-green-700' },
+  { to: '/passport', title: "Ko'chat Pasporti", desc: 'QR-kodli raqamli sertifikat', icon: QrCode, tone: 'bg-emerald-100 text-emerald-700' },
   { to: '/field-mapper', title: 'Dala Maydoni O\'lchagich', desc: 'Yer maydoni va ko\'chat soni', icon: Map, tone: 'bg-emerald-100 text-emerald-700' },
   { to: '/subsidies', title: 'Kredit va Subsidiyalar', desc: 'Imtiyozli dasturlar va kalkulyator', icon: Landmark, tone: 'bg-sky-100 text-sky-700' },
   { to: '/auctions', title: 'Onlayn Auksion', desc: 'Jonli savdo va taymer', icon: Gavel, tone: 'bg-amber-100 text-amber-700' },
@@ -87,7 +86,7 @@ const ECOSYSTEM_MODULES = [
   { to: '/news', title: 'Agro-Yangiliklar', desc: 'Yangiliklar va subsidiyalar', icon: Newspaper, tone: 'bg-sky-100 text-sky-700' },
   { to: '/exporters', title: 'Eksportchilar Tarmog\'i', desc: 'Ulgurji xaridorlar va eksport', icon: Globe, tone: 'bg-indigo-100 text-indigo-700' },
   { to: '/specialists', title: 'Ustalar Katalogi', desc: 'Payvandchi va agronom ustalar', icon: Wrench, tone: 'bg-amber-100 text-amber-700' },
-  { to: '/verified-nurseries', title: 'Sertifikatlangan Pitomniklar', desc: 'Top reyting va kafolat', icon: ShieldCheck, tone: 'bg-green-100 text-green-700' },
+  { to: '/verified-nurseries', title: 'Sertifikatlangan Pitomniklar', desc: 'Top reyting va kafolat', icon: ShieldCheck, tone: 'bg-emerald-100 text-emerald-700' },
   { to: '/ai', title: 'AI Barg Doktori', desc: 'Barg kasalliklarini AI tahlili', icon: Sparkles, tone: 'bg-violet-100 text-violet-700' },
   { to: '/finance', title: 'Biznes-Reja', desc: 'Moliya va biznes hisob-kitobi', icon: Wallet, tone: 'bg-blue-100 text-blue-700' },
   { to: '/market', title: 'Tenderlar', desc: 'Davlat va xususiy tenderlar', icon: Gavel, tone: 'bg-amber-100 text-amber-700' },
@@ -437,7 +436,7 @@ export default function Market() {
     <div className="space-y-5">
       {/* Tizimga kirmagan foydalanuvchilar uchun "Yashil makon" banneri */}
       {!user && (
-        <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-green-700 via-green-600 to-emerald-500 p-6 text-white shadow-lg shadow-green-700/20 sm:p-8">
+        <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-700 via-emerald-600 to-emerald-500 p-6 text-white shadow-lg shadow-emerald-700/20 sm:p-8">
           <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10" />
           <div className="pointer-events-none absolute -bottom-14 -left-8 h-44 w-44 rounded-full bg-white/10" />
           <Leaf
@@ -449,14 +448,14 @@ export default function Market() {
             <h1 className="mt-3 text-2xl font-extrabold leading-tight sm:text-4xl">
               {settings.bannerTitle || "Ko'chatlar bozori — yashil makon sari birinchi qadam"}
             </h1>
-            <p className="mt-2 max-w-xl text-base text-green-50 sm:text-lg">
+            <p className="mt-2 max-w-xl text-base text-emerald-50 sm:text-lg">
               {settings.bannerSubtitle ||
                 "Fermerlar, pitomniklar va xaridorlar uchun bitta joy. Ko'chat, urug', o'g'it va agro-mahsulotlarni toping."}
             </p>
             <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link
                 to="/auth"
-                className="inline-flex min-h-13 items-center justify-center gap-2 rounded-2xl bg-white px-5 text-base font-bold text-green-700 shadow-md transition hover:bg-green-50 active:scale-[0.98]"
+                className="inline-flex min-h-13 items-center justify-center gap-2 rounded-2xl bg-white px-5 text-base font-bold text-emerald-700 shadow-md transition hover:bg-emerald-50 active:scale-[0.98]"
               >
                 Tizimga kirish / Ro'yxatdan o'tish
                 <ArrowRight size={20} />
@@ -491,9 +490,6 @@ export default function Market() {
       {/* Jonli ob-havo va agro-ogohlantirish */}
       <WeatherWidget defaultRegion={user?.region || region || 'Toshkent'} />
 
-      {/* AgroTech Ekotizim — Barcha Xizmatlar vitrinasi */}
-      <EcosystemShowcase />
-
       {/* Barcha e'lonlar / Saqlanganlar tanlovi */}
       {user && (
         <div className="grid grid-cols-2 gap-2 rounded-2xl bg-white p-1.5 shadow-sm">
@@ -502,8 +498,8 @@ export default function Market() {
             onClick={() => setViewTab('all')}
             className={`flex min-h-12 items-center justify-center gap-2 rounded-xl px-2 text-sm font-bold transition sm:text-base ${
               viewTab === 'all'
-                ? 'bg-green-600 text-white shadow-md shadow-green-600/20'
-                : 'text-slate-600 hover:bg-green-50'
+                ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20'
+                : 'text-slate-600 hover:bg-emerald-50'
             }`}
           >
             <Store size={20} />
@@ -514,8 +510,8 @@ export default function Market() {
             onClick={() => setViewTab('favorites')}
             className={`flex min-h-12 items-center justify-center gap-2 rounded-xl px-2 text-sm font-bold transition sm:text-base ${
               viewTab === 'favorites'
-                ? 'bg-green-600 text-white shadow-md shadow-green-600/20'
-                : 'text-slate-600 hover:bg-green-50'
+                ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20'
+                : 'text-slate-600 hover:bg-emerald-50'
             }`}
           >
             <Heart size={20} className={viewTab === 'favorites' ? 'fill-current' : ''} />
@@ -597,12 +593,12 @@ export default function Market() {
 
       {/* Muvaffaqiyat xabari */}
       {notice && (
-        <div className="flex items-start justify-between gap-3 rounded-2xl border border-green-200 bg-green-50 px-4 py-3 text-base font-medium text-green-800">
+        <div className="flex items-start justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-base font-medium text-emerald-800">
           <span>{notice}</span>
           <button
             type="button"
             onClick={() => setNotice('')}
-            className="shrink-0 text-sm font-bold text-green-700 underline"
+            className="shrink-0 text-sm font-bold text-emerald-700 underline"
           >
             Yopish
           </button>
@@ -617,14 +613,14 @@ export default function Market() {
             {myListings.map((item) => {
               const statusInfo =
                 item.status === 'approved'
-                  ? { label: 'Tasdiqlangan', cls: 'bg-green-100 text-green-700' }
+                  ? { label: 'Tasdiqlangan', cls: 'bg-emerald-100 text-emerald-700' }
                   : item.status === 'rejected'
                     ? { label: 'Rad etilgan', cls: 'bg-red-100 text-red-600' }
                     : { label: 'Tekshiruvda', cls: 'bg-amber-100 text-amber-700' };
               return (
                 <div
                   key={item._id}
-                  className="flex items-center justify-between gap-3 rounded-2xl bg-green-50/60 px-3 py-2.5"
+                  className="flex items-center justify-between gap-3 rounded-2xl bg-emerald-50/60 px-3 py-2.5"
                 >
                   <div className="min-w-0">
                     <p className="truncate text-sm font-bold text-slate-900">{item.title}</p>
@@ -654,7 +650,7 @@ export default function Market() {
         <div className="card text-center text-base text-slate-500">Yuklanmoqda...</div>
       ) : displayedListings.length === 0 ? (
         <div className="card text-center">
-          <span className="mx-auto mb-3 grid h-14 w-14 place-items-center rounded-2xl bg-green-50 text-green-700">
+          <span className="mx-auto mb-3 grid h-14 w-14 place-items-center rounded-2xl bg-emerald-50 text-emerald-700">
             {viewTab === 'favorites' ? <Heart size={28} /> : <Store size={28} />}
           </span>
           <p className="text-base font-semibold text-slate-700">
@@ -688,7 +684,7 @@ export default function Market() {
                 <button
                   type="button"
                   onClick={() => openDetail(listing)}
-                  className="relative h-44 w-full overflow-hidden rounded-2xl bg-green-50"
+                  className="relative aspect-video w-full overflow-hidden rounded-2xl bg-slate-100"
                   aria-label={listing.title}
                 >
                   <img
@@ -717,7 +713,7 @@ export default function Market() {
                     <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
                       <span
                         className={`badge ${
-                          CATEGORY_COLORS[listing.category] || 'bg-green-100 text-green-700'
+                          CATEGORY_COLORS[listing.category] || 'bg-emerald-100 text-emerald-700'
                         }`}
                       >
                         {getLabel(categories, listing.category)}
@@ -729,7 +725,7 @@ export default function Market() {
                     <button
                       type="button"
                       onClick={() => openDetail(listing)}
-                      className="text-left text-lg font-extrabold text-slate-900 break-words hover:text-green-700"
+                      className="text-left text-lg font-extrabold text-slate-900 break-words hover:text-emerald-700"
                     >
                       {listing.title}
                     </button>
@@ -772,7 +768,7 @@ export default function Market() {
                     type="checkbox"
                     checked={compareIds.includes(listing._id)}
                     onChange={() => toggleCompare(listing._id)}
-                    className="h-5 w-5 accent-green-600"
+                    className="h-5 w-5 accent-emerald-600"
                   />
                   Taqqoslash uchun tanlash
                 </label>
@@ -782,11 +778,11 @@ export default function Market() {
                 )}
 
                 <div className="flex flex-wrap items-end justify-between gap-2">
-                  <p className="text-xl font-extrabold text-green-700">
+                  <p className="text-xl font-extrabold text-emerald-700">
                     {formatSum(listing.price)}
                     <span className="text-sm font-semibold text-slate-500"> / {listing.unit}</span>
                   </p>
-                  <span className="badge bg-green-50 text-green-700">
+                  <span className="badge bg-emerald-50 text-emerald-700">
                     {formatNumber(listing.quantity)} {listing.unit} mavjud
                   </span>
                 </div>
@@ -800,15 +796,15 @@ export default function Market() {
                 </div>
 
                 {/* Sotuvchi ma'lumoti va to'g'ridan-to'g'ri qo'ng'iroq tugmasi */}
-                <div className="mt-auto space-y-3 rounded-2xl bg-green-50 p-3">
+                <div className="mt-auto space-y-3 rounded-2xl bg-emerald-50 p-3">
                   <div className="flex items-start gap-2.5">
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-green-700 shadow-sm">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-emerald-700 shadow-sm">
                       <UserIcon size={20} />
                     </span>
                     <div className="min-w-0">
                       <Link
                         to={`/seller/${sellerId}`}
-                        className="block truncate text-base font-bold text-slate-900 hover:text-green-700 hover:underline"
+                        className="block truncate text-base font-bold text-slate-900 hover:text-emerald-700 hover:underline"
                       >
                         {seller.fullName || 'Sotuvchi'}
                       </Link>
@@ -824,11 +820,11 @@ export default function Market() {
                   {callNumber ? (
                     <a
                       href={`tel:${callNumber}`}
-                      className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-green-600 px-4 text-base font-bold text-white shadow-md shadow-green-600/25 transition hover:bg-green-700 active:scale-[0.98]"
+                      className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-4 text-base font-bold text-white shadow-md shadow-emerald-600/25 transition hover:bg-emerald-700 active:scale-[0.98]"
                     >
                       <Phone size={22} />
                       Qo'ng'iroq qilish
-                      <span className="hidden text-green-100 sm:inline">· {callNumber}</span>
+                      <span className="hidden text-emerald-100 sm:inline">· {callNumber}</span>
                     </a>
                   ) : (
                     <p className="rounded-2xl bg-white/70 px-4 py-3 text-center text-sm font-medium text-slate-500">
@@ -840,7 +836,7 @@ export default function Market() {
                     <button
                       type="button"
                       onClick={() => openDetail(listing)}
-                      className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-2xl bg-white px-3 text-sm font-bold text-green-700 shadow-sm transition hover:bg-green-100"
+                      className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-2xl bg-white px-3 text-sm font-bold text-emerald-700 shadow-sm transition hover:bg-emerald-100"
                     >
                       <Eye size={17} />
                       Batafsil · {listing.views || 0}
@@ -863,7 +859,7 @@ export default function Market() {
 
       {/* Taqqoslash paneli */}
       {compareIds.length > 0 && (
-        <div className="no-print fixed inset-x-0 bottom-20 z-20 mx-auto flex max-w-lg items-center justify-between gap-3 rounded-2xl border border-green-200 bg-white px-4 py-3 shadow-xl md:bottom-6">
+        <div className="no-print fixed inset-x-0 bottom-20 z-20 mx-auto flex max-w-lg items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-white px-4 py-3 shadow-xl md:bottom-6">
           <span className="text-sm font-bold text-slate-700">
             Tanlandi: {compareIds.length} / 3
           </span>
@@ -879,7 +875,7 @@ export default function Market() {
               type="button"
               onClick={() => setCompareOpen(true)}
               disabled={compareIds.length < 2}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-green-600 px-3 py-2 text-sm font-bold text-white disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2 text-sm font-bold text-white disabled:opacity-50"
             >
               <Scale size={16} /> Taqqoslash
             </button>
@@ -892,11 +888,11 @@ export default function Market() {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[520px] text-left text-sm">
             <thead>
-              <tr className="border-b border-green-100">
+              <tr className="border-b border-emerald-100">
                 <th className="p-2 text-slate-500">Xususiyat</th>
                 {compareListings.map((l) => (
                   <th key={l._id} className="p-2 align-top text-slate-900">
-                    <div className="mb-1.5 h-16 w-full overflow-hidden rounded-xl bg-green-50">
+                    <div className="mb-1.5 h-16 w-full overflow-hidden rounded-xl bg-emerald-50">
                       <img
                         src={l.image ? getImageUrl(l.image) : DEFAULT_IMAGE}
                         alt={l.title}
@@ -912,15 +908,15 @@ export default function Market() {
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b border-green-100/70">
+              <tr className="border-b border-emerald-100/70">
                 <td className="p-2 font-semibold text-slate-500">Narx</td>
                 {compareListings.map((l) => (
-                  <td key={l._id} className="p-2 font-extrabold text-green-700">
+                  <td key={l._id} className="p-2 font-extrabold text-emerald-700">
                     {formatSum(l.price)} / {l.unit}
                   </td>
                 ))}
               </tr>
-              <tr className="border-b border-green-100/70">
+              <tr className="border-b border-emerald-100/70">
                 <td className="p-2 font-semibold text-slate-500">Miqdor</td>
                 {compareListings.map((l) => (
                   <td key={l._id} className="p-2 text-slate-700">
@@ -928,7 +924,7 @@ export default function Market() {
                   </td>
                 ))}
               </tr>
-              <tr className="border-b border-green-100/70">
+              <tr className="border-b border-emerald-100/70">
                 <td className="p-2 font-semibold text-slate-500">Hudud</td>
                 {compareListings.map((l) => (
                   <td key={l._id} className="p-2 text-slate-700">
@@ -936,7 +932,7 @@ export default function Market() {
                   </td>
                 ))}
               </tr>
-              <tr className="border-b border-green-100/70">
+              <tr className="border-b border-emerald-100/70">
                 <td className="p-2 font-semibold text-slate-500">Sotuvchi</td>
                 {compareListings.map((l) => (
                   <td key={l._id} className="p-2 text-slate-700">
@@ -951,7 +947,7 @@ export default function Market() {
                     {l.isVip ? (
                       <span className="badge bg-amber-100 text-amber-800">TOP</span>
                     ) : (
-                      <span className="badge bg-green-100 text-green-700">Oddiy</span>
+                      <span className="badge bg-emerald-100 text-emerald-700">Oddiy</span>
                     )}
                   </td>
                 ))}
@@ -974,7 +970,7 @@ export default function Market() {
           const isFav = favoriteIds.includes(selectedListing._id);
           return (
             <div className="space-y-4">
-              <div className="relative h-52 w-full overflow-hidden rounded-2xl bg-green-50">
+              <div className="relative h-52 w-full overflow-hidden rounded-2xl bg-emerald-50">
                 <img
                   src={rawImage ? getImageUrl(rawImage) : DEFAULT_IMAGE}
                   alt={selectedListing.title}
@@ -996,7 +992,7 @@ export default function Market() {
                 <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
                   <span
                     className={`badge ${
-                      CATEGORY_COLORS[selectedListing.category] || 'bg-green-100 text-green-700'
+                      CATEGORY_COLORS[selectedListing.category] || 'bg-emerald-100 text-emerald-700'
                     }`}
                   >
                     {getLabel(categories, selectedListing.category)}
@@ -1016,15 +1012,15 @@ export default function Market() {
                 </p>
               )}
 
-              <div className="flex flex-wrap items-end justify-between gap-2 rounded-2xl bg-green-50 p-3">
-                <p className="text-2xl font-extrabold text-green-700">
+              <div className="flex flex-wrap items-end justify-between gap-2 rounded-2xl bg-emerald-50 p-3">
+                <p className="text-2xl font-extrabold text-emerald-700">
                   {formatSum(selectedListing.price)}
                   <span className="text-sm font-semibold text-slate-500">
                     {' '}
                     / {selectedListing.unit}
                   </span>
                 </p>
-                <span className="badge bg-white text-green-700">
+                <span className="badge bg-white text-emerald-700">
                   {formatNumber(selectedListing.quantity)} {selectedListing.unit} mavjud
                 </span>
               </div>
@@ -1039,7 +1035,7 @@ export default function Market() {
                   Sotuvchi:{' '}
                   <Link
                     to={`/seller/${selectedListing.seller?._id || selectedListing.seller}`}
-                    className="font-bold text-green-700 hover:underline"
+                    className="font-bold text-emerald-700 hover:underline"
                   >
                     {seller.fullName || 'Sotuvchi'}
                   </Link>
@@ -1136,7 +1132,7 @@ export default function Market() {
               onChange={handleImageChange}
             />
             {imagePreview ? (
-              <div className="relative overflow-hidden rounded-2xl border-2 border-green-100">
+              <div className="relative overflow-hidden rounded-2xl border-2 border-emerald-100">
                 <img
                   src={imagePreview}
                   alt="Tanlangan rasm"
@@ -1146,7 +1142,7 @@ export default function Market() {
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="rounded-xl bg-white/90 px-3 py-2 text-sm font-bold text-green-700 shadow-md transition hover:bg-white"
+                    className="rounded-xl bg-white/90 px-3 py-2 text-sm font-bold text-emerald-700 shadow-md transition hover:bg-white"
                   >
                     Almashtirish
                   </button>
@@ -1164,7 +1160,7 @@ export default function Market() {
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="flex w-full flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-green-200 bg-green-50/60 px-4 py-6 text-green-700 transition hover:border-green-400 hover:bg-green-50 active:scale-[0.99]"
+                className="flex w-full flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-emerald-200 bg-emerald-50/60 px-4 py-6 text-emerald-700 transition hover:border-emerald-400 hover:bg-emerald-50 active:scale-[0.99]"
               >
                 <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white shadow-sm">
                   <ImagePlus size={26} />
@@ -1202,8 +1198,8 @@ export default function Market() {
                   onClick={() => setField('category', cat.value)}
                   className={`min-h-11 rounded-full px-4 text-sm font-bold transition ${
                     form.category === cat.value
-                      ? 'bg-green-600 text-white shadow-md shadow-green-600/20'
-                      : 'border border-green-100 bg-white text-slate-600 hover:bg-green-50'
+                      ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20'
+                      : 'border border-emerald-100 bg-white text-slate-600 hover:bg-emerald-50'
                   }`}
                 >
                   {cat.label}

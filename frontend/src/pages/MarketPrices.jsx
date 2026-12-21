@@ -37,7 +37,7 @@ export default function MarketPrices() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="flex items-center gap-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
-            <BarChart3 size={26} className="text-green-600" />
+            <BarChart3 size={26} className="text-emerald-600" />
             Bozor Narxlari Indeksi
           </h1>
           <p className="mt-1 text-base text-slate-600">
@@ -54,7 +54,7 @@ export default function MarketPrices() {
       <div className="card overflow-hidden p-0">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm sm:text-base">
-            <thead className="bg-green-50 text-xs uppercase tracking-wide text-slate-500 sm:text-sm">
+            <thead className="bg-emerald-50 text-xs uppercase tracking-wide text-slate-500 sm:text-sm">
               <tr>
                 <th className="px-4 py-3">Mahsulot</th>
                 <th className="px-4 py-3">Hudud</th>
@@ -66,19 +66,19 @@ export default function MarketPrices() {
               {prices.map((p) => {
                 const up = p.change >= 0;
                 return (
-                  <tr key={p.id} className="border-t border-green-100/70">
+                  <tr key={p.id} className="border-t border-emerald-100/70">
                     <td className="px-4 py-3 font-bold text-slate-900">
                       {p.name}
                       <span className="ml-1 text-xs font-semibold text-slate-400">/ {p.unit}</span>
                     </td>
                     <td className="px-4 py-3 text-slate-600">{p.region}</td>
-                    <td className="px-4 py-3 text-right font-extrabold text-green-700">
+                    <td className="px-4 py-3 text-right font-extrabold text-emerald-700">
                       {formatSum(p.avgPrice)}
                     </td>
                     <td className="px-4 py-3 text-right">
                       <span
                         className={`badge ${
-                          up ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-600'
+                          up ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-600'
                         }`}
                       >
                         {up ? <TrendingUp size={14} className="mr-1" /> : <TrendingDown size={14} className="mr-1" />}

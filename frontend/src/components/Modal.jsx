@@ -21,7 +21,7 @@ export default function Modal({ open, onClose, title, children }) {
             type="button"
             onClick={onClose}
             aria-label="Yopish"
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-green-50 text-green-700 transition hover:bg-green-100"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-emerald-50 text-emerald-700 transition hover:bg-emerald-100"
           >
             <X size={22} />
           </button>

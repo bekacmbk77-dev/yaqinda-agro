@@ -305,7 +305,7 @@ export default function Finance() {
 
       {/* Umumiy ko'rsatkichlar */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="rounded-3xl bg-green-600 p-5 text-white shadow-md shadow-green-600/25">
+        <div className="rounded-3xl bg-emerald-600 p-5 text-white shadow-md shadow-emerald-600/25">
           <div className="flex items-center justify-between">
             <p className="text-base font-semibold text-white/85">Umumiy kirim</p>
             <TrendingUp size={24} />
@@ -323,7 +323,7 @@ export default function Finance() {
           className={`rounded-3xl p-5 shadow-md ${
             netProfit < 0
               ? 'bg-amber-500 text-white shadow-amber-500/20'
-              : 'border border-green-100 bg-white text-slate-900'
+              : 'border border-emerald-100 bg-white text-slate-900'
           }`}
         >
           <div className="flex items-center justify-between">
@@ -339,12 +339,12 @@ export default function Finance() {
       {/* Qarzlar qatori */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div className="card flex items-center gap-3 py-4">
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-green-50 text-green-700">
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-emerald-50 text-emerald-700">
             <HandCoins size={22} />
           </span>
           <div>
             <p className="text-sm font-semibold text-slate-500">Bizga qarzdorlar (olinadigan)</p>
-            <p className="text-lg font-extrabold text-green-700">
+            <p className="text-lg font-extrabold text-emerald-700">
               {formatSum(stats?.debts?.receivable)}
             </p>
           </div>
@@ -371,8 +371,8 @@ export default function Finance() {
             onClick={() => setFilter(f.value)}
             className={`min-h-11 rounded-full px-4 text-sm font-bold transition ${
               filter === f.value
-                ? 'bg-green-600 text-white shadow-md shadow-green-600/20'
-                : 'border border-green-100 bg-white text-slate-600 hover:bg-green-50'
+                ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20'
+                : 'border border-emerald-100 bg-white text-slate-600 hover:bg-emerald-50'
             }`}
           >
             {f.label}
@@ -385,7 +385,7 @@ export default function Finance() {
         <div className="card text-center text-base text-slate-500">Yuklanmoqda...</div>
       ) : records.length === 0 ? (
         <div className="card text-center">
-          <span className="mx-auto mb-3 grid h-14 w-14 place-items-center rounded-2xl bg-green-50 text-green-700">
+          <span className="mx-auto mb-3 grid h-14 w-14 place-items-center rounded-2xl bg-emerald-50 text-emerald-700">
             <Wallet size={28} />
           </span>
           <p className="text-base font-semibold text-slate-700">Yozuvlar topilmadi</p>
@@ -418,7 +418,7 @@ export default function Finance() {
                     <div className="mb-1 flex flex-wrap items-center gap-2">
                       <span
                         className={`badge ${
-                          isIncome ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-600'
+                          isIncome ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-600'
                         }`}
                       >
                         {isIncome ? 'Daromad' : 'Xarajat'}
@@ -477,7 +477,7 @@ export default function Finance() {
 
                   <p
                     className={`shrink-0 text-lg font-extrabold ${
-                      isIncome ? 'text-green-700' : 'text-red-600'
+                      isIncome ? 'text-emerald-700' : 'text-red-600'
                     }`}
                   >
                     {isIncome ? '+' : '−'}
@@ -506,7 +506,7 @@ export default function Finance() {
         )}
         <form onSubmit={handleCreate} className="space-y-4">
           {/* Tur: daromad yoki xarajat */}
-          <div className="grid grid-cols-2 gap-2 rounded-2xl bg-green-50 p-1.5">
+          <div className="grid grid-cols-2 gap-2 rounded-2xl bg-emerald-50 p-1.5">
             <button
               type="button"
               onClick={() => setField('type', 'xarajat')}
@@ -524,8 +524,8 @@ export default function Finance() {
               onClick={() => setField('type', 'daromad')}
               className={`flex min-h-12 items-center justify-center gap-2 rounded-xl text-base font-bold transition ${
                 form.type === 'daromad'
-                  ? 'bg-white text-green-700 shadow-sm'
-                  : 'text-slate-500 hover:text-green-700'
+                  ? 'bg-white text-emerald-700 shadow-sm'
+                  : 'text-slate-500 hover:text-emerald-700'
               }`}
             >
               <TrendingUp size={20} />
@@ -594,8 +594,8 @@ export default function Finance() {
                   onClick={() => setField('paymentType', pt.value)}
                   className={`min-h-14 rounded-2xl border-2 px-2 text-base font-bold transition ${
                     form.paymentType === pt.value
-                      ? 'border-green-600 bg-green-50 text-green-700'
-                      : 'border-green-100 bg-white text-slate-500 hover:border-green-300'
+                      ? 'border-emerald-600 bg-emerald-50 text-emerald-700'
+                      : 'border-emerald-100 bg-white text-slate-500 hover:border-emerald-300'
                   }`}
                 >
                   {pt.label}
@@ -685,7 +685,7 @@ export default function Finance() {
                 className={`grid h-[52px] w-[52px] shrink-0 place-items-center rounded-2xl border-2 transition active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 ${
                   listening
                     ? 'animate-pulse border-red-500 bg-red-50 text-red-600'
-                    : 'border-green-200 bg-white text-green-700 hover:bg-green-50'
+                    : 'border-emerald-200 bg-white text-emerald-700 hover:bg-emerald-50'
                 }`}
               >
                 {listening ? <MicOff size={22} /> : <Mic size={22} />}

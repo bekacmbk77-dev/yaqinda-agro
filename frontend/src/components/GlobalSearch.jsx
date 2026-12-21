@@ -79,7 +79,7 @@ export default function GlobalSearch() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-green-50 text-green-700 transition hover:bg-green-100 active:scale-95 dark:bg-green-900/40 dark:text-green-300"
+        className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-emerald-50 text-emerald-700 transition hover:bg-emerald-100 active:scale-95 dark:bg-emerald-900/40 dark:text-emerald-300"
         aria-label="Qidiruv (Ctrl+K)"
         title="Qidiruv (Ctrl+K)"
       >
@@ -92,11 +92,11 @@ export default function GlobalSearch() {
           onClick={() => setOpen(false)}
         >
           <div
-            className="w-full max-w-xl overflow-hidden rounded-3xl border border-green-100 bg-white shadow-2xl animate-fade-up dark:border-green-900 dark:bg-emerald-950"
+            className="w-full max-w-xl overflow-hidden rounded-3xl border border-emerald-100 bg-white shadow-2xl animate-fade-up dark:border-emerald-900 dark:bg-slate-900"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center gap-2 border-b border-green-100 px-4 py-3 dark:border-green-900">
-              <Search size={20} className="shrink-0 text-green-600" />
+            <div className="flex items-center gap-2 border-b border-emerald-100 px-4 py-3 dark:border-emerald-900">
+              <Search size={20} className="shrink-0 text-emerald-600" />
               <input
                 ref={inputRef}
                 type="text"
@@ -137,9 +137,9 @@ export default function GlobalSearch() {
                         key={l._id}
                         type="button"
                         onClick={() => go('/market')}
-                        className="flex w-full items-center gap-2.5 rounded-2xl px-2.5 py-2 text-left transition hover:bg-green-50 dark:hover:bg-green-900/30"
+                        className="flex w-full items-center gap-2.5 rounded-2xl px-2.5 py-2 text-left transition hover:bg-emerald-50 dark:hover:bg-emerald-900/30"
                       >
-                        <Store size={18} className="shrink-0 text-green-600" />
+                        <Store size={18} className="shrink-0 text-emerald-600" />
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-sm font-bold text-slate-900 dark:text-slate-100">
                             {l.title}
@@ -165,9 +165,9 @@ export default function GlobalSearch() {
                         key={s._id}
                         type="button"
                         onClick={() => go(`/seller/${s._id}`)}
-                        className="flex w-full items-center gap-2.5 rounded-2xl px-2.5 py-2 text-left transition hover:bg-green-50 dark:hover:bg-green-900/30"
+                        className="flex w-full items-center gap-2.5 rounded-2xl px-2.5 py-2 text-left transition hover:bg-emerald-50 dark:hover:bg-emerald-900/30"
                       >
-                        <UserIcon size={18} className="shrink-0 text-green-600" />
+                        <UserIcon size={18} className="shrink-0 text-emerald-600" />
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-sm font-bold text-slate-900 dark:text-slate-100">
                             {s.fullName}
@@ -193,7 +193,7 @@ export default function GlobalSearch() {
                         key={d.id}
                         type="button"
                         onClick={() => go(`/diseases?q=${encodeURIComponent(d.name)}`)}
-                        className="flex w-full items-center gap-2.5 rounded-2xl px-2.5 py-2 text-left transition hover:bg-green-50 dark:hover:bg-green-900/30"
+                        className="flex w-full items-center gap-2.5 rounded-2xl px-2.5 py-2 text-left transition hover:bg-emerald-50 dark:hover:bg-emerald-900/30"
                       >
                         <Bug size={18} className="shrink-0 text-amber-600" />
                         <span className="min-w-0 flex-1">
@@ -209,7 +209,7 @@ export default function GlobalSearch() {
               )}
             </div>
 
-            <div className="border-t border-green-100 px-4 py-2 text-xs text-slate-400 dark:border-green-900">
+            <div className="border-t border-emerald-100 px-4 py-2 text-xs text-slate-400 dark:border-emerald-900">
               <kbd className="rounded bg-slate-100 px-1.5 py-0.5 font-sans dark:bg-slate-800">Ctrl</kbd> +{' '}
               <kbd className="rounded bg-slate-100 px-1.5 py-0.5 font-sans dark:bg-slate-800">K</kbd> — qidiruvni ochish
             </div>

@@ -71,7 +71,7 @@ export default function Profile() {
 
       {/* Asosiy ma'lumotlar */}
       <div className="card flex items-center gap-4">
-        <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-green-50 text-green-700">
+        <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-emerald-50 text-emerald-700">
           <UserIcon size={28} />
         </span>
         <div className="min-w-0">
@@ -100,7 +100,7 @@ export default function Profile() {
         </div>
 
         {message && (
-          <div className="flex items-center gap-2 rounded-2xl border border-green-200 bg-green-50 px-4 py-3 text-base font-medium text-green-800">
+          <div className="flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-base font-medium text-emerald-800">
             <CheckCircle2 size={20} />
             {message}
           </div>

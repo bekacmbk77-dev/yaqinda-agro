@@ -90,20 +90,20 @@ export default function SellerProfile() {
 
   return (
     <div className="page-enter space-y-5">
-      <Link to="/market" className="inline-flex items-center gap-1.5 text-sm font-bold text-green-700">
+      <Link to="/market" className="inline-flex items-center gap-1.5 text-sm font-bold text-emerald-700">
         <ArrowLeft size={18} /> Bozorga qaytish
       </Link>
 
       <div className="card space-y-4">
         <div className="flex flex-wrap items-center gap-4">
-          <span className="grid h-16 w-16 place-items-center rounded-3xl bg-green-600 text-white shadow-md shadow-green-600/25">
+          <span className="grid h-16 w-16 place-items-center rounded-3xl bg-emerald-600 text-white shadow-md shadow-emerald-600/25">
             <UserIcon size={30} />
           </span>
           <div className="min-w-0 flex-1">
             <h1 className="flex flex-wrap items-center gap-2 text-2xl font-extrabold text-slate-900">
               {seller.fullName || 'Sotuvchi'}
               {seller.verified && (
-                <span className="badge bg-green-100 text-green-700">
+                <span className="badge bg-emerald-100 text-emerald-700">
                   <BadgeCheck size={15} className="mr-1" /> Tasdiqlangan Fermer ✅
                 </span>
               )}
@@ -127,14 +127,14 @@ export default function SellerProfile() {
         </div>
 
         <div className="grid grid-cols-2 gap-3">
-          <div className="rounded-2xl bg-green-50 p-3">
-            <p className="flex items-center gap-1.5 text-sm font-semibold text-green-700">
+          <div className="rounded-2xl bg-emerald-50 p-3">
+            <p className="flex items-center gap-1.5 text-sm font-semibold text-emerald-700">
               <Store size={16} /> Faol e'lonlar
             </p>
             <p className="mt-1 text-2xl font-extrabold text-slate-900">{formatNumber(listings.length)}</p>
           </div>
-          <div className="rounded-2xl bg-green-50 p-3">
-            <p className="flex items-center gap-1.5 text-sm font-semibold text-green-700">
+          <div className="rounded-2xl bg-emerald-50 p-3">
+            <p className="flex items-center gap-1.5 text-sm font-semibold text-emerald-700">
               <TreePine size={16} /> Ekkan daraxtlari
             </p>
             <p className="mt-1 text-2xl font-extrabold text-slate-900">
@@ -166,7 +166,7 @@ export default function SellerProfile() {
                 to="/market"
                 className={`overflow-hidden ${l.isVip ? 'vip-card' : 'card'} block`}
               >
-                <div className="relative mb-3 h-36 w-full overflow-hidden rounded-2xl bg-green-50">
+                <div className="relative mb-3 h-36 w-full overflow-hidden rounded-2xl bg-emerald-50">
                   <img
                     src={l.image ? getImageUrl(l.image) : DEFAULT_IMAGE}
                     alt={l.title}
@@ -178,7 +178,7 @@ export default function SellerProfile() {
                   />
                 </div>
                 <h3 className="text-base font-extrabold text-slate-900 break-words">{l.title}</h3>
-                <p className="mt-1 text-lg font-extrabold text-green-700">
+                <p className="mt-1 text-lg font-extrabold text-emerald-700">
                   {formatSum(l.price)}
                   <span className="text-sm font-semibold text-slate-500"> / {l.unit}</span>
                 </p>
@@ -198,7 +198,7 @@ export default function SellerProfile() {
         </h2>
 
         {!isSelf && (
-          <form onSubmit={submitReview} className="space-y-3 rounded-2xl bg-green-50 p-3">
+          <form onSubmit={submitReview} className="space-y-3 rounded-2xl bg-emerald-50 p-3">
             <p className="text-sm font-bold text-slate-700">Baholash va izoh qoldirish</p>
             <div className="flex items-center gap-1">
               {[1, 2, 3, 4, 5].map((n) => (
@@ -220,7 +220,7 @@ export default function SellerProfile() {
               value={comment}
               onChange={(e) => setComment(e.target.value)}
             />
-            {notice && <p className="text-sm font-semibold text-green-700">{notice}</p>}
+            {notice && <p className="text-sm font-semibold text-emerald-700">{notice}</p>}
             {error && <p className="text-sm font-semibold text-red-600">{error}</p>}
             <button type="submit" className="btn-primary w-full" disabled={saving}>
               {saving ? 'Saqlanmoqda...' : 'Bahoni yuborish'}
@@ -233,7 +233,7 @@ export default function SellerProfile() {
         ) : (
           <div className="space-y-3">
             {reviews.map((r) => (
-              <div key={r._id} className="rounded-2xl border border-green-100 p-3">
+              <div key={r._id} className="rounded-2xl border border-emerald-100 p-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="text-sm font-bold text-slate-900">
                     {r.author?.fullName || 'Xaridor'}

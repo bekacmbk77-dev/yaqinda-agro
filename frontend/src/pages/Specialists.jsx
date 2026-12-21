@@ -10,7 +10,7 @@ import { formatNumber } from '../utils/format';
 const SPECIALTIES = ['Barchasi', "Payvandchi usta", "Daraxt butovchi", "Agronom", "Tomchilatib sug'orish ustasi"];
 
 const SPECIALTY_STYLES = {
-  "Payvandchi usta": 'bg-green-100 text-green-700 dark:bg-green-950/40 dark:text-green-300',
+  "Payvandchi usta": 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300',
   "Daraxt butovchi": 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300',
   Agronom: 'bg-sky-100 text-sky-700 dark:bg-sky-950/40 dark:text-sky-300',
   "Tomchilatib sug'orish ustasi": 'bg-cyan-100 text-cyan-700 dark:bg-cyan-950/40 dark:text-cyan-300',
@@ -123,7 +123,7 @@ export default function Specialists() {
                     </p>
                   </div>
                   {s.isVerified && (
-                    <span className="badge shrink-0 bg-green-100 text-green-700 dark:bg-green-950/40 dark:text-green-300">
+                    <span className="badge shrink-0 bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
                       <Award size={12} className="mr-1" /> Tasdiqlangan
                     </span>
                   )}
@@ -155,7 +155,7 @@ export default function Specialists() {
                   {callNumber && (
                     <a
                       href={`tel:${callNumber}`}
-                      className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-green-600 px-3 text-sm font-bold text-white transition hover:bg-green-700"
+                      className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 text-sm font-bold text-white transition hover:bg-emerald-700"
                     >
                       <Phone size={16} /> Qo'ng'iroq qilish
                     </a>

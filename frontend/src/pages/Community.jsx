@@ -77,7 +77,7 @@ export default function Community() {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="flex items-center gap-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
-            <MessagesSquare size={26} className="text-green-600" />
+            <MessagesSquare size={26} className="text-emerald-600" />
             Dehqonlar Maslahatxonasi
           </h1>
           <p className="mt-1 text-base text-slate-600">
@@ -91,7 +91,7 @@ export default function Community() {
         )}
       </div>
 
-      {notice && <p className="rounded-2xl bg-green-50 px-4 py-3 text-sm font-semibold text-green-700">{notice}</p>}
+      {notice && <p className="rounded-2xl bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-700">{notice}</p>}
       {error && <p className="rounded-2xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-600">{error}</p>}
 
       {user && formOpen && (
@@ -133,7 +133,7 @@ export default function Community() {
       {!user && (
         <div className="card text-center text-sm text-slate-600">
           Savol berish va javob yozish uchun{' '}
-          <Link to="/auth" className="font-bold text-green-700 underline">
+          <Link to="/auth" className="font-bold text-emerald-700 underline">
             tizimga kiring
           </Link>
           .
@@ -150,13 +150,13 @@ export default function Community() {
             <div key={p._id} className="card space-y-3">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
-                  <span className="badge bg-green-100 text-green-700">{p.category}</span>
+                  <span className="badge bg-emerald-100 text-emerald-700">{p.category}</span>
                   <h2 className="mt-1.5 text-lg font-extrabold text-slate-900">{p.title}</h2>
                 </div>
                 <button
                   type="button"
                   onClick={() => setOpenAnswers((prev) => ({ ...prev, [p._id]: !show }))}
-                  className="badge bg-green-50 text-green-700"
+                  className="badge bg-emerald-50 text-emerald-700"
                 >
                   <MessageCircle size={14} className="mr-1" /> {answers.length} javob
                 </button>
@@ -175,7 +175,7 @@ export default function Community() {
               </div>
 
               {show && (
-                <div className="space-y-2 rounded-2xl bg-green-50 p-3">
+                <div className="space-y-2 rounded-2xl bg-emerald-50 p-3">
                   {answers.length === 0 && (
                     <p className="text-sm text-slate-500">Hali javoblar yo'q. Birinchi bo'lib javob bering!</p>
                   )}

@@ -131,7 +131,7 @@ const ADVICE_STYLES = {
   danger: 'border-red-200 bg-red-50 text-red-800 dark:border-red-900 dark:bg-red-950/40 dark:text-red-200',
   warn: 'border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-200',
   info: 'border-sky-200 bg-sky-50 text-sky-800 dark:border-sky-900 dark:bg-sky-950/40 dark:text-sky-200',
-  good: 'border-green-200 bg-green-50 text-green-800 dark:border-green-900 dark:bg-green-950/40 dark:text-green-200',
+  good: 'border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200',
 };
 
 const ADVICE_ICONS = {
@@ -191,7 +191,7 @@ export default function WeatherWidget({ defaultRegion = 'Toshkent' }) {
     : ADVICE_STYLES.info;
 
   return (
-    <section className="overflow-hidden rounded-3xl border border-sky-100 bg-gradient-to-br from-sky-50 via-white to-green-50 shadow-sm dark:border-sky-900 dark:from-slate-900 dark:via-slate-900 dark:to-slate-950">
+    <section className="overflow-hidden rounded-3xl border border-sky-100 bg-gradient-to-br from-sky-50 via-white to-emerald-50 shadow-sm dark:border-sky-900 dark:from-slate-900 dark:via-slate-900 dark:to-slate-950">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sky-100 px-4 py-3 dark:border-sky-900">
         <div className="flex items-center gap-2">
           <span className="grid h-10 w-10 place-items-center rounded-2xl bg-sky-500 text-white shadow-md shadow-sky-500/20">

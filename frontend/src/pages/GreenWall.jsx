@@ -63,7 +63,7 @@ export default function GreenWall() {
     <div className="page-enter space-y-5">
       <div>
         <h1 className="flex items-center gap-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
-          <TreePine size={26} className="text-green-600" />
+          <TreePine size={26} className="text-emerald-600" />
           Yashil Makon
         </h1>
         <p className="mt-1 text-base text-slate-600">
@@ -71,20 +71,20 @@ export default function GreenWall() {
         </p>
       </div>
 
-      <div className="animate-pop rounded-3xl bg-gradient-to-br from-green-600 to-emerald-700 p-6 text-center text-white shadow-lg shadow-green-600/25">
+      <div className="animate-pop rounded-3xl bg-gradient-to-br from-emerald-600 to-emerald-700 p-6 text-center text-white shadow-lg shadow-emerald-600/25">
         <Leaf size={28} className="mx-auto mb-2" />
-        <p className="text-sm font-semibold text-green-50">Jami ekilgan daraxtlar</p>
+        <p className="text-sm font-semibold text-emerald-50">Jami ekilgan daraxtlar</p>
         <p className="mt-2 text-4xl font-extrabold sm:text-5xl">
           <AnimatedNumber value={stats.totalTrees} format={(v) => formatNumber(Math.round(v))} />
         </p>
-        <p className="mt-1 text-sm text-green-50">ta daraxt 🌳</p>
+        <p className="mt-1 text-sm text-emerald-50">ta daraxt 🌳</p>
       </div>
 
       {user && (
         <div className="card space-y-3">
           <div className="flex items-center justify-between gap-3">
             <p className="text-base font-bold text-slate-900">Siz ekkan daraxtlaringiz</p>
-            <span className="badge bg-green-100 text-green-700">{formatNumber(stats.myTrees)} ta</span>
+            <span className="badge bg-emerald-100 text-emerald-700">{formatNumber(stats.myTrees)} ta</span>
           </div>
           <form onSubmit={submit} className="flex flex-col gap-2 sm:flex-row">
             <input
@@ -99,7 +99,7 @@ export default function GreenWall() {
               <Plus size={20} /> {saving ? 'Saqlanmoqda...' : "Hisobga qo'shish"}
             </button>
           </form>
-          {notice && <p className="text-sm font-semibold text-green-700">{notice}</p>}
+          {notice && <p className="text-sm font-semibold text-emerald-700">{notice}</p>}
           {error && <p className="text-sm font-semibold text-red-600">{error}</p>}
         </div>
       )}
@@ -117,7 +117,7 @@ export default function GreenWall() {
             {stats.topGardeners.map((g, idx) => (
               <div
                 key={g._id}
-                className="flex items-center gap-3 rounded-2xl bg-green-50 px-3 py-2.5"
+                className="flex items-center gap-3 rounded-2xl bg-emerald-50 px-3 py-2.5"
               >
                 <span
                   className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl text-sm font-extrabold ${
@@ -138,7 +138,7 @@ export default function GreenWall() {
                     {g.region}, {g.district}
                   </p>
                 </div>
-                <span className="shrink-0 text-sm font-extrabold text-green-700">
+                <span className="shrink-0 text-sm font-extrabold text-emerald-700">
                   {formatNumber(g.treesPlanted)} 🌳
                 </span>
               </div>

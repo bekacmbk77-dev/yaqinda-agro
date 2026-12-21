@@ -21,11 +21,11 @@ import { REGIONS } from '../constants/options';
 
 const TONES = {
   emerald: {
-    hero: 'from-emerald-600 via-green-500 to-teal-500',
+    hero: 'from-emerald-600 via-emerald-500 to-teal-500',
     soft: 'bg-emerald-50 dark:bg-emerald-950/30',
     border: 'border-emerald-200 dark:border-emerald-900',
     text: 'text-emerald-700 dark:text-emerald-300',
-    bar: 'from-emerald-500 to-green-400',
+    bar: 'from-emerald-500 to-emerald-400',
     badge: 'bg-emerald-100 text-emerald-700',
   },
   amber: {
@@ -92,7 +92,7 @@ export default function SoilGuide() {
     <div className="page-enter space-y-5">
       <div>
         <h1 className="flex items-center gap-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
-          <Sprout size={27} className="text-green-600" />
+          <Sprout size={27} className="text-emerald-600" />
           Tuproq va Hududiy Moslik Tahlilchisi
         </h1>
         <p className="mt-1 text-base text-slate-600">
@@ -163,7 +163,7 @@ export default function SoilGuide() {
       ) : data ? (
         <div key={`${data.region}-${data.district}`} className="animate-fade-up space-y-5">
           {/* Tuproq hero kartochkasi */}
-          <div className="overflow-hidden rounded-3xl border border-green-100 bg-white shadow-sm dark:border-green-900 dark:bg-slate-950/50">
+          <div className="overflow-hidden rounded-3xl border border-emerald-100 bg-white shadow-sm dark:border-emerald-900 dark:bg-slate-950/50">
             <div className={`relative overflow-hidden bg-gradient-to-br ${tone.hero} p-5 text-white sm:p-6`}>
               <div className="pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full bg-white/10" />
               <div className="pointer-events-none absolute -bottom-16 right-24 h-36 w-36 rounded-full bg-white/10" />
@@ -196,7 +196,7 @@ export default function SoilGuide() {
             <div className="grid gap-5 p-5 sm:p-6 lg:grid-cols-2">
               <div>
                 <h3 className="flex items-center gap-2 text-base font-extrabold text-slate-900">
-                  <Info size={18} className="text-green-600" /> Tuproq xususiyatlari
+                  <Info size={18} className="text-emerald-600" /> Tuproq xususiyatlari
                 </h3>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {data.soil.features.map((f) => (
@@ -240,7 +240,7 @@ export default function SoilGuide() {
                       <span className="flex items-center gap-1.5 font-bold text-slate-700">
                         <Leaf size={15} className={tone.text} /> {tree.name}
                       </span>
-                      <span className="font-extrabold text-green-700 dark:text-green-300">
+                      <span className="font-extrabold text-emerald-700 dark:text-emerald-300">
                         {tree.survival}%
                       </span>
                     </div>
@@ -255,13 +255,13 @@ export default function SoilGuide() {
             <div className="flex flex-wrap items-end justify-between gap-2">
               <div>
                 <h2 className="flex items-center gap-2 text-xl font-extrabold text-slate-900">
-                  <TreePine size={23} className="text-green-600" /> Tavsiya etilgan daraxt turlari
+                  <TreePine size={23} className="text-emerald-600" /> Tavsiya etilgan daraxt turlari
                 </h2>
                 <p className="mt-1 text-sm text-slate-600">
                   Aynan shu tuproqda 95%+ ko'karadigan, tasdiqlangan turlar
                 </p>
               </div>
-              <span className="badge bg-green-600 text-white">
+              <span className="badge bg-emerald-600 text-white">
                 <CheckCircle2 size={14} className="mr-1" /> 95%+ moslik
               </span>
             </div>
@@ -275,7 +275,7 @@ export default function SoilGuide() {
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex min-w-0 items-center gap-3">
-                      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-green-600 text-white shadow-md shadow-green-600/20">
+                      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-emerald-600 text-white shadow-md shadow-emerald-600/20">
                         <TreePine size={22} />
                       </span>
                       <div className="min-w-0">
@@ -283,7 +283,7 @@ export default function SoilGuide() {
                         <p className="text-xs font-medium italic text-slate-500">{tree.latin}</p>
                       </div>
                     </div>
-                    <span className="badge shrink-0 bg-green-100 text-green-700">
+                    <span className="badge shrink-0 bg-emerald-100 text-emerald-700">
                       {tree.survival}% ko'karadi
                     </span>
                   </div>
@@ -291,9 +291,9 @@ export default function SoilGuide() {
                   <div>
                     <div className="flex items-center justify-between text-[11px] font-bold text-slate-500">
                       <span>Ko'karish ehtimoli</span>
-                      <span className="text-green-700 dark:text-green-300">{tree.survival}%</span>
+                      <span className="text-emerald-700 dark:text-emerald-300">{tree.survival}%</span>
                     </div>
-                    <div className="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-green-50 dark:bg-green-950/50">
+                    <div className="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-emerald-50 dark:bg-emerald-950/50">
                       <div
                         className={`h-full rounded-full bg-gradient-to-r ${tone.bar}`}
                         style={{ width: `${tree.survival}%` }}

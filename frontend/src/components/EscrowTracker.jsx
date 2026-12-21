@@ -71,10 +71,10 @@ export default function EscrowTracker({ escrow, user, onUpdated, showHistory = t
 
   return (
     <div className="space-y-4">
-      <div className="rounded-2xl border border-green-100 bg-green-50/70 p-4 dark:border-green-900 dark:bg-green-950/40">
+      <div className="rounded-2xl border border-emerald-100 bg-emerald-50/70 p-4 dark:border-emerald-900 dark:bg-emerald-950/40">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wide text-green-700 dark:text-green-300">
+            <p className="text-xs font-bold uppercase tracking-wide text-emerald-700 dark:text-emerald-300">
               Xavfsiz bitim
             </p>
             <p className="mt-0.5 break-words text-base font-extrabold text-slate-900">
@@ -86,7 +86,7 @@ export default function EscrowTracker({ escrow, user, onUpdated, showHistory = t
               cancelled
                 ? 'bg-red-100 text-red-700'
                 : escrow.status === 'received'
-                  ? 'bg-green-600 text-white'
+                  ? 'bg-emerald-600 text-white'
                   : 'bg-sky-100 text-sky-700'
             }`}
           >
@@ -98,7 +98,7 @@ export default function EscrowTracker({ escrow, user, onUpdated, showHistory = t
           <span className="font-semibold text-slate-600">
             {escrow.quantity} {escrow.unit} × {formatSum(escrow.unitPrice)}
           </span>
-          <span className="text-xl font-extrabold text-green-700 dark:text-green-400">
+          <span className="text-xl font-extrabold text-emerald-700 dark:text-emerald-400">
             {formatSum(escrow.amount)}
           </span>
         </div>
@@ -124,14 +124,14 @@ export default function EscrowTracker({ escrow, user, onUpdated, showHistory = t
                 {index > 0 && (
                   <span
                     className={`absolute right-1/2 top-4 z-0 h-1 w-full -translate-y-1/2 rounded-full ${
-                      reached ? 'bg-green-500' : 'bg-slate-200 dark:bg-slate-700'
+                      reached ? 'bg-emerald-500' : 'bg-slate-200 dark:bg-slate-700'
                     }`}
                   />
                 )}
                 <span
                   className={`relative z-10 grid h-9 w-9 place-items-center rounded-full border-2 transition ${
                     reached
-                      ? 'border-green-500 bg-green-600 text-white shadow-md shadow-green-600/25'
+                      ? 'border-emerald-500 bg-emerald-600 text-white shadow-md shadow-emerald-600/25'
                       : 'border-slate-200 bg-white text-slate-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-500'
                   } ${current ? 'scale-110 animate-pulse' : ''}`}
                 >
@@ -139,7 +139,7 @@ export default function EscrowTracker({ escrow, user, onUpdated, showHistory = t
                 </span>
                 <p
                   className={`mt-1.5 text-xs font-extrabold leading-tight ${
-                    reached ? 'text-green-700 dark:text-green-300' : 'text-slate-400'
+                    reached ? 'text-emerald-700 dark:text-emerald-300' : 'text-slate-400'
                   }`}
                 >
                   {step.label}
@@ -161,7 +161,7 @@ export default function EscrowTracker({ escrow, user, onUpdated, showHistory = t
       )}
 
       {escrow.status === 'received' && (
-        <p className="flex items-start gap-2 rounded-2xl bg-green-50 px-4 py-3 text-sm font-semibold text-green-700 dark:bg-green-950/40 dark:text-green-300">
+        <p className="flex items-start gap-2 rounded-2xl bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
           <ShieldCheck size={19} className="mt-0.5 shrink-0" />
           Bitim muvaffaqiyatli yakunlandi. To'lov sotuvchiga o'tkazildi.
         </p>
@@ -232,12 +232,12 @@ export default function EscrowTracker({ escrow, user, onUpdated, showHistory = t
       {showHistory && escrow.history?.length > 0 && (
         <div className="space-y-2">
           <p className="text-sm font-extrabold text-slate-700">Bitim tarixi</p>
-          <ol className="space-y-2 border-l-2 border-green-100 pl-4 dark:border-green-900">
+          <ol className="space-y-2 border-l-2 border-emerald-100 pl-4 dark:border-emerald-900">
             {[...escrow.history].reverse().map((item, index) => {
               const Icon = HISTORY_ICONS[item.status] || ShieldCheck;
               return (
                 <li key={`${item.status}-${index}`} className="relative">
-                  <span className="absolute -left-[25px] top-0.5 grid h-4 w-4 place-items-center rounded-full bg-green-500 text-white">
+                  <span className="absolute -left-[25px] top-0.5 grid h-4 w-4 place-items-center rounded-full bg-emerald-500 text-white">
                     <Icon size={11} />
                   </span>
                   <p className="text-sm font-bold text-slate-800">

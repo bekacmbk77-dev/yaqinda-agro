@@ -22,7 +22,7 @@ import { formatSum, todayInput } from '../utils/format';
 
 const CATEGORY_STYLES = {
   Kredit: 'bg-sky-100 text-sky-700',
-  Subsidiya: 'bg-green-100 text-green-700',
+  Subsidiya: 'bg-emerald-100 text-emerald-700',
   Grant: 'bg-amber-100 text-amber-800',
 };
 
@@ -141,7 +141,7 @@ export default function Subsidies() {
     <div className="page-enter space-y-5">
       <div>
         <h1 className="flex items-center gap-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
-          <Landmark size={27} className="text-green-600" />
+          <Landmark size={27} className="text-emerald-600" />
           Agro-Kredit va Subsidiyalar Markazi
         </h1>
         <p className="mt-1 text-base text-slate-600">
@@ -160,12 +160,12 @@ export default function Subsidies() {
       <div ref={calcRef} className="card scroll-mt-20">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
-            <span className="grid h-10 w-10 place-items-center rounded-2xl bg-green-600 text-white shadow-md shadow-green-600/20">
+            <span className="grid h-10 w-10 place-items-center rounded-2xl bg-emerald-600 text-white shadow-md shadow-emerald-600/20">
               <Calculator size={21} />
             </span>
             Kredit Kalkulyatori
           </h2>
-          <span className="badge bg-green-50 text-green-700">
+          <span className="badge bg-emerald-50 text-emerald-700">
             <PiggyBank size={14} className="mr-1" /> Oylik to'lov grafigi
           </span>
         </div>
@@ -213,7 +213,7 @@ export default function Subsidies() {
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
               />
-              <p className="mt-1 text-sm font-bold text-green-700">{formatSum(calc.principal)}</p>
+              <p className="mt-1 text-sm font-bold text-emerald-700">{formatSum(calc.principal)}</p>
             </div>
 
             <div className="grid grid-cols-3 gap-3">
@@ -299,17 +299,17 @@ export default function Subsidies() {
           <div className="min-w-0">
             <div className="flex items-center justify-between gap-2">
               <p className="flex items-center gap-1.5 text-sm font-extrabold text-slate-900">
-                <CalendarDays size={17} className="text-green-600" /> Oylik to'lov grafigi
+                <CalendarDays size={17} className="text-emerald-600" /> Oylik to'lov grafigi
               </p>
               <span className="text-xs font-medium text-slate-500">
                 {calc.graceMonths > 0 ? `1–${calc.graceMonths}-oy imtiyozli` : 'Imtiyozsiz'}
               </span>
             </div>
 
-            <div className="mt-2 overflow-hidden rounded-2xl border border-green-100 dark:border-green-900">
+            <div className="mt-2 overflow-hidden rounded-2xl border border-emerald-100 dark:border-emerald-900">
               <div className="max-h-[330px] overflow-y-auto">
                 <table className="w-full text-left text-xs sm:text-sm">
-                  <thead className="sticky top-0 bg-green-50 text-[11px] font-extrabold uppercase tracking-wide text-green-800 dark:bg-green-950/70 dark:text-green-200">
+                  <thead className="sticky top-0 bg-emerald-50 text-[11px] font-extrabold uppercase tracking-wide text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-200">
                     <tr>
                       <th className="px-3 py-2.5">Oy</th>
                       <th className="px-3 py-2.5 text-right">To'lov</th>
@@ -322,7 +322,7 @@ export default function Subsidies() {
                     {visibleSchedule.map((row) => (
                       <tr
                         key={row.month}
-                        className={`border-t border-green-50 transition hover:bg-green-50/60 dark:border-green-950 ${
+                        className={`border-t border-emerald-50 transition hover:bg-emerald-50/60 dark:border-emerald-950 ${
                           row.grace ? 'bg-amber-50/60 dark:bg-amber-950/20' : ''
                         }`}
                       >
@@ -357,7 +357,7 @@ export default function Subsidies() {
               <button
                 type="button"
                 onClick={() => setShowAll((v) => !v)}
-                className="mt-2 inline-flex min-h-10 w-full items-center justify-center rounded-xl bg-green-50 px-3 text-sm font-bold text-green-700 transition hover:bg-green-100 dark:bg-green-950/40 dark:text-green-300"
+                className="mt-2 inline-flex min-h-10 w-full items-center justify-center rounded-xl bg-emerald-50 px-3 text-sm font-bold text-emerald-700 transition hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300"
               >
                 {showAll
                   ? 'Faqat birinchi 12 oyni ko\'rsatish'
@@ -377,7 +377,7 @@ export default function Subsidies() {
       {/* Dasturlar ro'yxati */}
       <div>
         <h2 className="flex items-center gap-2 text-xl font-extrabold text-slate-900">
-          <Briefcase size={22} className="text-green-600" /> Mavjud dasturlar
+          <Briefcase size={22} className="text-emerald-600" /> Mavjud dasturlar
         </h2>
         <p className="mt-1 text-sm text-slate-600">
           Dastur kartochkasidagi tugma orqali summa va shartlarni kalkulyatorga o'tkazing.
@@ -395,20 +395,20 @@ export default function Subsidies() {
             return (
               <div
                 key={p.id}
-                className={`card space-y-3 ${isActive ? 'ring-2 ring-green-500' : ''}`}
+                className={`card space-y-3 ${isActive ? 'ring-2 ring-emerald-500' : ''}`}
               >
                 <div className="flex items-start justify-between gap-2">
                   <h3 className="text-lg font-extrabold text-slate-900">{p.name}</h3>
-                  <span className={`badge shrink-0 ${CATEGORY_STYLES[p.category] || 'bg-green-100 text-green-700'}`}>
+                  <span className={`badge shrink-0 ${CATEGORY_STYLES[p.category] || 'bg-emerald-100 text-emerald-700'}`}>
                     {p.category}
                   </span>
                 </div>
-                <p className="text-sm font-semibold text-green-700">{p.provider}</p>
+                <p className="text-sm font-semibold text-emerald-700">{p.provider}</p>
                 <p className="text-sm text-slate-600">{p.description}</p>
 
                 <div className="grid grid-cols-2 gap-2 text-sm">
-                  <div className="rounded-xl bg-green-50 px-3 py-2 dark:bg-green-950/40">
-                    <p className="text-[11px] font-bold text-green-700 dark:text-green-300">Summa</p>
+                  <div className="rounded-xl bg-emerald-50 px-3 py-2 dark:bg-emerald-950/40">
+                    <p className="text-[11px] font-bold text-emerald-700 dark:text-emerald-300">Summa</p>
                     <p className="font-extrabold text-slate-900">
                       {formatSum(p.minAmount)} – {formatSum(p.maxAmount)}
                     </p>
@@ -438,12 +438,12 @@ export default function Subsidies() {
                 <div className="space-y-1.5">
                   {p.requirements.map((req) => (
                     <p key={req} className="flex items-start gap-1.5 text-xs font-medium text-slate-600">
-                      <CheckCircle2 size={14} className="mt-0.5 shrink-0 text-green-600" /> {req}
+                      <CheckCircle2 size={14} className="mt-0.5 shrink-0 text-emerald-600" /> {req}
                     </p>
                   ))}
                 </div>
 
-                <div className="flex items-center justify-between gap-2 border-t border-green-50 pt-3 text-xs font-semibold text-slate-500 dark:border-green-950">
+                <div className="flex items-center justify-between gap-2 border-t border-emerald-50 pt-3 text-xs font-semibold text-slate-500 dark:border-emerald-950">
                   <span>Qabul muddati: {p.deadline}</span>
                 </div>
 

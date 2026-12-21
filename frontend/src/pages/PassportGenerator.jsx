@@ -188,7 +188,7 @@ export default function PassportGenerator() {
       <div className="no-print flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="flex items-center gap-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
-            <QrCode size={27} className="text-green-600" />
+            <QrCode size={27} className="text-emerald-600" />
             Ko'chat Pasporti
           </h1>
           <p className="mt-1 text-base text-slate-600">
@@ -208,7 +208,7 @@ export default function PassportGenerator() {
         </p>
       )}
       {notice && (
-        <p className="no-print flex items-start gap-2 rounded-2xl bg-green-50 px-4 py-3 text-sm font-semibold text-green-700">
+        <p className="no-print flex items-start gap-2 rounded-2xl bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-700">
           <CheckCircle2 size={18} className="mt-0.5 shrink-0" /> {notice}
         </p>
       )}
@@ -224,7 +224,7 @@ export default function PassportGenerator() {
       {passport && (
         <div className="space-y-3">
           {isVerifyRoute && (
-            <p className="no-print flex items-center gap-2 rounded-2xl bg-green-50 px-4 py-3 text-sm font-bold text-green-700">
+            <p className="no-print flex items-center gap-2 rounded-2xl bg-emerald-50 px-4 py-3 text-sm font-bold text-emerald-700">
               <ShieldCheck size={19} /> Bu pasport Yaqinda tizimida ro'yxatdan o'tgan —
               haqiqiy.
             </p>
@@ -232,7 +232,7 @@ export default function PassportGenerator() {
 
           <div
             ref={cardRef}
-            className="relative overflow-hidden rounded-3xl border-4 border-green-600 p-5 shadow-xl sm:p-7"
+            className="relative overflow-hidden rounded-3xl border-4 border-emerald-600 p-5 shadow-xl sm:p-7"
             style={{
               background: 'linear-gradient(135deg, #f0fdf4 0%, #ffffff 45%, #ecfdf5 100%)',
               color: '#052e16',
@@ -414,14 +414,14 @@ export default function PassportGenerator() {
         <div className="no-print grid gap-5 lg:grid-cols-[1.05fr_0.95fr]">
           <div className="card">
             <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
-              <Sprout size={20} className="text-green-600" /> Yangi pasport yaratish
+              <Sprout size={20} className="text-emerald-600" /> Yangi pasport yaratish
             </h2>
             <p className="mt-1 text-sm text-slate-600">
               Ma'lumotlarni kiriting — tizim noyob pasport ID va QR-kod yaratadi.
             </p>
 
             {!user ? (
-              <div className="mt-4 space-y-3 rounded-2xl bg-green-50 p-4 text-center">
+              <div className="mt-4 space-y-3 rounded-2xl bg-emerald-50 p-4 text-center">
                 <p className="text-sm font-semibold text-slate-700">
                   Pasport yaratish uchun tizimga kiring.
                 </p>
@@ -543,14 +543,14 @@ export default function PassportGenerator() {
 
           <div className="card">
             <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
-              <History size={20} className="text-green-600" /> Mening pasportlarim
+              <History size={20} className="text-emerald-600" /> Mening pasportlarim
             </h2>
             <p className="mt-1 text-sm text-slate-600">
               Avval yaratgan pasportlaringizni qayta ochib, yuklab olishingiz mumkin.
             </p>
 
             {!user ? (
-              <p className="mt-4 rounded-2xl bg-green-50 px-4 py-3 text-sm text-slate-600">
+              <p className="mt-4 rounded-2xl bg-emerald-50 px-4 py-3 text-sm text-slate-600">
                 Tizimga kirganingizdan keyin pasportlar tarixi ko'rinadi.
               </p>
             ) : historyLoading ? (
@@ -558,7 +558,7 @@ export default function PassportGenerator() {
                 <Loader size={17} className="animate-spin" /> Yuklanmoqda...
               </p>
             ) : history.length === 0 ? (
-              <p className="mt-4 rounded-2xl bg-green-50 px-4 py-3 text-sm text-slate-600">
+              <p className="mt-4 rounded-2xl bg-emerald-50 px-4 py-3 text-sm text-slate-600">
                 Hozircha pasportlar yo'q. Birinchi pasportni yarating!
               </p>
             ) : (
@@ -568,9 +568,9 @@ export default function PassportGenerator() {
                     <button
                       type="button"
                       onClick={() => openFromHistory(item)}
-                      className="flex w-full items-center gap-3 rounded-2xl border border-green-100 bg-green-50/60 p-3 text-left transition hover:border-green-300 hover:bg-green-50 active:scale-[0.99]"
+                      className="flex w-full items-center gap-3 rounded-2xl border border-emerald-100 bg-emerald-50/60 p-3 text-left transition hover:border-emerald-300 hover:bg-emerald-50 active:scale-[0.99]"
                     >
-                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-green-600 text-white">
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-emerald-600 text-white">
                         <QrCode size={20} />
                       </span>
                       <span className="min-w-0 flex-1">
@@ -581,7 +581,7 @@ export default function PassportGenerator() {
                           {formatNumber(item.quantity)} dona · {item.region} ·{' '}
                           {formatDate(item.plantedDate)}
                         </span>
-                        <span className="block truncate text-[11px] font-bold text-green-700">
+                        <span className="block truncate text-[11px] font-bold text-emerald-700">
                           {item.passportId}
                         </span>
                       </span>
@@ -615,7 +615,7 @@ export default function PassportGenerator() {
             },
           ].map((item) => (
             <div key={item.title} className="card flex items-start gap-3">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-green-50 text-green-700">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-emerald-50 text-emerald-700">
                 <item.icon size={22} />
               </span>
               <div>

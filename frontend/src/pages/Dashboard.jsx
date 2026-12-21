@@ -19,14 +19,13 @@ import { useAuth } from '../context/AuthContext';
 import { formatNumber, formatSum } from '../utils/format';
 import { getRoleLabel } from '../constants/options';
 import WeatherWidget from '../components/WeatherWidget';
-import EcosystemShowcase from '../components/EcosystemShowcase';
 import AnimatedNumber from '../components/AnimatedNumber';
 
 // Katta ko'rsatkich kartochkasi
 function StatCard({ title, value, sub, icon: Icon, tone = 'green' }) {
   const tones = {
-    green: 'bg-green-600 text-white shadow-green-600/25',
-    light: 'bg-white text-slate-900 border border-green-100',
+    green: 'bg-emerald-600 text-white shadow-emerald-600/25',
+    light: 'bg-white text-slate-900 border border-emerald-100',
     red: 'bg-red-500 text-white shadow-red-500/20',
     amber: 'bg-amber-500 text-white shadow-amber-500/20',
   };
@@ -40,7 +39,7 @@ function StatCard({ title, value, sub, icon: Icon, tone = 'green' }) {
         </p>
         <span
           className={`grid h-11 w-11 shrink-0 place-items-center rounded-2xl ${
-            isWhite ? 'bg-green-50 text-green-700' : 'bg-white/20'
+            isWhite ? 'bg-emerald-50 text-emerald-700' : 'bg-white/20'
           }`}
         >
           <Icon size={24} />
@@ -124,9 +123,6 @@ export default function Dashboard() {
       {/* Jonli ob-havo va agro-ogohlantirish */}
       <WeatherWidget defaultRegion={user.region} />
 
-      {/* AgroTech Ekotizim — Barcha Xizmatlar vitrinasi */}
-      <EcosystemShowcase />
-
       {/* Xato xabari */}
       {error && (
         <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-base font-medium text-red-700">
@@ -182,12 +178,12 @@ export default function Dashboard() {
           {/* Qarzlar va ogohlantirishlar */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="card flex items-center gap-4">
-              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-green-50 text-green-700">
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-emerald-50 text-emerald-700">
                 <HandCoins size={24} />
               </span>
               <div>
                 <p className="text-sm font-semibold text-slate-500">Bizga qarzdorlar</p>
-                <p className="text-xl font-extrabold text-green-700">
+                <p className="text-xl font-extrabold text-emerald-700">
                   {formatSum(stats?.debts?.receivable)}
                 </p>
               </div>

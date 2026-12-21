@@ -58,7 +58,7 @@ export default function EscrowModal({ listing, open, onClose }) {
       <div className="space-y-4">
         {!user ? (
           <div className="space-y-3 text-center">
-            <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-green-50 text-green-700">
+            <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-emerald-50 text-emerald-700">
               <ShieldCheck size={28} />
             </span>
             <p className="text-base font-semibold text-slate-700">
@@ -74,7 +74,7 @@ export default function EscrowModal({ listing, open, onClose }) {
           </p>
         ) : escrow ? (
           <>
-            <div className="flex items-start gap-2 rounded-2xl bg-green-50 px-4 py-3 text-sm font-semibold text-green-700">
+            <div className="flex items-start gap-2 rounded-2xl bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-700">
               <ShieldCheck size={19} className="mt-0.5 shrink-0" />
               Bitim ochildi. To'lov xavfsiz hisobda muzlatildi. Mahsulotni qabul
               qilganingizdan keyin to'lov sotuvchiga o'tadi.
@@ -95,7 +95,7 @@ export default function EscrowModal({ listing, open, onClose }) {
           </>
         ) : (
           <form onSubmit={createEscrow} className="space-y-4">
-            <div className="rounded-2xl bg-green-50 p-4">
+            <div className="rounded-2xl bg-emerald-50 p-4">
               <p className="text-base font-extrabold text-slate-900 break-words">
                 {listing.title}
               </p>
@@ -122,9 +122,9 @@ export default function EscrowModal({ listing, open, onClose }) {
               />
             </div>
 
-            <div className="flex items-center justify-between rounded-2xl border-2 border-green-200 bg-white px-4 py-3">
+            <div className="flex items-center justify-between rounded-2xl border-2 border-emerald-200 bg-white px-4 py-3">
               <span className="text-sm font-bold text-slate-600">Jami to'lov</span>
-              <span className="text-xl font-extrabold text-green-700">{formatSum(total)}</span>
+              <span className="text-xl font-extrabold text-emerald-700">{formatSum(total)}</span>
             </div>
 
             {error && (

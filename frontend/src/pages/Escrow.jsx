@@ -96,7 +96,7 @@ export default function Escrow() {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="flex items-center gap-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
-            <ShieldCheck size={27} className="text-green-600" />
+            <ShieldCheck size={27} className="text-emerald-600" />
             Xavfsiz Savdo (Escrow)
           </h1>
           <p className="mt-1 text-base text-slate-600">
@@ -125,14 +125,14 @@ export default function Escrow() {
         </p>
       )}
       {notice && (
-        <p className="flex items-start gap-2 rounded-2xl bg-green-50 px-4 py-3 text-sm font-semibold text-green-700">
+        <p className="flex items-start gap-2 rounded-2xl bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-700">
           <CheckCircle2 size={18} className="mt-0.5 shrink-0" /> {notice}
         </p>
       )}
 
       {!user ? (
         <div className="card space-y-3 text-center">
-          <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-green-50 text-green-700">
+          <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-emerald-50 text-emerald-700">
             <ShieldCheck size={28} />
           </span>
           <p className="text-base font-semibold text-slate-700">
@@ -173,7 +173,7 @@ export default function Escrow() {
               </div>
             </div>
             <div className="card flex items-center gap-3 p-4">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-green-600 text-white shadow-md shadow-green-600/20">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-emerald-600 text-white shadow-md shadow-emerald-600/20">
                 <CheckCircle2 size={22} />
               </span>
               <div>
@@ -196,8 +196,8 @@ export default function Escrow() {
                 onClick={() => setTab(t.key)}
                 className={`min-h-11 rounded-full px-4 text-sm font-bold transition ${
                   tab === t.key
-                    ? 'bg-green-600 text-white shadow-md shadow-green-600/20'
-                    : 'border border-green-100 bg-white text-slate-600 hover:bg-green-50'
+                    ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20'
+                    : 'border border-emerald-100 bg-white text-slate-600 hover:bg-emerald-50'
                 }`}
               >
                 {t.label} ({counts[t.key]})
@@ -211,7 +211,7 @@ export default function Escrow() {
             </div>
           ) : filtered.length === 0 ? (
             <div className="card text-center text-slate-500">
-              <ShieldCheck size={36} className="mx-auto mb-2 text-green-600" />
+              <ShieldCheck size={36} className="mx-auto mb-2 text-emerald-600" />
               Bu filtr bo'yicha bitimlar yo'q.
               <div className="mt-3">
                 <Link to="/market" className="btn-primary inline-flex min-h-11 px-4 py-2 text-sm">
@@ -230,7 +230,7 @@ export default function Escrow() {
                   <div key={escrow._id} className="card space-y-4">
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <p className="text-[11px] font-extrabold uppercase tracking-wide text-green-700">
+                        <p className="text-[11px] font-extrabold uppercase tracking-wide text-emerald-700">
                           {escrow.escrowId}
                         </p>
                         <h2 className="mt-0.5 text-base font-extrabold text-slate-900 break-words">
@@ -252,7 +252,7 @@ export default function Escrow() {
                         <span
                           className={`badge ${
                             escrow.status === 'received'
-                              ? 'bg-green-600 text-white'
+                              ? 'bg-emerald-600 text-white'
                               : escrow.status === 'cancelled'
                                 ? 'bg-red-100 text-red-700'
                                 : 'bg-sky-100 text-sky-700'
@@ -267,8 +267,8 @@ export default function Escrow() {
                     </div>
 
                     <div className="grid gap-3 sm:grid-cols-2">
-                      <div className="rounded-2xl bg-green-50 p-3.5 dark:bg-green-950/30">
-                        <p className="text-[11px] font-extrabold uppercase tracking-wide text-green-700">
+                      <div className="rounded-2xl bg-emerald-50 p-3.5 dark:bg-emerald-950/30">
+                        <p className="text-[11px] font-extrabold uppercase tracking-wide text-emerald-700">
                           Xaridor
                         </p>
                         <p className="mt-0.5 text-sm font-extrabold text-slate-900">
@@ -293,11 +293,11 @@ export default function Escrow() {
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-green-50 pt-3 dark:border-green-950">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-emerald-50 pt-3 dark:border-emerald-950">
                       <span className="text-sm font-semibold text-slate-600">
                         {escrow.quantity} {escrow.unit} × {formatSum(escrow.unitPrice)}
                       </span>
-                      <span className="text-xl font-extrabold text-green-700 dark:text-green-300">
+                      <span className="text-xl font-extrabold text-emerald-700 dark:text-emerald-300">
                         {formatSum(escrow.amount)}
                       </span>
                     </div>

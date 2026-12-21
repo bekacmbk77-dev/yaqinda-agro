@@ -176,7 +176,7 @@ export default function ColdStorage() {
         </p>
       )}
       {notice && (
-        <p className="flex items-start gap-2 rounded-2xl bg-green-50 px-4 py-3 text-sm font-semibold text-green-700">
+        <p className="flex items-start gap-2 rounded-2xl bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-700">
           <CheckCircle2 size={18} className="mt-0.5 shrink-0" /> {notice}
         </p>
       )}
@@ -306,7 +306,7 @@ export default function ColdStorage() {
                   {callNumber && (
                     <a
                       href={`tel:${callNumber}`}
-                      className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-green-50 px-3 text-sm font-bold text-green-700 transition hover:bg-green-100"
+                      className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-emerald-50 px-3 text-sm font-bold text-emerald-700 transition hover:bg-emerald-100"
                     >
                       <Phone size={16} /> {callNumber}
                     </a>
@@ -356,7 +356,7 @@ export default function ColdStorage() {
                     <span
                       className={`badge shrink-0 ${
                         b.status === 'confirmed'
-                          ? 'bg-green-100 text-green-700'
+                          ? 'bg-emerald-100 text-emerald-700'
                           : 'bg-red-100 text-red-700'
                       }`}
                     >
@@ -377,7 +377,7 @@ export default function ColdStorage() {
                     {b.storage?.phone && (
                       <a
                         href={`tel:${normalizePhone(b.storage.phone)}`}
-                        className="text-xs font-bold text-green-700 underline"
+                        className="text-xs font-bold text-emerald-700 underline"
                       >
                         {b.storage.phone}
                       </a>

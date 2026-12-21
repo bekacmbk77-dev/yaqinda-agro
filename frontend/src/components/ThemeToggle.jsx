@@ -38,7 +38,7 @@ export default function ThemeToggle() {
       onClick={() => setDark((v) => !v)}
       aria-label={dark ? 'Kunduzgi rejimga o\'tish' : 'Tungi rejimga o\'tish'}
       title={dark ? 'Kunduzgi rejim' : 'Tungi rejim'}
-      className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-green-50 text-green-700 transition hover:bg-green-100 active:scale-95 dark:bg-green-900/40 dark:text-green-300"
+      className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-emerald-50 text-emerald-700 transition hover:bg-emerald-100 active:scale-95 dark:bg-emerald-900/40 dark:text-emerald-300"
     >
       {dark ? <Sun size={20} /> : <Moon size={20} />}
     </button>

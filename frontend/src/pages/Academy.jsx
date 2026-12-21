@@ -184,7 +184,7 @@ export default function Academy() {
     <div className="page-enter space-y-5">
       <div className="no-print">
         <h1 className="flex items-center gap-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
-          <GraduationCap size={28} className="text-green-600" />
+          <GraduationCap size={28} className="text-emerald-600" />
           Agro-Akademiya
         </h1>
         <p className="mt-1 text-base text-slate-600">
@@ -208,8 +208,8 @@ export default function Academy() {
             onClick={() => setTab(t.key)}
             className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-bold transition ${
               tab === t.key
-                ? 'bg-green-600 text-white shadow-md shadow-green-600/20'
-                : 'border border-green-100 bg-white text-slate-600 hover:bg-green-50'
+                ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20'
+                : 'border border-emerald-100 bg-white text-slate-600 hover:bg-emerald-50'
             }`}
           >
             <t.icon size={17} /> {t.label}
@@ -232,11 +232,11 @@ export default function Academy() {
                   <div key={lesson.id} className="card space-y-3">
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex min-w-0 items-start gap-3">
-                        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-green-50 text-green-700">
+                        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-emerald-50 text-emerald-700">
                           <BookOpen size={22} />
                         </span>
                         <div className="min-w-0">
-                          <p className="text-[11px] font-extrabold uppercase tracking-wide text-green-700">
+                          <p className="text-[11px] font-extrabold uppercase tracking-wide text-emerald-700">
                             {index + 1}-dars · {lesson.category}
                           </p>
                           <h2 className="mt-0.5 text-base font-extrabold leading-snug text-slate-900">
@@ -250,14 +250,14 @@ export default function Academy() {
                     </div>
                     <p className="text-sm text-slate-600">{lesson.summary}</p>
                     {open && (
-                      <p className="whitespace-pre-line rounded-2xl bg-green-50 p-4 text-sm leading-relaxed text-slate-700 animate-fade-up">
+                      <p className="whitespace-pre-line rounded-2xl bg-emerald-50 p-4 text-sm leading-relaxed text-slate-700 animate-fade-up">
                         {lesson.content}
                       </p>
                     )}
                     <button
                       type="button"
                       onClick={() => setOpenLesson(open ? '' : lesson.id)}
-                      className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-2xl bg-green-50 px-4 text-sm font-bold text-green-700 transition hover:bg-green-100"
+                      className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-2xl bg-emerald-50 px-4 text-sm font-bold text-emerald-700 transition hover:bg-emerald-100"
                     >
                       {open ? (
                         <>
@@ -280,7 +280,7 @@ export default function Academy() {
             <div className="no-print grid gap-4 md:grid-cols-2">
               {data.videos.map((video, index) => {
                 const tones = [
-                  'from-green-600 via-emerald-500 to-teal-500',
+                  'from-emerald-600 via-emerald-500 to-teal-500',
                   'from-teal-600 via-cyan-500 to-sky-500',
                   'from-amber-500 via-orange-500 to-red-500',
                   'from-purple-600 via-fuchsia-500 to-pink-500',
@@ -310,7 +310,7 @@ export default function Academy() {
                       </span>
                     </a>
                     <div>
-                      <p className="text-[11px] font-extrabold uppercase tracking-wide text-green-700">
+                      <p className="text-[11px] font-extrabold uppercase tracking-wide text-emerald-700">
                         {video.category}
                       </p>
                       <h2 className="mt-0.5 text-base font-extrabold text-slate-900">
@@ -342,14 +342,14 @@ export default function Academy() {
               {user && (
                 <div className="no-print card">
                   <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
-                    <History size={20} className="text-green-600" /> Mening sertifikatlarim
+                    <History size={20} className="text-emerald-600" /> Mening sertifikatlarim
                   </h2>
                   {certLoading ? (
                     <p className="mt-3 flex items-center gap-2 text-sm text-slate-500">
                       <Loader size={17} className="animate-spin" /> Yuklanmoqda...
                     </p>
                   ) : myCerts.length === 0 ? (
-                    <p className="mt-3 rounded-2xl bg-green-50 px-4 py-3 text-sm text-slate-600">
+                    <p className="mt-3 rounded-2xl bg-emerald-50 px-4 py-3 text-sm text-slate-600">
                       Hozircha sertifikatlar yo'q. Testdan o'tib, birinchi sertifikatingizni
                       oling!
                     </p>
@@ -533,10 +533,10 @@ export default function Academy() {
                 <form onSubmit={submitQuiz} className="no-print card space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
-                      <Sparkles size={20} className="text-green-600" /> Qisqa test —{' '}
+                      <Sparkles size={20} className="text-emerald-600" /> Qisqa test —{' '}
                       {data.quiz.length} ta savol
                     </h2>
-                    <span className="badge bg-green-100 text-green-700">
+                    <span className="badge bg-emerald-100 text-emerald-700">
                       O'tish balli: {data.passScore}/{data.quizTotal}
                     </span>
                   </div>
@@ -563,9 +563,9 @@ export default function Academy() {
 
                   <div className="flex items-center justify-between text-xs font-bold text-slate-500">
                     <span>Javob berildi: {answeredCount} / {data.quiz.length}</span>
-                    <span className="h-2 w-32 overflow-hidden rounded-full bg-green-50 dark:bg-green-950/50">
+                    <span className="h-2 w-32 overflow-hidden rounded-full bg-emerald-50 dark:bg-emerald-950/50">
                       <span
-                        className="block h-full rounded-full bg-green-500 transition-all duration-300"
+                        className="block h-full rounded-full bg-emerald-500 transition-all duration-300"
                         style={{
                           width: `${(answeredCount / data.quiz.length) * 100}%`,
                         }}
@@ -577,7 +577,7 @@ export default function Academy() {
                     {data.quiz.map((q, qIndex) => (
                       <div
                         key={q.id}
-                        className="rounded-2xl border border-green-100 bg-green-50/50 p-4 dark:border-green-900 dark:bg-green-950/20"
+                        className="rounded-2xl border border-emerald-100 bg-emerald-50/50 p-4 dark:border-emerald-900 dark:bg-emerald-950/20"
                       >
                         <p className="text-base font-extrabold text-slate-900">
                           {qIndex + 1}. {q.question}
@@ -590,8 +590,8 @@ export default function Academy() {
                                 key={optIndex}
                                 className={`flex cursor-pointer items-center gap-3 rounded-xl border-2 px-3.5 py-2.5 text-sm font-semibold transition ${
                                   checked
-                                    ? 'border-green-500 bg-green-50 text-green-800'
-                                    : 'border-transparent bg-white text-slate-700 hover:border-green-200'
+                                    ? 'border-emerald-500 bg-emerald-50 text-emerald-800'
+                                    : 'border-transparent bg-white text-slate-700 hover:border-emerald-200'
                                 }`}
                               >
                                 <input
@@ -601,7 +601,7 @@ export default function Academy() {
                                   onChange={() =>
                                     setAnswers((prev) => ({ ...prev, [q.id]: optIndex }))
                                   }
-                                  className="h-4 w-4 accent-green-600"
+                                  className="h-4 w-4 accent-emerald-600"
                                 />
                                 {option}
                               </label>
@@ -650,13 +650,13 @@ export default function Academy() {
                           key={r.id}
                           className={`rounded-2xl border p-3.5 ${
                             r.isCorrect
-                              ? 'border-green-200 bg-green-50'
+                              ? 'border-emerald-200 bg-emerald-50'
                               : 'border-red-200 bg-red-50'
                           }`}
                         >
                           <p className="flex items-start gap-2 text-sm font-bold text-slate-800">
                             {r.isCorrect ? (
-                              <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-green-600" />
+                              <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-emerald-600" />
                             ) : (
                               <XCircle size={18} className="mt-0.5 shrink-0 text-red-500" />
                             )}
@@ -680,7 +680,7 @@ export default function Academy() {
 
               {!user && (
                 <div className="no-print card space-y-3 text-center">
-                  <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-green-50 text-green-700">
+                  <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-emerald-50 text-emerald-700">
                     <ShieldCheck size={28} />
                   </span>
                   <p className="text-base font-semibold text-slate-700">

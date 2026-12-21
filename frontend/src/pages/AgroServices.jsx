@@ -38,7 +38,7 @@ export default function AgroServices() {
     <div className="page-enter space-y-5">
       <div>
         <h1 className="flex items-center gap-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
-          <Tractor size={26} className="text-green-600" />
+          <Tractor size={26} className="text-emerald-600" />
           Agro-Xizmatlar
         </h1>
         <p className="mt-1 text-base text-slate-600">
@@ -54,8 +54,8 @@ export default function AgroServices() {
             onClick={() => setTab(t.value)}
             className={`min-h-11 rounded-full px-4 text-sm font-bold transition ${
               tab === t.value
-                ? 'bg-green-600 text-white shadow-md shadow-green-600/20'
-                : 'border border-green-100 bg-white text-slate-600 hover:bg-green-50'
+                ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20'
+                : 'border border-emerald-100 bg-white text-slate-600 hover:bg-emerald-50'
             }`}
           >
             {t.label}
@@ -73,7 +73,7 @@ export default function AgroServices() {
             <div key={s.id} className="card space-y-3">
               <div className="flex items-start justify-between gap-2">
                 <h2 className="text-lg font-extrabold text-slate-900">{s.title}</h2>
-                <span className="badge shrink-0 bg-green-100 text-green-700">{s.type}</span>
+                <span className="badge shrink-0 bg-emerald-100 text-emerald-700">{s.type}</span>
               </div>
               <p className="text-sm text-slate-600">{s.description}</p>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-500">
@@ -84,7 +84,7 @@ export default function AgroServices() {
                   <Users size={15} /> {s.provider}
                 </span>
               </div>
-              <p className="text-xl font-extrabold text-green-700">
+              <p className="text-xl font-extrabold text-emerald-700">
                 {formatSum(s.price)}
                 <span className="text-sm font-semibold text-slate-500"> / {s.unit}</span>
               </p>

@@ -134,14 +134,14 @@ export default function Auth() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-green-100 via-green-50 to-white px-4 py-8">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-emerald-100 via-emerald-50 to-white px-4 py-8">
       <div className="w-full max-w-md">
         {/* Logotip va sarlavha */}
         <div className="mb-6 text-center">
-          <span className="mx-auto mb-3 grid h-16 w-16 place-items-center rounded-3xl bg-green-600 text-white shadow-lg shadow-green-600/25">
+          <span className="mx-auto mb-3 grid h-16 w-16 place-items-center rounded-3xl bg-emerald-600 text-white shadow-lg shadow-emerald-600/25">
             <Leaf size={34} />
           </span>
-          <h1 className="text-3xl font-extrabold tracking-tight text-green-700">
+          <h1 className="text-3xl font-extrabold tracking-tight text-emerald-700">
             {settings.siteName || 'Yaqinda'}
           </h1>
           <p className="mt-1 text-base text-slate-600">
@@ -151,14 +151,14 @@ export default function Auth() {
 
         <div className="card p-5 sm:p-6">
           {/* Kirish / Ro'yxatdan o'tish / Admin tanlovi */}
-          <div className="mb-5 grid grid-cols-3 gap-1.5 rounded-2xl bg-green-50 p-1.5">
+          <div className="mb-5 grid grid-cols-3 gap-1.5 rounded-2xl bg-emerald-50 p-1.5">
             <button
               type="button"
               onClick={() => switchMode('login')}
               className={`flex min-h-12 items-center justify-center gap-1.5 rounded-xl px-1 text-sm font-bold transition sm:text-base ${
                 mode === 'login'
-                  ? 'bg-white text-green-700 shadow-sm'
-                  : 'text-slate-500 hover:text-green-700'
+                  ? 'bg-white text-emerald-700 shadow-sm'
+                  : 'text-slate-500 hover:text-emerald-700'
               }`}
             >
               <LogIn size={20} />
@@ -169,8 +169,8 @@ export default function Auth() {
               onClick={() => switchMode('register')}
               className={`flex min-h-12 items-center justify-center gap-1.5 rounded-xl px-1 text-sm font-bold transition sm:text-base ${
                 mode === 'register'
-                  ? 'bg-white text-green-700 shadow-sm'
-                  : 'text-slate-500 hover:text-green-700'
+                  ? 'bg-white text-emerald-700 shadow-sm'
+                  : 'text-slate-500 hover:text-emerald-700'
               }`}
             >
               <UserPlus size={18} />
@@ -181,8 +181,8 @@ export default function Auth() {
               onClick={() => switchMode('admin')}
               className={`flex min-h-12 items-center justify-center gap-1.5 rounded-xl px-1 text-sm font-bold transition sm:text-base ${
                 mode === 'admin'
-                  ? 'bg-white text-green-700 shadow-sm'
-                  : 'text-slate-500 hover:text-green-700'
+                  ? 'bg-white text-emerald-700 shadow-sm'
+                  : 'text-slate-500 hover:text-emerald-700'
               }`}
             >
               <ShieldCheck size={18} />
@@ -251,8 +251,8 @@ export default function Auth() {
               <label className="label" htmlFor="phone">
                 Telefon raqam
               </label>
-              <div className="flex items-stretch overflow-hidden rounded-2xl border-2 border-green-100 bg-white transition focus-within:border-green-500 focus-within:ring-4 focus-within:ring-green-100">
-                <span className="flex select-none items-center border-r-2 border-green-100 bg-green-50 px-3 text-base font-bold text-green-700 sm:px-4">
+              <div className="flex items-stretch overflow-hidden rounded-2xl border-2 border-emerald-100 bg-white transition focus-within:border-emerald-500 focus-within:ring-4 focus-within:ring-emerald-100">
+                <span className="flex select-none items-center border-r-2 border-emerald-100 bg-emerald-50 px-3 text-base font-bold text-emerald-700 sm:px-4">
                   +998
                 </span>
                 <input
@@ -299,7 +299,7 @@ export default function Auth() {
                   aria-label={showPassword ? 'Parolni yashirish' : "Parolni ko'rsatish"}
                   aria-pressed={showPassword}
                   title={showPassword ? 'Parolni yashirish' : "Parolni ko'rsatish"}
-                  className="absolute right-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-xl text-slate-500 transition hover:bg-green-50 hover:text-green-700"
+                  className="absolute right-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-xl text-slate-500 transition hover:bg-emerald-50 hover:text-emerald-700"
                 >
                   {showPassword ? <EyeOff size={22} /> : <Eye size={22} />}
                 </button>
@@ -322,8 +322,8 @@ export default function Auth() {
                           onClick={() => setField('role', role.value)}
                           className={`flex min-h-24 flex-col items-center justify-center gap-1.5 rounded-2xl border-2 px-2 py-3 text-center transition ${
                             active
-                              ? 'border-green-600 bg-green-50 text-green-700'
-                              : 'border-green-100 bg-white text-slate-500 hover:border-green-300'
+                              ? 'border-emerald-600 bg-emerald-50 text-emerald-700'
+                              : 'border-emerald-100 bg-white text-slate-500 hover:border-emerald-300'
                           }`}
                         >
                           <Icon size={26} />

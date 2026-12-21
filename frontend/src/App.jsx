@@ -60,7 +60,7 @@ function MaintenanceGate({ children }) {
   if (isAllowed) return children;
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-green-100 via-green-50 to-white px-4 py-10 text-center">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-emerald-100 via-emerald-50 to-white px-4 py-10 text-center">
       <span className="mb-5 grid h-20 w-20 place-items-center rounded-3xl bg-amber-500 text-white shadow-lg shadow-amber-500/25">
         <Wrench size={38} />
       </span>
