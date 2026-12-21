@@ -60,6 +60,24 @@ const NAV_ITEMS = [
 
 const MOBILE_COLS = ['grid-cols-1', 'grid-cols-1', 'grid-cols-2', 'grid-cols-3', 'grid-cols-4', 'grid-cols-5', 'grid-cols-6'];
 
+const QUICK_NAV = [
+  { to: '/market', label: 'Bozor', icon: Store },
+  { to: '/news', label: 'Yangiliklar', icon: Newspaper },
+  { to: '/exporters', label: 'Eksportchilar', icon: Globe },
+  { to: '/specialists', label: 'Ustalar', icon: Wrench },
+  { to: '/verified-nurseries', label: 'Pitomniklar', icon: ShieldCheck },
+  { to: '/auctions', label: 'Auksion', icon: Gavel },
+  { to: '/field-mapper', label: 'Xarita', icon: Map },
+  { to: '/passport', label: 'Pasport', icon: QrCode },
+  { to: '/ai', label: 'AI Doktor', icon: Sparkles },
+  { to: '/subsidies', label: 'Kredit', icon: Landmark },
+  { to: '/academy', label: 'Akademiya', icon: GraduationCap },
+  { to: '/prices', label: 'Narxlar', icon: BarChart3 },
+  { to: '/cold-storage', label: 'Omborlar', icon: Snowflake },
+  { to: '/soil-guide', label: 'Tuproq', icon: Sprout },
+  { to: '/escrow', label: 'Xavfsiz Savdo', icon: ShieldCheck },
+];
+
 // "Ekotizim" mega-menyu bandlari
 const ECOSYSTEM_ITEMS = [
   { to: '/passport', title: "Ko'chat Pasporti", desc: 'QR-kodli raqamli sertifikat', icon: QrCode, tone: 'bg-green-100 text-green-700' },
@@ -274,6 +292,28 @@ export default function Layout() {
               {p.name}: {p.avgPrice ? `${p.avgPrice.toLocaleString('uz-UZ')} so'm` : ''} {p.unit || ''}
             </span>
           ))}
+        </div>
+      </div>
+
+      {/* Ochiq gorizontal navigatsiya qatori (birja lentasi ostida) */}
+      <div className="w-full border-b border-green-100 bg-white/90">
+        <div className="mx-auto max-w-5xl overflow-x-auto px-4 py-2">
+          <div className="flex w-max gap-2">
+            {QUICK_NAV.map((n) => (
+              <NavLink
+                key={n.to + n.label}
+                to={n.to}
+                className={({ isActive }) =>
+                  `inline-flex shrink-0 items-center gap-1.5 rounded-2xl px-3 py-2 text-sm font-bold transition ${
+                    isActive ? 'bg-green-600 text-white' : 'bg-green-50 text-green-700 hover:bg-green-100'
+                  }`
+                }
+              >
+                <n.icon size={16} />
+                {n.label}
+              </NavLink>
+            ))}
+          </div>
         </div>
       </div>
 
