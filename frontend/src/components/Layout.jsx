@@ -37,6 +37,7 @@ import { getRoleLabel } from '../constants/options';
 import InstallAppButton from './InstallAppButton';
 import GlobalSearch from './GlobalSearch';
 import ThemeToggle from './ThemeToggle';
+import NotificationBell from './NotificationBell';
 import { useSite } from '../context/SiteContext';
 
 const SIDEBAR_GROUPS = [
@@ -230,6 +231,7 @@ export default function Layout() {
           </div>
 
           <div className="flex shrink-0 items-center gap-1.5">
+            <NotificationBell />
             <ThemeToggle />
             <InstallAppButton />
             {user ? (

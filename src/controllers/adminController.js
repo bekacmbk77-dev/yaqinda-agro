@@ -11,6 +11,7 @@ const handleError = require('../utils/handleError');
 const deleteUploadedFile = require('../utils/deleteUploadedFile');
 const logActivity = require('../utils/logActivity');
 const seedUzbekistan = require('../seed/seedUzbekistan');
+const { notifyUser } = require('../utils/notify');
 
 const ROLES = ['fermer', 'pitomnik', 'xaridor', 'admin'];
 
@@ -150,6 +151,7 @@ const updateListing = async (req, res) => {
       return res.status(404).json({ ok: false, message: "E'lon topilmadi" });
     }
 
+    const oldStatus = listing.status;
     const body = req.body || {};
     const textFields = ['title', 'description', 'category', 'unit', 'region', 'district'];
     for (const field of textFields) {
@@ -186,6 +188,22 @@ const updateListing = async (req, res) => {
 
     await logActivity('listing_update', `E'lon tahrirlandi: "${listing.title}"`, req.user);
 
+    // Status o'zgargan bo'lsa e'lon egasiga bildirishnoma
+    try {
+      if (listing.seller && body.status && body.status !== oldStatus && ['approved', 'rejected'].includes(body.status)) {
+        await notifyUser(listing.seller, {
+          title: body.status === 'approved' ? "E'loningiz tasdiqlandi" : "E'loningiz rad etildi",
+          message:
+            body.status === 'approved'
+              ? `"${listing.title}" e'loningiz tasdiqlandi va bozorga chiqarildi.`
+              : `"${listing.title}" e'loningiz rad etildi${listing.rejectReason ? `: ${listing.rejectReason}` : ''}.`,
+          link: '/market',
+        });
+      }
+    } catch (e) {
+      console.error('Update listing notification xatosi:', e.message);
+    }
+
     return res.json({ ok: true, message: "E'lon yangilandi", listing });
   } catch (error) {
     return handleError(res, error);
@@ -205,6 +223,19 @@ const approveListing = async (req, res) => {
     }
 
     await logActivity('listing_approve', `E'lon tasdiqlandi: "${listing.title}"`, req.user);
+
+    // E'lon egasiga bildirishnoma
+    try {
+      if (listing.seller) {
+        await notifyUser(listing.seller, {
+          title: "E'loningiz tasdiqlandi",
+          message: `"${listing.title}" e'loningiz admin tomonidan tasdiqlandi va bozorga chiqarildi.`,
+          link: '/market',
+        });
+      }
+    } catch (e) {
+      console.error('Approve notification xatosi:', e.message);
+    }
 
     return res.json({
       ok: true,
@@ -232,6 +263,19 @@ const rejectListing = async (req, res) => {
     }
 
     await logActivity('listing_reject', `E'lon rad etildi: "${listing.title}"`, req.user);
+
+    // E'lon egasiga bildirishnoma
+    try {
+      if (listing.seller) {
+        await notifyUser(listing.seller, {
+          title: "E'loningiz rad etildi",
+          message: `"${listing.title}" e'loningiz rad etildi${rejectReason ? `: ${rejectReason}` : ''}.`,
+          link: '/market',
+        });
+      }
+    } catch (e) {
+      console.error('Reject notification xatosi:', e.message);
+    }
 
     return res.json({ ok: true, message: "E'lon rad etildi", listing });
   } catch (error) {

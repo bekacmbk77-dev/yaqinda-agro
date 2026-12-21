@@ -8,6 +8,7 @@ const Listing = require('../models/Listing');
 const Review = require('../models/Review');
 const CommunityPost = require('../models/CommunityPost');
 const handleError = require('../utils/handleError');
+const { notifyUser } = require('../utils/notify');
 const { MARKET_PRICES, AGRO_SERVICES, DISEASES } = require('../utils/agroData');
 
 const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -231,6 +232,19 @@ const addCommunityAnswer = async (req, res) => {
     await post.save();
     await post.populate('author', 'fullName role region district');
     await post.populate('answers.author', 'fullName role region district');
+
+    // Savol egasiga bildirishnoma (o'ziga javob yozsa yuborilmaydi)
+    try {
+      if (post.author && post.author._id && post.author._id.toString() !== req.user._id.toString()) {
+        await notifyUser(post.author._id, {
+          title: "Savolingizga yangi javob keldi",
+          message: `${req.user.fullName || req.user.phone || 'Foydalanuvchi'} savolingizga javob yozdi: "${post.title}"`,
+          link: '/community',
+        });
+      }
+    } catch (e) {
+      console.error('Forum notification xatosi:', e.message);
+    }
 
     return res.status(201).json({ ok: true, message: 'Javobingiz qo\'shildi', post });
   } catch (error) {

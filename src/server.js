@@ -24,6 +24,7 @@ const extraRoutes = require('./routes/extraRoutes');
 const ecosystemRoutes = require('./routes/ecosystemRoutes');
 const newModulesRoutes = require('./routes/newModulesRoutes');
 const userRoutes = require('./routes/userRoutes');
+const notificationRoutes = require('./routes/notificationRoutes');
 const { getSiteSettings } = require('./models/SiteSetting');
 const seedAdmin = require('./utils/seedAdmin');
 const seedUzbekistan = require('./seed/seedUzbekistan');
@@ -79,6 +80,7 @@ app.use('/api', extraRoutes);
 app.use('/api', ecosystemRoutes);
 app.use('/api', newModulesRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/notifications', notificationRoutes);
 
 // --- Xatolarni ushlash ---
 

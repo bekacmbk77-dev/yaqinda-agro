@@ -15,6 +15,7 @@ const Certificate = require('../models/Certificate');
 const EscrowTransaction = require('../models/EscrowTransaction');
 const handleError = require('../utils/handleError');
 const { notifyAdmin } = require('../utils/telegram');
+const { notifyUser } = require('../utils/notify');
 const {
   REGION_DISTRICTS,
   SOIL_TYPES,
@@ -432,6 +433,9 @@ const placeBid = async (req, res) => {
       });
     }
 
+    // Oldingi narx taklif qilgan odam (agar bor bo'lsa) — bildirishnoma uchun
+    const previousBidder = lot.bids.length ? lot.bids[lot.bids.length - 1].bidder : null;
+
     lot.bids.push({
       bidder: req.user._id,
       bidderName: req.user.fullName || req.user.phone || 'Ishtirokchi',
@@ -448,6 +452,19 @@ const placeBid = async (req, res) => {
         `👤 Taklif beruvchi: ${req.user.fullName || req.user.phone}\n` +
         `📊 Jami takliflar: ${lot.bids.length}`
     ).catch(() => {});
+
+    // Oldingi taklif egasiga bildirishnoma (o'ziga yuborilmaydi)
+    try {
+      if (previousBidder && previousBidder.toString() !== req.user._id.toString()) {
+        await notifyUser(previousBidder, {
+          title: "Auksionda narx oshdi",
+          message: `"${lot.title}" lotida yangi taklif: ${Math.round(amount).toLocaleString('ru-RU')} so'm. Sizning taklifingiz ortda qoldi.`,
+          link: '/auctions',
+        });
+      }
+    } catch (e) {
+      console.error('Auction notification xatosi:', e.message);
+    }
 
     return res.status(201).json({
       ok: true,

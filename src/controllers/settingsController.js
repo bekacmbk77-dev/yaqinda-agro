@@ -6,6 +6,7 @@
 const { getSiteSettings } = require('../models/SiteSetting');
 const handleError = require('../utils/handleError');
 const logActivity = require('../utils/logActivity');
+const { notifyAll } = require('../utils/notify');
 
 // Faqat ommaga kerakli maydonlarni qaytaramiz
 const toPublicSettings = (settings) => ({
@@ -43,6 +44,7 @@ const updateSettings = async (req, res) => {
   try {
     const settings = await getSiteSettings();
     const body = req.body || {};
+    const oldAnnouncement = settings.announcementText;
 
     const stringFields = ['siteName', 'bannerTitle', 'bannerSubtitle', 'announcementText'];
     for (const field of stringFields) {
@@ -88,6 +90,24 @@ const updateSettings = async (req, res) => {
     }
 
     await settings.save();
+
+    // Global e'lon o'zgargan bo'lsa barcha foydalanuvchilarga bildirishnoma
+    try {
+      const newAnnouncement = settings.announcementText;
+      if (
+        typeof body.announcementText === 'string' &&
+        newAnnouncement &&
+        newAnnouncement !== oldAnnouncement
+      ) {
+        await notifyAll({
+          title: "Global e'lon",
+          message: newAnnouncement,
+          link: '/',
+        });
+      }
+    } catch (e) {
+      console.error('Announcement notification xatosi:', e.message);
+    }
 
     await logActivity(
       'settings_update',
