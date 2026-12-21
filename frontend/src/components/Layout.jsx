@@ -36,6 +36,7 @@ import InstallAppButton from './InstallAppButton';
 import GlobalSearch from './GlobalSearch';
 import ThemeToggle from './ThemeToggle';
 import { useSite } from '../context/SiteContext';
+import api from '../api/client';
 import AdminContactButton from './AdminContactButton';
 
 // Menyu bandlari (mobile: mobil pastki menyuda ko'rinadigan asosiy bandlar)
@@ -75,6 +76,20 @@ export default function Layout() {
   const location = useLocation();
   const [ecoOpen, setEcoOpen] = useState(false);
   const ecoRef = useRef(null);
+  const [prices, setPrices] = useState([]);
+
+  useEffect(() => {
+    let mounted = true;
+    api
+      .get('/prices')
+      .then(({ data }) => {
+        if (mounted) setPrices(data?.prices || []);
+      })
+      .catch(() => {});
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   useEffect(() => {
     setEcoOpen(false);
@@ -135,28 +150,6 @@ export default function Layout() {
             </span>
           </NavLink>
 
-          {/* Desktop menyu */}
-          {user && (
-            <nav className="hidden min-w-0 flex-1 items-center gap-1 overflow-x-auto md:flex">
-              {navItems.map((item) => (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  end={item.end}
-                  className={({ isActive }) =>
-                    `flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold transition ${
-                      isActive
-                        ? 'bg-green-100 text-green-700'
-                        : 'text-slate-600 hover:bg-green-50 hover:text-green-700'
-                    }`
-                  }
-                >
-                  <item.icon size={18} />
-                  {item.label}
-                </NavLink>
-              ))}
-            </nav>
-          )}
 
           {/* Qidiruv, mavzu, o'rnatish va foydalanuvchi */}
           <div className="flex shrink-0 items-center gap-1.5">
@@ -259,6 +252,24 @@ export default function Layout() {
         </div>
       </header>
 
+      {/* Jonli Agro-Birja Narxlari — to'liq ekran kengligidagi silliq yuruvchi lenta (Ticker) */}
+      <div className="w-full overflow-hidden border-b border-green-100 bg-green-50/80 py-2">
+        <div className="flex w-max animate-marquee gap-8 whitespace-nowrap px-4 text-sm font-bold text-green-700">
+          <span className="shrink-0">Jonli Agro-Birja Narxlari</span>
+          {(prices.length ? prices : [{ name: 'Narxlar', avgPrice: 0, unit: '' }]).map((p, i) => (
+            <span key={p.id || i} className="shrink-0">
+              {p.name}: {p.avgPrice ? `${p.avgPrice.toLocaleString('uz-UZ')} so'm` : ''} {p.unit || ''}
+            </span>
+          ))}
+          <span className="shrink-0">Jonli Agro-Birja Narxlari</span>
+          {(prices.length ? prices : [{ name: 'Narxlar', avgPrice: 0, unit: '' }]).map((p, i) => (
+            <span key={`dup-${p.id || i}`} className="shrink-0">
+              {p.name}: {p.avgPrice ? `${p.avgPrice.toLocaleString('uz-UZ')} so'm` : ''} {p.unit || ''}
+            </span>
+          ))}
+        </div>
+      </div>
+
       {/* Sahifa mazmuni — har bir marshrut almashganda fade-in bo'ladi */}
       <main
         key={location.pathname}
@@ -302,7 +313,7 @@ export default function Layout() {
           </p>
           <AdminContactButton size="sm" />
           <p className="text-xs text-slate-400">
-            Super Admin: @baxron_exe · Texnik yordam va VIP/TOP e'lonlar uchun bog'laning
+            Super Admin · Texnik yordam va VIP/TOP e'lonlar uchun bog'laning
           </p>
         </div>
       </footer>

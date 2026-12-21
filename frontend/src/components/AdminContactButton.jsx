@@ -1,9 +1,9 @@
 // ============================================================
-// ADMIN CONTACT BUTTON — Super Admin (@baxron_exe) bilan bog'lanish
+// ADMIN CONTACT BUTTON — Super Admin bilan bog'lanish
 // ============================================================
 import { Send } from 'lucide-react';
 
-export default function AdminContactButton({ className = '', label = "Admin bilan bog'lanish (@baxron_exe)", size = 'md' }) {
+export default function AdminContactButton({ className = '', label = "Admin bilan bog'lanish", size = 'md' }) {
   const sizes = {
     sm: 'px-3 py-2 text-sm',
     md: 'px-4 py-2.5 text-base',
