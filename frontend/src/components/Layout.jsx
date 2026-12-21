@@ -296,16 +296,16 @@ export default function Layout() {
       </div>
 
       {/* Ochiq gorizontal navigatsiya qatori (birja lentasi ostida) */}
-      <div className="w-full border-b border-green-100 bg-white/90">
-        <div className="mx-auto max-w-5xl overflow-x-auto px-4 py-2">
-          <div className="flex w-max gap-2">
+      <div className="w-full border-b border-green-100 bg-white/90 dark:border-green-900 dark:bg-slate-950/90">
+        <div className="mx-auto max-w-5xl px-4 py-2">
+          <div className="flex flex-wrap justify-center gap-2">
             {QUICK_NAV.map((n) => (
               <NavLink
                 key={n.to + n.label}
                 to={n.to}
                 className={({ isActive }) =>
-                  `inline-flex shrink-0 items-center gap-1.5 rounded-2xl px-3 py-2 text-sm font-bold transition ${
-                    isActive ? 'bg-green-600 text-white' : 'bg-green-50 text-green-700 hover:bg-green-100'
+                  `inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-bold transition duration-200 hover:-translate-y-0.5 hover:shadow-md ${
+                    isActive ? 'bg-green-600 text-white shadow-md shadow-green-600/20' : 'bg-green-50 text-green-700 hover:bg-green-100 dark:bg-green-900/40 dark:text-green-300 dark:hover:bg-green-900/60'
                   }`
                 }
               >

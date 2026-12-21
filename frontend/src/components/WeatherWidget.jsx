@@ -128,10 +128,10 @@ const fetchWeather = async (region, signal) => {
 };
 
 const ADVICE_STYLES = {
-  danger: 'border-red-200 bg-red-50 text-red-800',
-  warn: 'border-amber-200 bg-amber-50 text-amber-800',
-  info: 'border-sky-200 bg-sky-50 text-sky-800',
-  good: 'border-green-200 bg-green-50 text-green-800',
+  danger: 'border-red-200 bg-red-50 text-red-800 dark:border-red-900 dark:bg-red-950/40 dark:text-red-200',
+  warn: 'border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-200',
+  info: 'border-sky-200 bg-sky-50 text-sky-800 dark:border-sky-900 dark:bg-sky-950/40 dark:text-sky-200',
+  good: 'border-green-200 bg-green-50 text-green-800 dark:border-green-900 dark:bg-green-950/40 dark:text-green-200',
 };
 
 const ADVICE_ICONS = {
@@ -191,26 +191,26 @@ export default function WeatherWidget({ defaultRegion = 'Toshkent' }) {
     : ADVICE_STYLES.info;
 
   return (
-    <section className="overflow-hidden rounded-3xl border border-sky-100 bg-gradient-to-br from-sky-50 via-white to-green-50 shadow-sm">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sky-100 px-4 py-3">
+    <section className="overflow-hidden rounded-3xl border border-sky-100 bg-gradient-to-br from-sky-50 via-white to-green-50 shadow-sm dark:border-sky-900 dark:from-slate-900 dark:via-slate-900 dark:to-slate-950">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sky-100 px-4 py-3 dark:border-sky-900">
         <div className="flex items-center gap-2">
           <span className="grid h-10 w-10 place-items-center rounded-2xl bg-sky-500 text-white shadow-md shadow-sky-500/20">
             <CloudSun size={22} />
           </span>
           <div>
-            <h2 className="text-base font-extrabold text-slate-900">Jonli ob-havo</h2>
-            <p className="text-xs text-slate-500">Agro-ogohlantirish bilan</p>
+            <h2 className="text-base font-extrabold text-slate-900 dark:text-white">Jonli ob-havo</h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400">Agro-ogohlantirish bilan</p>
           </div>
         </div>
         <div className="flex items-center gap-2">
           <div className="relative">
             <MapPin
               size={16}
-              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500"
             />
             <select
               aria-label="Viloyat tanlash"
-              className="min-h-10 rounded-2xl border-2 border-sky-100 bg-white pl-8 pr-3 text-sm font-bold text-slate-700 outline-none focus:border-sky-400"
+              className="min-h-10 rounded-2xl border-2 border-sky-100 bg-white pl-8 pr-3 text-sm font-bold text-slate-700 outline-none focus:border-sky-400 dark:border-sky-900 dark:bg-slate-900 dark:text-slate-100"
               value={region}
               onChange={(e) => setRegion(e.target.value)}
             >
@@ -226,7 +226,7 @@ export default function WeatherWidget({ defaultRegion = 'Toshkent' }) {
             onClick={() => loadWeather(region)}
             disabled={loading}
             aria-label="Ob-havoni yangilash"
-            className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-white text-sky-600 shadow-sm transition hover:bg-sky-50 disabled:opacity-50"
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-white text-sky-600 shadow-sm transition hover:bg-sky-50 disabled:opacity-50 dark:bg-slate-900 dark:text-sky-300 dark:hover:bg-slate-800"
           >
             <RefreshCw size={18} className={loading ? 'animate-spin' : ''} />
           </button>
@@ -241,21 +241,21 @@ export default function WeatherWidget({ defaultRegion = 'Toshkent' }) {
         ) : weather ? (
           <div className="space-y-3">
             <div className="grid grid-cols-3 gap-2">
-              <div className="rounded-2xl bg-white/80 p-3 text-center shadow-sm">
+              <div className="rounded-2xl bg-white/80 p-3 text-center shadow-sm dark:bg-slate-900/70">
                 <Thermometer size={18} className="mx-auto mb-1 text-red-500" />
                 <p className="text-2xl font-extrabold text-slate-900">
                   {Math.round(weather.temperature)}°C
                 </p>
                 <p className="text-xs font-semibold text-slate-500">{weather.condition}</p>
               </div>
-              <div className="rounded-2xl bg-white/80 p-3 text-center shadow-sm">
+              <div className="rounded-2xl bg-white/80 p-3 text-center shadow-sm dark:bg-slate-900/70">
                 <Wind size={18} className="mx-auto mb-1 text-sky-500" />
                 <p className="text-2xl font-extrabold text-slate-900">
                   {Math.round(weather.windSpeed)}
                 </p>
                 <p className="text-xs font-semibold text-slate-500">km/soat shamol</p>
               </div>
-              <div className="rounded-2xl bg-white/80 p-3 text-center shadow-sm">
+              <div className="rounded-2xl bg-white/80 p-3 text-center shadow-sm dark:bg-slate-900/70">
                 <Droplets size={18} className="mx-auto mb-1 text-blue-500" />
                 <p className="text-2xl font-extrabold text-slate-900">
                   {weather.precipitation}

@@ -19,6 +19,7 @@ import { useAuth } from '../context/AuthContext';
 import { formatNumber, formatSum } from '../utils/format';
 import { getRoleLabel } from '../constants/options';
 import WeatherWidget from '../components/WeatherWidget';
+import EcosystemShowcase from '../components/EcosystemShowcase';
 import AnimatedNumber from '../components/AnimatedNumber';
 
 // Katta ko'rsatkich kartochkasi
@@ -122,6 +123,9 @@ export default function Dashboard() {
 
       {/* Jonli ob-havo va agro-ogohlantirish */}
       <WeatherWidget defaultRegion={user.region} />
+
+      {/* AgroTech Ekotizim — Barcha Xizmatlar vitrinasi */}
+      <EcosystemShowcase />
 
       {/* Xato xabari */}
       {error && (

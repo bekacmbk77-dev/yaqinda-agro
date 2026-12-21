@@ -45,6 +45,7 @@ import Modal from '../components/Modal';
 import AdminContactButton from '../components/AdminContactButton';
 import EscrowModal from '../components/EscrowModal';
 import WeatherWidget from '../components/WeatherWidget';
+import EcosystemShowcase from '../components/EcosystemShowcase';
 import {
   REGIONS,
   LISTING_CATEGORIES,
@@ -491,31 +492,7 @@ export default function Market() {
       <WeatherWidget defaultRegion={user?.region || region || 'Toshkent'} />
 
       {/* AgroTech Ekotizim — Barcha Xizmatlar vitrinasi */}
-      <section className="space-y-3">
-        <div>
-          <h2 className="text-xl font-extrabold text-slate-900 sm:text-2xl">
-            AgroTech Ekotizim — Barcha Xizmatlar
-          </h2>
-          <p className="mt-1 text-sm text-slate-600">
-            Barcha imkoniyatlar bir joyda — bir bosishda oching
-          </p>
-        </div>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-          {ECOSYSTEM_MODULES.map((m) => (
-            <Link
-              key={m.title + m.to}
-              to={m.to}
-              className="card flex flex-col gap-2 p-3 transition hover:shadow-md"
-            >
-              <span className={`grid h-11 w-11 place-items-center rounded-xl ${m.tone}`}>
-                <m.icon size={22} />
-              </span>
-              <span className="text-sm font-extrabold text-slate-900">{m.title}</span>
-              <span className="text-xs text-slate-500 line-clamp-2">{m.desc}</span>
-            </Link>
-          ))}
-        </div>
-      </section>
+      <EcosystemShowcase />
 
       {/* Barcha e'lonlar / Saqlanganlar tanlovi */}
       {user && (
