@@ -29,6 +29,7 @@ import api, { getApiError, getImageUrl } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { useSite } from '../context/SiteContext';
 import Modal from '../components/Modal';
+import AdminContactButton from '../components/AdminContactButton';
 import EscrowModal from '../components/EscrowModal';
 import WeatherWidget from '../components/WeatherWidget';
 import {
@@ -1059,6 +1060,13 @@ export default function Market() {
                     <ShieldCheck size={19} /> Xavfsiz bitim orqali sotib olish
                   </button>
                 )}
+
+              <div className="rounded-2xl border border-slate-100 bg-slate-50 p-3 text-center">
+                <p className="mb-2 text-xs font-medium text-slate-500">
+                  E'lonni TOP/VIP qilish yoki texnik yordam uchun:
+                </p>
+                <AdminContactButton size="sm" />
+              </div>
             </div>
           );
         })()}
@@ -1280,6 +1288,13 @@ export default function Market() {
               "E'lon qilish"
             )}
           </button>
+
+          <div className="rounded-2xl border border-slate-100 bg-slate-50 p-3 text-center">
+            <p className="mb-2 text-xs font-medium text-slate-500">
+              E'lonni TOP/VIP qilish yoki texnik yordam uchun:
+            </p>
+            <AdminContactButton size="sm" />
+          </div>
         </form>
       </Modal>
     </div>

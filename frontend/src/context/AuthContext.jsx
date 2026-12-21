@@ -58,7 +58,17 @@ export function AuthProvider({ children }) {
     return () => window.removeEventListener('yaqinda:logout', handleLogout);
   }, []);
 
-  const value = { user, login, register, adminSecretLogin, logout };
+  // Profil ma'lumotlarini (masalan Telegram ID) yangilash
+  const updateUser = (partial) => {
+    setUser((prev) => {
+      if (!prev) return prev;
+      const next = { ...prev, ...partial };
+      localStorage.setItem(USER_KEY, JSON.stringify(next));
+      return next;
+    });
+  };
+
+  const value = { user, login, register, adminSecretLogin, logout, updateUser };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

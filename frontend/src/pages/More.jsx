@@ -2,6 +2,7 @@
 // KO'PROQ — Barcha startap funksiyalariga yo'naltiruvchi markaz
 // ============================================================
 import { Link } from 'react-router-dom';
+import AdminContactButton from '../components/AdminContactButton';
 import {
   BarChart3,
   TreePine,
@@ -18,9 +19,17 @@ import {
   GraduationCap,
   ShieldCheck,
   ArrowRight,
+  User,
 } from 'lucide-react';
 
 const LINKS = [
+  {
+    to: '/profile',
+    title: 'Profil va sozlamalar',
+    desc: 'Telegram bildirishnomalar va shaxsiy ma\'lumotlar',
+    icon: User,
+    tone: 'bg-sky-100 text-sky-700',
+  },
   {
     to: '/passport',
     title: "Ko'chat Pasporti",
@@ -144,6 +153,15 @@ export default function More() {
             <ArrowRight size={20} className="shrink-0 text-slate-400" />
           </Link>
         ))}
+      </div>
+
+      {/* Yordam va aloqa */}
+      <div className="card space-y-3">
+        <h2 className="text-lg font-extrabold text-slate-900">Yordam va aloqa</h2>
+        <p className="text-sm text-slate-600">
+          Texnik yordam, VIP/TOP e'lon yoki boshqa savollar uchun Super Admin bilan bog'laning.
+        </p>
+        <AdminContactButton />
       </div>
     </div>
   );

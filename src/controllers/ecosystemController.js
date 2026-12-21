@@ -14,6 +14,7 @@ const ColdStorageBooking = require('../models/ColdStorageBooking');
 const Certificate = require('../models/Certificate');
 const EscrowTransaction = require('../models/EscrowTransaction');
 const handleError = require('../utils/handleError');
+const { notifyAdmin } = require('../utils/telegram');
 const {
   REGION_DISTRICTS,
   SOIL_TYPES,
@@ -390,6 +391,17 @@ const createAuction = async (req, res) => {
       status: 'active',
     });
 
+    notifyAdmin(
+      `🔨 <b>Yangi auksion loti!</b>\n\n` +
+        `📌 ${lot.title}\n` +
+        `💰 Boshlang'ich: ${Number(lot.startingPrice).toLocaleString('ru-RU')} so'm\n` +
+        `📈 Qadam: ${Number(lot.minIncrement).toLocaleString('ru-RU')} so'm\n` +
+        `📦 ${lot.quantity} ${lot.unit}\n` +
+        `📍 ${lot.region}, ${lot.district}\n` +
+        `👤 ${req.user.fullName || req.user.phone}\n` +
+        `⏰ Tugash: ${new Date(lot.endsAt).toLocaleString('uz-UZ')}`
+    ).catch(() => {});
+
     return res.status(201).json({ ok: true, message: 'Lot auksionga qo\'yildi', auction: formatAuction(lot) });
   } catch (error) {
     return handleError(res, error);
@@ -428,6 +440,14 @@ const placeBid = async (req, res) => {
     lot.currentPrice = amount;
     await lot.save();
     await lot.populate('seller', 'fullName role region district');
+
+    notifyAdmin(
+      `📈 <b>Auksionda narx oshdi!</b>\n\n` +
+        `📌 ${lot.title}\n` +
+        `💰 Yangi narx: ${Number(amount).toLocaleString('ru-RU')} so'm\n` +
+        `👤 Taklif beruvchi: ${req.user.fullName || req.user.phone}\n` +
+        `📊 Jami takliflar: ${lot.bids.length}`
+    ).catch(() => {});
 
     return res.status(201).json({
       ok: true,

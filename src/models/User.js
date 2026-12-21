@@ -75,6 +75,13 @@ const userSchema = new mongoose.Schema(
         ref: 'Listing',
       },
     ],
+
+    // Telegram bildirishnomalar uchun chat ID (ixtiyoriy)
+    telegramId: {
+      type: String,
+      trim: true,
+      default: '',
+    },
   },
   {
     // createdAt va updatedAt maydonlari avtomatik qo'shiladi

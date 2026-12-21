@@ -7,6 +7,7 @@ const { getSiteSettings } = require('../models/SiteSetting');
 const handleError = require('../utils/handleError');
 const deleteUploadedFile = require('../utils/deleteUploadedFile');
 const logActivity = require('../utils/logActivity');
+const { notifyAdmin } = require('../utils/telegram');
 
 // POST /api/listings — Yangi e'lon joylash
 const createListing = async (req, res) => {
@@ -86,6 +87,18 @@ const createListing = async (req, res) => {
       `Yangi e'lon: "${listing.title}" (${autoApprove ? 'avto-tasdiq' : 'tekshiruvda'})`,
       req.user
     );
+
+    // Super Admin ga Telegram bildirishnoma (token bo'lmasa jim o'tadi)
+    notifyAdmin(
+      `🆕 <b>Yangi e'lon joylandi!</b>\n\n` +
+        `📌 ${listing.title}\n` +
+        `📂 ${listing.category}\n` +
+        `💰 ${Number(listing.price).toLocaleString('ru-RU')} so'm / ${listing.unit}\n` +
+        `📦 ${listing.quantity} ${listing.unit}\n` +
+        `📍 ${listing.region}, ${listing.district}\n` +
+        `👤 ${req.user.fullName || req.user.phone}\n` +
+        `⏳ ${autoApprove ? 'Avto-tasdiq' : 'Tekshiruvda'}`
+    ).catch(() => {});
 
     return res.status(201).json({
       ok: true,

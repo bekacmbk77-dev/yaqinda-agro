@@ -30,6 +30,7 @@ import ColdStorage from './pages/ColdStorage';
 import SoilGuide from './pages/SoilGuide';
 import Academy from './pages/Academy';
 import Escrow from './pages/Escrow';
+import Profile from './pages/Profile';
 import ErrorBoundary from './components/ErrorBoundary';
 
 // Bosh sahifa: mehmonni bozorga, adminni admin panelga, qolganini boshqaruvga yuboradi
@@ -157,6 +158,14 @@ export default function App() {
                 <Route path="/soil-guide" element={<SoilGuide />} />
                 <Route path="/academy" element={<Academy />} />
                 <Route path="/escrow" element={<Escrow />} />
+                <Route
+                  path="/profile"
+                  element={
+                    <ProtectedRoute>
+                      <Profile />
+                    </ProtectedRoute>
+                  }
+                />
               </Route>
 
               {/* Noto'g'ri manzil — bosh sahifaga */}

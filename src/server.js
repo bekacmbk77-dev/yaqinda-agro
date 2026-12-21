@@ -22,6 +22,7 @@ const settingsRoutes = require('./routes/settingsRoutes');
 const weatherRoutes = require('./routes/weatherRoutes');
 const extraRoutes = require('./routes/extraRoutes');
 const ecosystemRoutes = require('./routes/ecosystemRoutes');
+const userRoutes = require('./routes/userRoutes');
 const { getSiteSettings } = require('./models/SiteSetting');
 const seedAdmin = require('./utils/seedAdmin');
 const seedUzbekistan = require('./seed/seedUzbekistan');
@@ -75,6 +76,7 @@ app.use('/api/settings', settingsRoutes);
 app.use('/api/weather', weatherRoutes);
 app.use('/api', extraRoutes);
 app.use('/api', ecosystemRoutes);
+app.use('/api/users', userRoutes);
 
 // --- Xatolarni ushlash ---
 

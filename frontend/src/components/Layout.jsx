@@ -28,6 +28,7 @@ import {
   Sprout,
   GraduationCap,
   ChevronDown,
+  User,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { getRoleLabel } from '../constants/options';
@@ -35,6 +36,7 @@ import InstallAppButton from './InstallAppButton';
 import GlobalSearch from './GlobalSearch';
 import ThemeToggle from './ThemeToggle';
 import { useSite } from '../context/SiteContext';
+import AdminContactButton from './AdminContactButton';
 
 // Menyu bandlari (mobile: mobil pastki menyuda ko'rinadigan asosiy bandlar)
 const NAV_ITEMS = [
@@ -219,6 +221,14 @@ export default function Layout() {
             <InstallAppButton />
             {user ? (
               <div className="flex items-center gap-2">
+                <Link
+                  to="/profile"
+                  className="inline-flex h-11 items-center gap-1.5 rounded-2xl bg-green-50 px-3 text-sm font-bold text-green-700 transition hover:bg-green-100"
+                  aria-label="Profil"
+                >
+                  <User size={18} />
+                  <span className="hidden sm:inline">Profil</span>
+                </Link>
                 <div className="hidden text-right lg:block">
                   <p className="text-sm font-bold leading-tight text-slate-900">
                     {user.fullName || user.phone}
@@ -283,6 +293,19 @@ export default function Layout() {
           ))}
         </div>
       </nav>
+
+      {/* Sayt pastki qismi (Footer) */}
+      <footer className="mt-auto border-t border-green-100 bg-white/80 pb-24 pt-6 md:pb-6">
+        <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-3 px-4 text-center">
+          <p className="text-sm font-medium text-slate-500">
+            {settings.siteName || 'Yaqinda'} — fermerlar, pitomniklar va xaridorlar uchun agro bozor
+          </p>
+          <AdminContactButton size="sm" />
+          <p className="text-xs text-slate-400">
+            Super Admin: @baxron_exe · Texnik yordam va VIP/TOP e'lonlar uchun bog'laning
+          </p>
+        </div>
+      </footer>
     </div>
   );
 }
